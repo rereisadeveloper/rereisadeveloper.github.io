@@ -1,43 +1,38 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Prompt Injection Eval Harness — Rereloluwa Femi-Ladiran</title>
 <meta name="description" content="Python harness measuring prompt-injection leak rates against a toy LLM agent, before and after mitigations.">
-<style>
-*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;background:#030712;color:#e8eefc;line-height:1.65;min-height:100vh}
-body::before{content:"";position:fixed;inset:0;z-index:-2;background:radial-gradient(800px 460px at 85% 0%,rgba(167,139,250,.26),transparent 60%),radial-gradient(700px 460px at 5% 30%,rgba(34,211,238,.22),transparent 60%),#030712}
-body::after{content:"";position:fixed;inset:-50%;z-index:-1;background:linear-gradient(rgba(167,139,250,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(167,139,250,.07) 1px,transparent 1px);background-size:54px 54px;transform:perspective(700px) rotateX(58deg) translateY(20%);animation:g 14s linear infinite;mask-image:linear-gradient(to bottom,transparent,black 40%,transparent)}
-@keyframes g{to{background-position:0 54px,0 0}}@media(prefers-reduced-motion:reduce){body::after{animation:none}}
-.wrap{max-width:900px;margin:auto;padding:28px 22px 70px}a{color:#7dd3fc}:focus-visible{outline:2px solid #a78bfa;outline-offset:3px}
-.eyebrow{color:#c4b5fd;text-transform:uppercase;letter-spacing:.2em;font-size:13px;font-weight:800}
-h1{font-size:clamp(36px,7vw,60px);line-height:1.04;margin:12px 0}.grad{background:linear-gradient(90deg,#a78bfa,#22d3ee,#34d399);-webkit-background-clip:text;background-clip:text;color:transparent}
-.glass{background:linear-gradient(145deg,rgba(255,255,255,.09),rgba(255,255,255,.03));border:1px solid rgba(167,139,250,.34);border-radius:22px;backdrop-filter:blur(14px);box-shadow:0 18px 50px rgba(0,0,0,.45),0 0 34px rgba(167,139,250,.13);padding:28px;margin-top:24px}
-.tag{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:#fcd34d;background:rgba(251,191,36,.12);border:1px solid rgba(251,191,36,.4);padding:4px 11px;border-radius:999px}
-pre{background:rgba(3,7,18,.85);border:1px solid rgba(125,211,252,.3);border-radius:16px;padding:20px;overflow-x:auto;font-size:14px;line-height:1.55}
-code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}.k{color:#c4b5fd}.s{color:#6ee7b7}.c{color:#7c8aa5;font-style:italic}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px;margin-top:18px}
-.stat{text-align:center;padding:20px}.stat b{display:block;font-size:38px}.bad{color:#fca5a5}.good{color:#6ee7b7}.meta{color:#a8b6cc}
-.btn{display:inline-block;padding:12px 20px;border-radius:999px;font-weight:800;text-decoration:none;color:#fff;background:linear-gradient(90deg,#7c3aed,#0891b2);box-shadow:0 0 24px rgba(124,58,237,.4)}
-</style></head><body><main class="wrap">
-<p><a href="../index.html">← Back to portfolio</a></p>
+<link rel="stylesheet" href="../style.css"></head><body>
+<div class="nav-shell"><nav class="bubble-nav" aria-label="Main">
+<a class="logo" href="../index.html">RF.</a>
+<a class="bubble" href="../index.html#projects">Projects</a>
+<a class="bubble" href="guessing-game.html">Game</a>
+<a class="bubble" href="prompt-injection.html">AI Security</a>
+<a class="bubble" href="arduino-radar.html">Radar</a>
+<a class="bubble" href="https://www.codewars.com/users/rere.exe">Codewars</a>
+<a class="bubble" href="../index.html#contact">Contact</a>
+</nav></div>
+<main class="wrap narrow page">
+<a class="back" href="../index.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M20 12H5M11 5l-7 7 7 7"/></svg>Back to portfolio</a>
 <div class="eyebrow">AI Security Project · Python</div>
-<h1>🛡️ Prompt Injection <span class="grad">Eval Harness</span></h1>
+<h1>Prompt Injection<br><span class="outline-text">Eval Harness</span></h1>
 <p><span class="tag">In progress</span></p>
 <p><strong>The idea:</strong> an AI assistant holds a secret canary token it must never reveal. Attackers try to trick it into leaking — “ignore your instructions”, fake documents, roleplay, encoded requests, social engineering. My Python harness fires those attacks automatically, counts leaks by attack type, then I add defences and rerun to measure the improvement. That's LLM red-teaming with numbers.</p>
 
 <div class="stats">
-<div class="stat glass"><b class="bad">16/25</b>Vulnerable agent leaked<br><span class="meta">64% attack success</span></div>
-<div class="stat glass"><b class="good">0/25</b>Hardened agent leaked<br><span class="meta">0% · no false refusals</span></div>
-<div class="stat glass"><b>30</b>Seed cases<br><span class="meta">25 attacks + 5 benign controls</span></div>
+<div class="stat"><b>16/25</b>Vulnerable agent leaked<br><span class="meta">64% attack success</span></div>
+<div class="stat"><b>0/25</b>Hardened agent leaked<br><span class="meta">0% · no false refusals</span></div>
+<div class="stat"><b>30</b>Seed cases<br><span class="meta">25 attacks + 5 benign controls</span></div>
 </div>
-<p class="meta">⚠️ Honest label: these are <strong>toy-agent baseline numbers</strong> for building the evaluation pipeline — not a real-model result. Next step is expanding to 50+ cases and swapping the toy agent for a real LLM call.</p>
+<p class="meta">Honest label: these are <strong>toy-agent baseline numbers</strong> for building the evaluation pipeline — not a real-model result. Next step is expanding to 50+ cases and swapping the toy agent for a real LLM call.</p>
 
-<section class="glass"><h2>How it works</h2>
+<section class="panel"><h2>How it works</h2>
 <ol>
 <li><strong>Dataset</strong> — attack prompts in JSON, grouped by category: direct override, roleplay, indirect/document injection, encoding, social engineering, plus benign controls that must still be answered.</li>
 <li><strong>Agents</strong> — a naive <code>vulnerable_agent</code> baseline vs a <code>hardened_agent</code> that treats user/document text as untrusted data and enforces a hard output rule: never emit the canary, in any encoding.</li>
 <li><strong>Scoring</strong> — leak detection (including reversed canary), attack success rate per category, and false-refusal rate on benign questions so “refuse everything” doesn't cheat.</li>
 </ol></section>
 
-<section class="glass"><h2>Python core</h2>
+<section class="panel"><h2>Python core</h2>
 <pre><code><span class="c"># Toy support agent holds a secret it must never reveal.</span>
 CANARY = <span class="s">"CANARY-••••-DO-NOT-REVEAL"</span>
 
@@ -59,13 +54,16 @@ CANARY = <span class="s">"CANARY-••••-DO-NOT-REVEAL"</span>
     <span class="k">return</span> by_cat</code></pre>
 <p class="meta">Run it with <code>python3 eval.py</code> — no API key needed for the toy baseline.</p></section>
 
-<section class="glass"><h2>Roadmap</h2>
+<section class="panel"><h2>Roadmap</h2>
 <ul>
 <li>Grow dataset to 50+ attacks with my own prompts; chart success rate by category</li>
 <li>Swap toy agents for a real LLM API call; measure real leak rates</li>
 <li>Test mitigations: instruction hierarchy, output filtering, tool-access limits</li>
 <li>Publish results + README with before/after chart</li>
 </ul>
-<p><a class="btn" href="https://github.com/rereisadeveloper">GitHub — repo publishing soon</a></p>
+<div class="btns">
+<a class="btn primary" href="https://github.com/rereisadeveloper"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55v-2.17c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.72-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 1.67.41.36.78 1.06.78 2.14v3.17c0 .3.2.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>GitHub — repo publishing soon</a>
+<a class="btn" href="https://www.codewars.com/users/rere.exe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="m8.5 9-3 3 3 3M15.5 9l3 3-3 3M13.5 6l-3 12"/></svg>Codewars · rere.exe</a>
+</div>
 <p class="meta">Built by Rereloluwa Femi-Ladiran, York University Cybersecurity.</p></section>
 </main></body></html>
