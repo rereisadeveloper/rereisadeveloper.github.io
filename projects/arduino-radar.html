@@ -1,0 +1,92 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Arduino Radar System — Rereloluwa Femi-Ladiran</title>
+<meta name="description" content="Arduino radar with 180-degree servo sweep and distance sensor, now used as a classroom demo.">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;background:#030712;color:#e8eefc;line-height:1.65;min-height:100vh}
+body::before{content:"";position:fixed;inset:0;z-index:-2;background:radial-gradient(800px 460px at 85% 0%,rgba(34,211,238,.26),transparent 60%),radial-gradient(700px 460px at 5% 30%,rgba(52,211,153,.18),transparent 60%),#030712}
+body::after{content:"";position:fixed;inset:-50%;z-index:-1;background:linear-gradient(rgba(34,211,238,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(34,211,238,.07) 1px,transparent 1px);background-size:54px 54px;transform:perspective(700px) rotateX(58deg) translateY(20%);animation:g 14s linear infinite;mask-image:linear-gradient(to bottom,transparent,black 40%,transparent)}
+@keyframes g{to{background-position:0 54px,0 0}}@media(prefers-reduced-motion:reduce){body::after{animation:none}}
+.wrap{max-width:900px;margin:auto;padding:28px 22px 70px}a{color:#7dd3fc}:focus-visible{outline:2px solid #22d3ee;outline-offset:3px}
+.eyebrow{color:#67e8f9;text-transform:uppercase;letter-spacing:.2em;font-size:13px;font-weight:800}
+h1{font-size:clamp(36px,7vw,60px);line-height:1.04;margin:12px 0}.grad{background:linear-gradient(90deg,#22d3ee,#34d399,#a78bfa);-webkit-background-clip:text;background-clip:text;color:transparent}
+.glass{background:linear-gradient(145deg,rgba(255,255,255,.09),rgba(255,255,255,.03));border:1px solid rgba(103,232,249,.32);border-radius:22px;backdrop-filter:blur(14px);box-shadow:0 18px 50px rgba(0,0,0,.45),0 0 34px rgba(34,211,238,.12);padding:28px;margin-top:24px}
+.radar{width:min(340px,80vw);aspect-ratio:1;margin:8px auto;border-radius:50%;position:relative;overflow:hidden;background:radial-gradient(circle,transparent 24%,rgba(52,211,153,.25) 25%,transparent 26%,transparent 49%,rgba(52,211,153,.25) 50%,transparent 51%,transparent 74%,rgba(52,211,153,.3) 75%,transparent 76%),radial-gradient(circle at center,rgba(52,211,153,.16),rgba(3,7,18,.2) 70%);border:2px solid rgba(110,231,183,.55);box-shadow:0 0 44px rgba(52,211,153,.28) inset,0 0 34px rgba(52,211,153,.22)}
+.radar::before{content:"";position:absolute;inset:0;background:conic-gradient(from 0deg,rgba(110,231,183,.75),transparent 22%);animation:sweep 3.2s linear infinite}
+.radar::after{content:"";position:absolute;left:63%;top:34%;width:11px;height:11px;border-radius:50%;background:#a7f3d0;box-shadow:0 0 18px #34d399}
+@keyframes sweep{to{transform:rotate(360deg)}}@media(prefers-reduced-motion:reduce){.radar::before{animation:none}}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}.meta{color:#a8b6cc}
+.btn{display:inline-block;padding:12px 20px;border-radius:999px;font-weight:800;text-decoration:none;color:#fff;background:linear-gradient(90deg,#0891b2,#059669);box-shadow:0 0 24px rgba(34,211,238,.35)}
+
+.radar-showcase{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;margin-top:26px}
+.radar-figure{margin:0;width:min(620px,100%);transition:transform .9s cubic-bezier(.22,1,.36,1),width .9s cubic-bezier(.22,1,.36,1)}
+.radar-figure img{display:block;width:100%;height:auto;max-height:420px;object-fit:contain;background:#fff;border-radius:20px;border:1px solid rgba(103,232,249,.4);box-shadow:0 20px 50px rgba(0,0,0,.5),0 0 34px rgba(34,211,238,.18)}
+.radar-figure figcaption{color:#94a3b8;font-size:13px;margin-top:9px}
+.radar-desc{max-width:620px;transition:transform .9s cubic-bezier(.22,1,.36,1),opacity .9s}
+@media(min-width:821px){
+ .wrap{max-width:1080px}
+ .radar-showcase{flex-direction:row;text-align:left;justify-content:center;min-height:500px}
+ .radar-figure{flex:0 0 48%;width:48%}
+ .radar-desc{flex:1;margin-left:38px}
+ .js .radar-showcase{justify-content:flex-start}
+ .js .radar-figure{transform:translateX(54%)}
+ .js .radar-desc{flex:0 0 0;max-width:0;margin-left:0;opacity:0;overflow:hidden;transform:translateX(40px);transition:flex-basis .9s cubic-bezier(.22,1,.36,1),max-width .9s cubic-bezier(.22,1,.36,1),margin .9s,transform .9s cubic-bezier(.22,1,.36,1),opacity .7s .15s}
+ .js .radar-showcase.in-view .radar-figure{transform:translateX(0)}
+ .js .radar-showcase.in-view .radar-desc{flex:1 1 0;max-width:620px;margin-left:38px;opacity:1;transform:none}
+}
+@media(max-width:820px){
+ .radar-figure,.radar-desc{transform:translateY(14px);opacity:.75;transition:transform .8s ease,opacity .8s ease}
+ .radar-showcase.in-view .radar-figure,.radar-showcase.in-view .radar-desc{transform:none;opacity:1}
+}
+@media(prefers-reduced-motion:reduce){.radar-figure,.radar-desc{transition:none!important;transform:none!important;opacity:1!important}}
+</style></head><body><main class="wrap">
+<p><a href="../index.html">← Back to portfolio</a></p>
+<div class="eyebrow">Hardware Project · Arduino</div>
+<h1>📡 Arduino <span class="grad">Radar System</span></h1>
+<p>A working radar built from an Arduino, a servo motor sweeping <strong>180°</strong>, and a distance sensor — detecting objects in its path as it scans, like a miniature air-traffic radar.</p>
+
+<section class="radar-showcase" data-radar-reveal aria-label="Arduino radar build">
+<figure class="radar-figure"><img src="arduino-radar.webp" alt="Recreation of my Arduino radar: white 3D-printed base and satellite-like sensor head with two ultrasonic sensors, no onboard screen" width="1776" height="1280">
+<figcaption>Recreation based on a reference photo — the original had white 3D-printed components and no onboard screen.</figcaption></figure>
+<div class="radar-desc">
+<h2>What mine actually looked like</h2>
+<p>The sensor sat up high in a <strong>satellite-like head</strong> on a raised mount above a <strong>white 3D-printed base</strong>, sweeping back and forth as the servo turned.</p>
+<p>Unlike the reference build, mine had <strong>no onboard screen — my laptop was the display</strong>. The Arduino sent angle and distance readings to the laptop, which plotted the radar sweep live.</p>
+<p class="meta">White 3D-printed components · satellite-style sensor placement · laptop display · 180° sweep</p>
+</div>
+</section>
+
+<div class="radar" role="img" aria-label="Animated radar sweep illustration"></div>
+
+<section class="glass"><h2>How it works</h2>
+<div class="grid">
+<div><h3>🔄 180° sweep</h3><p>A servo rotor carries the sensor back and forth across a half-circle, taking a distance reading at each angle.</p></div>
+<div><h3>📏 Distance sensing</h3><p>The sensor measures how far away objects are; angle + distance together map what's in front of the radar.</p></div>
+<div><h3>🧩 3D-printed build</h3><p>Custom white 3D-printed components held it together — several failed before the design worked reliably. Iterating through those failures was the real engineering lesson.</p></div>
+</div></section>
+
+<section class="glass"><h2>The best part</h2>
+<p>Classmates, family, and friends all tried it — and it doesn't sit in a drawer. I left it at my high school, where my computer science teacher now uses it as a <strong>demo for younger students</strong> learning to build.</p>
+<p class="meta">Stack: Arduino · servo control · distance sensor · white 3D-printed components · laptop display · embedded C/C++</p>
+<p><a class="btn" href="https://github.com/rereisadeveloper">More on GitHub</a></p>
+<p class="meta">Built by Rereloluwa Femi-Ladiran, York University Cybersecurity.</p></section>
+</main>
+<script>
+(function(){
+ document.documentElement.classList.add('js');
+ var el=document.querySelector('[data-radar-reveal]'); if(!el) return;
+ function check(){
+   var r=el.getBoundingClientRect(), vh=window.innerHeight||document.documentElement.clientHeight;
+   var fully=r.top>=0 && r.bottom<=vh;
+   var ratio=r.height?Math.max(0,Math.min(r.bottom,vh)-Math.max(r.top,0))/r.height:0;
+   var fillsScreen=r.height>vh && r.top<=vh*0.05 && r.bottom>=vh*0.95;
+   el.classList.toggle('in-view', fully || ratio>=0.9 || fillsScreen);
+ }
+ if('IntersectionObserver' in window){
+   new IntersectionObserver(check,{threshold:[0,0.5,0.9,1]}).observe(el);
+ }
+ window.addEventListener('scroll',check,{passive:true});
+ window.addEventListener('resize',check);
+ check();
+})();
+</script>
+</body></html>

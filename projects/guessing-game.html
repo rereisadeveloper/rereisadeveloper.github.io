@@ -1,0 +1,108 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Number Guessing Game — Rereloluwa Femi-Ladiran</title>
+<meta name="description" content="Playable number guessing game: set a range, the computer picks a secret number, guess with higher/lower hints.">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;background:#030712;color:#e8eefc;line-height:1.6;min-height:100vh}
+body::before{content:"";position:fixed;inset:0;z-index:-2;background:radial-gradient(800px 460px at 85% 0%,rgba(52,211,153,.24),transparent 60%),radial-gradient(700px 460px at 5% 30%,rgba(34,211,238,.24),transparent 60%),#030712}
+body::after{content:"";position:fixed;inset:-50%;z-index:-1;background:linear-gradient(rgba(52,211,153,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(52,211,153,.07) 1px,transparent 1px);background-size:54px 54px;transform:perspective(700px) rotateX(58deg) translateY(20%);animation:g 14s linear infinite;mask-image:linear-gradient(to bottom,transparent,black 40%,transparent)}
+@keyframes g{to{background-position:0 54px,0 0}}@media(prefers-reduced-motion:reduce){body::after{animation:none}}
+.wrap{max-width:820px;margin:auto;padding:28px 22px 70px}a{color:#7dd3fc}:focus-visible{outline:2px solid #34d399;outline-offset:3px}
+.eyebrow{color:#6ee7b7;text-transform:uppercase;letter-spacing:.2em;font-size:13px;font-weight:800}
+h1{font-size:clamp(38px,7vw,62px);line-height:1.02;margin:12px 0}.grad{background:linear-gradient(90deg,#34d399,#22d3ee,#a78bfa);-webkit-background-clip:text;background-clip:text;color:transparent}
+.glass{background:linear-gradient(145deg,rgba(255,255,255,.09),rgba(255,255,255,.03));border:1px solid rgba(110,231,183,.32);border-radius:22px;backdrop-filter:blur(14px);box-shadow:0 18px 50px rgba(0,0,0,.45),0 0 34px rgba(52,211,153,.12);padding:28px;margin-top:26px}
+.row{display:flex;gap:14px;flex-wrap:wrap;align-items:end}.field{flex:1;min-width:140px}
+label{display:block;font-weight:700;margin-bottom:6px}input{width:100%;padding:13px 14px;border-radius:12px;border:1px solid rgba(125,211,252,.45);background:rgba(3,7,18,.75);color:#fff;font-size:17px}
+button{padding:13px 22px;border-radius:999px;font-weight:800;border:0;cursor:pointer;background:linear-gradient(90deg,#059669,#0891b2);color:#fff;box-shadow:0 0 24px rgba(52,211,153,.35)}
+button.secondary{background:rgba(255,255,255,.06);border:1px solid rgba(125,211,252,.45);box-shadow:none;color:#e8eefc}
+button:disabled{opacity:.45;cursor:not-allowed}
+#msg{font-size:20px;font-weight:800;min-height:32px;margin:20px 0 6px}#msg.win{color:#6ee7b7;text-shadow:0 0 18px rgba(52,211,153,.7)}#msg.err{color:#fca5a5}
+.meta{color:#a8b6cc}.history{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.chip{border:1px solid rgba(125,211,252,.35);border-radius:999px;padding:4px 12px;background:rgba(255,255,255,.05)}
+[hidden]{display:none!important}
+</style></head><body><main class="wrap">
+<p><a href="../index.html">← Back to portfolio</a></p>
+<div class="eyebrow">Playable Project · JavaScript</div>
+<h1>🎯 Number <span class="grad">Guessing Game</span></h1>
+<p>You make the range. The computer generates a random secret number inside it. Then guess — it tells you higher or lower until you get it.</p>
+
+<section class="glass" aria-labelledby="setup-h">
+<h2 id="setup-h">1 · Set your range</h2>
+<form id="range-form" novalidate>
+<div class="row">
+<div class="field"><label for="min">Minimum</label><input id="min" name="min" type="number" step="1" value="1" required></div>
+<div class="field"><label for="max">Maximum</label><input id="max" name="max" type="number" step="1" value="100" required></div>
+<button type="submit">🎲 Generate secret number</button>
+</div></form>
+
+<div id="play" hidden>
+<h2>2 · Make your guess</h2>
+<p class="meta" id="range-label"></p>
+<form id="guess-form" novalidate><div class="row">
+<div class="field"><label for="guess">Your guess</label><input id="guess" name="guess" type="number" step="1" required autocomplete="off"></div>
+<button type="submit" id="guess-btn">Guess</button>
+<button type="button" class="secondary" id="reset">↺ New range / reset</button>
+</div></form>
+</div>
+
+<p id="msg" role="status" aria-live="polite">Set a range to start.</p>
+<p class="meta">Tries: <strong id="tries">0</strong></p>
+<div class="history" id="history" aria-label="Previous guesses"></div>
+</section>
+
+<section class="glass"><h2>How it works</h2>
+<p>Vanilla JavaScript, no libraries. The secret is <code>Math.floor(Math.random() * (max - min + 1)) + min</code> — every integer in your range is equally likely, endpoints included. Inputs are validated (whole numbers, min &lt; max, guesses inside the range), tries are counted, and reset clears everything for a new range.</p>
+<p class="meta">Built by Rereloluwa Femi-Ladiran · <a href="https://github.com/rereisadeveloper">GitHub</a></p></section>
+</main>
+<script>
+"use strict";
+function createGame(min,max,random){
+  random=random||Math.random;
+  if(!Number.isInteger(min)||!Number.isInteger(max)) throw new Error("Range values must be whole numbers.");
+  if(min>=max) throw new Error("Minimum must be less than maximum.");
+  var secret=Math.floor(random()*(max-min+1))+min, tries=0, done=false;
+  return {
+    min:min,max:max,
+    get tries(){return tries}, get done(){return done},
+    guess:function(n){
+      if(done) return {ok:false,error:"Game over — start a new range to play again."};
+      if(!Number.isInteger(n)) return {ok:false,error:"Enter a whole number guess."};
+      if(n<min||n>max) return {ok:false,error:"Guess must be between "+min+" and "+max+"." };
+      tries++;
+      if(n===secret){done=true;return{ok:true,result:"win",tries:tries,message:"🎉 You got it in "+tries+(tries===1?" try":" tries")+"! The number was "+secret+"."};}
+      return {ok:true,result:n<secret?"higher":"lower",tries:tries,
+        message:n<secret?"⬆️ Higher — try a bigger number.":"⬇️ Lower — try a smaller number."};
+    }
+  };
+}
+if(typeof module!=="undefined"&&module.exports) module.exports={createGame:createGame};
+
+if(typeof document!=="undefined"){
+  var game=null;
+  var $=function(id){return document.getElementById(id)};
+  function say(text,cls){var m=$("msg");m.textContent=text;m.className=cls||"";}
+  $("range-form").addEventListener("submit",function(e){
+    e.preventDefault();
+    var min=Number($("min").value),max=Number($("max").value);
+    try{game=createGame(min,max);}catch(err){say("⚠️ "+err.message,"err");return;}
+    $("play").hidden=false;$("tries").textContent="0";$("history").innerHTML="";
+    $("range-label").textContent="Secret number generated between "+min+" and "+max+". Good luck!";
+    $("guess-btn").disabled=false;$("guess").value="";$("guess").focus();
+    say("Secret number locked in. Make your first guess!");
+  });
+  $("guess-form").addEventListener("submit",function(e){
+    e.preventDefault();if(!game)return;
+    var n=Number($("guess").value),r=game.guess(n);
+    if(!r.ok){say("⚠️ "+r.error,"err");return;}
+    $("tries").textContent=String(r.tries);
+    var chip=document.createElement("span");chip.className="chip";
+    chip.textContent=n+(r.result==="win"?" ✓":r.result==="higher"?" ↑":" ↓");
+    $("history").appendChild(chip);
+    say(r.message,r.result==="win"?"win":"");
+    if(r.result==="win")$("guess-btn").disabled=true;
+    $("guess").value="";$("guess").focus();
+  });
+  $("reset").addEventListener("click",function(){
+    game=null;$("play").hidden=true;$("tries").textContent="0";$("history").innerHTML="";
+    say("Set a new range to play again.");$("min").focus();
+  });
+}
+</script></body></html>
