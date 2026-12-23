@@ -1,16 +1,17 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Rereloluwa Femi-Ladiran — Cybersecurity @ York University</title>
 <meta name="description" content="York University cybersecurity student building AI security, Python and web projects. Seeking Summer 2027 internships in Toronto.">
-<link rel="stylesheet" href="style.css"></head><body>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("rf-theme")||"dark"}catch(e){document.documentElement.dataset.theme="dark"}</script><script src="theme.js" defer></script><link rel="stylesheet" href="style.css"></head><body>
 
 <div class="nav-shell"><nav class="bubble-nav" aria-label="Main">
 <a class="logo" href="#top">RF.</a>
 <a class="bubble" href="#projects">Projects</a>
 <a class="bubble" href="#skills">Skills</a>
+<a class="bubble" href="#stack">Stack</a>
 <a class="bubble" href="#certs">Certifications</a>
 <a class="bubble" href="#contact">Contact</a>
 <a class="bubble" href="https://www.codewars.com/users/rere.exe">Codewars</a>
-</nav></div>
+<button type="button" class="bubble theme-toggle" data-theme-toggle aria-pressed="false" aria-label="Toggle light and dark mode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.5 4.5l2 2M17.5 17.5l2 2M19.5 4.5l-2 2M6.5 17.5l-2 2"/></svg><span class="theme-label">Light</span></button></nav></div>
 
 <header class="hero" id="top"><div class="wrap">
 <div class="eyebrow">Cybersecurity @ York University · Toronto, Canada</div>
@@ -35,7 +36,7 @@
 <p class="lead">Three builds, each with its own page — play one, read the Python, see the hardware. Honest labels: in-progress work says so.</p>
 <div class="grid">
 
-<article class="card">
+<article class="card" data-tooltip="Playable build">
 <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/></svg></div>
 <span class="tag">Playable · JavaScript</span><h3>Number Guessing Game</h3>
 <p>You set the range. The computer picks a secret number inside it. Guess with higher/lower hints and see how few tries you need.</p>
@@ -68,12 +69,24 @@
 <section id="skills"><div class="wrap"><h2>Skills</h2>
 <p class="lead">What I build with today. Tableau, Power BI, and cloud are learning goals, not claimed experience.</p>
 <div class="skills">
-<span class="pill">Python</span><span class="pill">JavaScript</span><span class="pill">HTML5</span><span class="pill">CSS3</span>
-<span class="pill">SQL</span><span class="pill">Git</span><span class="pill">GitHub</span><span class="pill">Cybersecurity</span>
-<span class="pill">AI / Machine Learning</span><span class="pill">Data Analysis</span><span class="pill">Data Structures &amp; Algorithms</span>
-<span class="pill">Arduino</span><span class="pill">Responsive Web Design</span>
+<span class="pill" data-tooltip="Python · equipped">Python</span><span class="pill" data-tooltip="JavaScript · equipped">JavaScript</span><span class="pill" data-tooltip="HTML5 · equipped">HTML5</span><span class="pill" data-tooltip="CSS3 · equipped">CSS3</span>
+<span class="pill" data-tooltip="SQL · equipped">SQL</span><span class="pill" data-tooltip="Git · equipped">Git</span><span class="pill" data-tooltip="GitHub · equipped">GitHub</span><span class="pill" data-tooltip="Cybersecurity · equipped">Cybersecurity</span>
+<span class="pill" data-tooltip="AI / Machine Learning · equipped">AI / Machine Learning</span><span class="pill" data-tooltip="Data Analysis · equipped">Data Analysis</span><span class="pill" data-tooltip="Data Structures &amp; Algorithms · equipped">Data Structures &amp; Algorithms</span>
+<span class="pill" data-tooltip="Arduino · equipped">Arduino</span><span class="pill" data-tooltip="Responsive Web Design · equipped">Responsive Web Design</span>
 </div></div></section>
 
+
+<section id="stack"><div class="wrap"><h2>Stack the Blocks</h2>
+<p class="lead">Click each skill and certificate block to place it in the tower. Stack all nine to craft the build.</p>
+<div class="stack-layout">
+<div><h3>Inventory</h3><div id="block-tray"><button type="button" class="mc-block" data-block="python" data-tooltip="Place Python block">Python<small>language</small></button><button type="button" class="mc-block" data-block="javascript" data-tooltip="Place JavaScript block">JavaScript<small>language</small></button><button type="button" class="mc-block" data-block="sql" data-tooltip="Place SQL block">SQL<small>queries</small></button><button type="button" class="mc-block" data-block="git" data-tooltip="Place Git block">Git<small>version control</small></button><button type="button" class="mc-block" data-block="aiml" data-tooltip="Place AI / ML block">AI / ML<small>certificate</small></button><button type="button" class="mc-block" data-block="data" data-tooltip="Place Data Analysis block">Data Analysis<small>certificate</small></button><button type="button" class="mc-block" data-block="web" data-tooltip="Place Web Design block">Web Design<small>certificate</small></button><button type="button" class="mc-block" data-block="dsa" data-tooltip="Place DSA block">DSA<small>algorithms</small></button><button type="button" class="mc-block" data-block="cyber" data-tooltip="Place Cybersecurity block">Cybersecurity<small>core block</small></button></div></div>
+<div class="tower-wrap"><h3>Build Tower</h3>
+<div id="block-tower" aria-live="polite"></div>
+<div class="stack-meter" aria-hidden="true"><div id="stack-bar"></div></div>
+<p id="stack-count">0 / 9 blocks stacked</p>
+<p id="stack-msg" hidden></p>
+<button type="button" class="secondary" id="stack-reset">Break it down / Reset</button>
+</div></div></div></section>
 <section id="certs"><div class="wrap"><h2>Certifications &amp; Education</h2>
 <div class="grid">
 <article class="card"><h3>York University</h3><p>B.Sc. Cybersecurity, 2026–2030. Coursework: object-oriented programming, discrete math, linear algebra, calculus, probability, microeconomics.</p></article>
@@ -115,4 +128,4 @@
  check();
 })();
 </script>
-</body></html>
+<script src="stack.js" defer></script></body></html>
