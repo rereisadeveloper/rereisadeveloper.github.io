@@ -258,3 +258,4 @@ footer{border-top:none}
 #json-view{margin-top:16px;max-height:420px;overflow:auto;border:3px solid var(--fg);border-radius:4px;box-shadow:6px 6px 0 var(--line)}
 #fav-btn[aria-pressed="true"]{background:var(--inv-bg);color:var(--inv-fg)}
 @media(min-width:900px){#certs .grid{display:flex;flex-wrap:wrap;justify-content:center}#certs .card{flex:0 1 calc(33.333% - 12px)}}
+@media(min-width:760px){#certs .grid{display:flex!important;flex-wrap:wrap;justify-content:center!important}#certs .card{flex:0 1 calc(33.333% - 12px)!important}}
