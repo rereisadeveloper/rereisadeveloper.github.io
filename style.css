@@ -267,3 +267,58 @@ footer{margin-bottom:0}
 .recipe-result,.recipe-blurb{overflow-wrap:break-word;max-width:100%}
 @media(min-width:1000px){.recipe-grid{grid-template-columns:repeat(4,1fr)}}
 .grass-ground{display:block;width:100%;height:96px;background-color:#6b4a2f;background-image:linear-gradient(to bottom,#5fae3f 0,#5fae3f 28px,transparent 28px),repeating-conic-gradient(#7a5636 0% 25%,#5d3f27 0% 50%);background-size:100% 100%,32px 32px;background-position:0 0,0 28px}
+
+/* ---------- Mobile nav: Minecraft Menu button + dropdown panel ---------- */
+/* Desktop unchanged: button hidden, links wrapper is layout-transparent. */
+.mc-menu-btn{display:none}
+.nav-links{display:contents}
+@media(max-width:760px){
+  .nav-shell{padding:10px 12px 0;transform:none}
+  .bubble-nav{width:min(100%,560px);flex-wrap:wrap;justify-content:flex-start;
+    border-radius:6px;padding:8px;gap:8px;
+    box-shadow:6px 6px 0 var(--line),0 14px 34px var(--shadow)}
+  .nav-shell.nav-scrolled .bubble-nav{transform:none;box-shadow:6px 6px 0 var(--line),0 14px 34px var(--shadow)}
+  .nav-indicator{display:none}
+  .bubble-nav .logo{order:0;border-radius:4px;padding:12px 13px}
+  .bubble-nav .logo:hover{transform:none;border-radius:4px}
+  /* Chest/block button: grass-green lid, pixel-checker wood body, hard shadow. */
+  .mc-menu-btn{order:1;margin-left:auto;display:inline-flex;align-items:center;gap:10px;
+    font-family:'Press Start 2P',monospace;font-size:10px;line-height:1;color:#fff;
+    cursor:pointer;padding:13px 14px 11px;border:3px solid #000;border-radius:3px;
+    background:
+      linear-gradient(to bottom,#5fae3f 0,#5fae3f 7px,transparent 7px),
+      repeating-conic-gradient(#8a5a2b 0% 25%,#74481f 0% 50%) 0 7px/16px 16px,
+      #7a4f24;
+    box-shadow:inset -4px -4px 0 rgba(0,0,0,.35),inset 4px 4px 0 rgba(255,255,255,.18),4px 4px 0 var(--line);
+    image-rendering:pixelated;transition:transform .12s steps(2),box-shadow .12s steps(2)}
+  .mc-menu-btn:hover,.mc-menu-btn:focus-visible{transform:translate(-1px,-2px);
+    box-shadow:inset -4px -4px 0 rgba(0,0,0,.35),inset 4px 4px 0 rgba(255,255,255,.18),6px 6px 0 var(--fg)}
+  .mc-menu-btn:active{transform:translate(2px,2px) scale(.97);
+    box-shadow:inset -4px -4px 0 rgba(0,0,0,.35),inset 4px 4px 0 rgba(255,255,255,.18),1px 1px 0 var(--line)}
+  .mc-menu-icon{display:inline-flex;flex-direction:column;gap:3px;flex:none}
+  .mc-menu-icon span{display:block;width:18px;height:3px;background:#fff;
+    box-shadow:2px 2px 0 rgba(0,0,0,.45);transition:transform .15s steps(3),opacity .1s}
+  .mc-menu-icon span:nth-child(2){width:14px}
+  .bubble-nav.nav-open .mc-menu-icon span:nth-child(1){transform:translateY(6px) rotate(45deg)}
+  .bubble-nav.nav-open .mc-menu-icon span:nth-child(2){opacity:0}
+  .bubble-nav.nav-open .mc-menu-icon span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+  /* Theme toggle stays visible/accessible beside the Menu button. */
+  .bubble-nav button.theme-toggle{order:2;border-radius:4px;padding:10px 12px}
+  /* Dropdown panel: inventory/chest interior under the bar. */
+  .bubble-nav.has-mobile-menu .nav-links{display:none;order:3;flex:1 1 100%;
+    flex-direction:column;gap:8px;margin-top:2px;padding:12px;
+    border:3px solid var(--fg);border-radius:4px;background:var(--card);
+    box-shadow:inset -5px -5px 0 var(--line2),inset 5px 5px 0 var(--line)}
+  .bubble-nav.has-mobile-menu.nav-open .nav-links{display:flex;animation:nav-drop .22s steps(4)}
+  @keyframes nav-drop{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}
+  .nav-links a.bubble{width:100%;text-align:left;border-radius:4px;
+    border:2px solid var(--line);background:var(--bg);padding:14px 16px;font-size:15px}
+  .nav-links a.bubble:hover,.nav-links a.bubble:focus-visible{
+    transform:translateX(4px);border-radius:4px;box-shadow:4px 4px 0 var(--line)}
+  .nav-links a.bubble.active{transform:none;border-radius:4px;
+    background:var(--inv-bg);color:var(--inv-fg);box-shadow:4px 4px 0 var(--line)}
+}
+@media(max-width:760px) and (prefers-reduced-motion:reduce){
+  .bubble-nav.has-mobile-menu.nav-open .nav-links{animation:none}
+  .mc-menu-btn,.mc-menu-icon span{transition:none}
+}
