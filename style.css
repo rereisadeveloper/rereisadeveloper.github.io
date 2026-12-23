@@ -167,3 +167,24 @@ button svg{width:18px;height:18px}
 #stack-msg{font-family:'Press Start 2P',monospace;font-size:clamp(13px,2.4vw,18px);line-height:1.6;margin:18px 0}
 .bubble-nav button.bubble{background:transparent;color:var(--fg);border:2px solid var(--line)}
 .bubble-nav button.bubble:hover{background:var(--inv-bg);color:var(--inv-fg)}
+
+/* ---------- Transparent radar + Minecraft animations ---------- */
+.radar-figure img{background:transparent;border-radius:0;filter:drop-shadow(10px 12px 0 rgba(127,127,127,.35));animation:radar-bob 3.2s steps(8) infinite}
+@keyframes radar-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.px-particle{position:fixed;z-index:999;pointer-events:none;background:var(--fg);image-rendering:pixelated}
+.px-particle.grass{background:#5fae3f}
+.mc-reveal{opacity:0;transform:translateY(26px)}
+.mc-reveal.mc-in{opacity:1;transform:none;transition:opacity .45s steps(6),transform .45s steps(6)}
+.card,.btn,.pill,.mc-block{transition:transform .18s steps(3),box-shadow .18s steps(3),background .15s,color .15s}
+h1,h2{animation:head-pop .5s steps(5) both}
+@keyframes head-pop{from{transform:translateY(10px);opacity:0}to{transform:none;opacity:1}}
+/* Grass/dirt pixel strip (generic CSS pixel art) */
+.grass-strip{height:64px;image-rendering:pixelated;border-top:4px solid #3d7a28;
+ background:
+  repeating-linear-gradient(90deg,#67b844 0 16px,#57a83a 16px 32px,#74c34e 32px 48px,#4c9633 48px 64px) top/100% 22px no-repeat,
+  repeating-conic-gradient(#7a5230 0% 25%,#654326 0% 50%) 0 22px/32px 32px,
+  #654326}
+.grass-strip{box-shadow:inset 0 6px 0 rgba(255,255,255,.18),inset 0 -10px 0 rgba(0,0,0,.28)}
+.contact-grass{padding-top:44px}
+footer{border-top:none}
+@media(prefers-reduced-motion:reduce){.radar-figure img,h1,h2{animation:none}.mc-reveal{opacity:1;transform:none}}
