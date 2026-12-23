@@ -245,3 +245,16 @@ footer{border-top:none}
   .mc-block.recipe-needed,#crafted-msg{animation:none}
 }
 .mc-block.placed.recipe-have{opacity:.7}
+
+/* API Dictionary project */
+.chip-btn{font:inherit;background:var(--bg);color:var(--fg);cursor:pointer}
+.chip-btn:hover{background:var(--inv-bg);color:var(--inv-fg);transform:translateY(-2px);box-shadow:4px 4px 0 var(--line)}
+.dict-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap;margin-top:8px}
+.dict-head h2{margin:0;text-transform:capitalize}
+.dict-pos{font-family:'VT323',monospace;font-size:24px;letter-spacing:1px;margin:18px 0 6px;text-transform:uppercase}
+.dict-defs{margin:0;padding-left:22px;color:var(--muted);line-height:1.65}
+.dict-defs li{margin:6px 0}
+.dict-example{display:block;color:var(--faint);font-style:italic}
+#json-view{margin-top:16px;max-height:420px;overflow:auto;border:3px solid var(--fg);border-radius:4px;box-shadow:6px 6px 0 var(--line)}
+#fav-btn[aria-pressed="true"]{background:var(--inv-bg);color:var(--inv-fg)}
+@media(min-width:900px){#certs .grid{display:flex;flex-wrap:wrap;justify-content:center}#certs .card{flex:0 1 calc(33.333% - 12px)}}
