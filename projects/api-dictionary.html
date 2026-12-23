@@ -1,0 +1,224 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>API Dictionary — Rereloluwa Femi-Ladiran</title>
+<meta name="description" content="Interactive API and dictionaries demo: live word lookup from dictionaryapi.dev with an offline dictionary fallback, JSON viewer, search history and favorites.">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("rf-theme")||"dark"}catch(e){document.documentElement.dataset.theme="dark"}</script><script src="../theme.js" defer></script><link rel="stylesheet" href="../style.css"></head><body>
+<div class="nav-shell"><nav class="bubble-nav" aria-label="Main">
+<a class="logo" href="../index.html">RF.</a>
+<a class="bubble" href="../index.html#projects">Projects</a>
+<a class="bubble" href="guessing-game.html">Game</a>
+<a class="bubble" href="prompt-injection.html">AI Security</a>
+<a class="bubble" href="arduino-radar.html">Radar</a>
+<a class="bubble" href="api-dictionary.html">Dictionary</a>
+<a class="bubble" href="https://www.codewars.com/users/rere.exe">Codewars</a>
+<a class="bubble" href="../index.html#contact">Contact</a>
+<button type="button" class="bubble theme-toggle" data-theme-toggle aria-pressed="false" aria-label="Toggle light and dark mode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.5 4.5l2 2M17.5 17.5l2 2M19.5 4.5l-2 2M6.5 17.5l-2 2"/></svg><span class="theme-label">Light</span></button></nav></div>
+<main class="wrap narrow page">
+<a class="back" href="../index.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M20 12H5M11 5l-7 7 7 7"/></svg>Back to portfolio</a>
+<div class="eyebrow">Interactive Project · APIs + Dictionaries</div>
+<h1>API<br><span class="outline-text">Dictionary</span></h1>
+<p>Type a word. The page fetches it live from the free <strong>dictionaryapi.dev</strong> API and renders the JSON response. No connection? It falls back to a built-in offline dictionary object. Your searches and favorites are stored in JavaScript dictionaries (objects) too.</p>
+
+<section class="panel" aria-labelledby="lookup-h">
+<h2 id="lookup-h">1 · Look up a word</h2>
+<form id="dict-form" novalidate>
+<div class="row">
+<div class="field"><label for="word">Word</label><input id="word" name="word" type="text" placeholder="try: algorithm" autocomplete="off" required></div>
+<button type="submit" id="lookup-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>Look up</button>
+<button type="button" class="secondary" id="random-btn">Random word</button>
+</div></form>
+<p class="meta">Try: <button type="button" class="chip chip-btn" data-try="cybersecurity">cybersecurity</button> <button type="button" class="chip chip-btn" data-try="algorithm">algorithm</button> <button type="button" class="chip chip-btn" data-try="dictionary">dictionary</button> <button type="button" class="chip chip-btn" data-try="pixel">pixel</button></p>
+<p id="dict-msg" role="status" aria-live="polite">Search a word to see the API response rendered.</p>
+
+<div id="result" hidden>
+<div class="dict-head">
+<div><h2 id="r-word"></h2><p class="meta" id="r-phonetic"></p></div>
+<span class="tag" id="r-source"></span>
+</div>
+<div id="r-meanings"></div>
+<div class="row" style="margin-top:16px">
+<button type="button" class="secondary" id="fav-btn" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 20.5 4.7 13a4.9 4.9 0 0 1 7-6.8l.3.3.3-.3a4.9 4.9 0 0 1 7 6.8z"/></svg><span id="fav-label">Save to favorites</span></button>
+<button type="button" class="secondary" id="json-btn" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 3H7a2 2 0 0 0-2 2v4a2 2 0 0 1-2 2 2 2 0 0 1 2 2v4a2 2 0 0 0 2 2h1M16 3h1a2 2 0 0 1 2 2v4a2 2 0 0 0 2 2 2 2 0 0 0-2 2v4a2 2 0 0 1-2 2h-1"/></svg>View raw JSON</button>
+</div>
+<pre id="json-view" hidden tabindex="0" aria-label="Raw JSON response"></pre>
+</div>
+</section>
+
+<section class="panel" aria-labelledby="store-h">
+<h2 id="store-h">2 · Dictionaries in action</h2>
+<p>Two plain JavaScript objects power this panel: <code>history = { word: count }</code> counts every lookup, and <code>favorites = { word: entry }</code> stores the words you save. Click any chip to look it up again.</p>
+<h3>Search history <span class="meta" id="history-count"></span></h3>
+<div class="history" id="history-list"><span class="meta">Nothing searched yet.</span></div>
+<h3 style="margin-top:22px">Favorites</h3>
+<div class="history" id="fav-list"><span class="meta">No favorites yet — save a word above.</span></div>
+<p style="margin-top:18px"><button type="button" class="secondary" id="clear-btn">Clear history + favorites</button></p>
+</section>
+
+<section class="panel"><h2>How it works</h2>
+<p><code>fetch("https://api.dictionaryapi.dev/api/v2/entries/en/" + word)</code> returns JSON; the page reads <code>word</code>, <code>phonetic</code>, and each meaning's <code>partOfSpeech</code> and definitions, then builds the result with DOM methods (no <code>innerHTML</code> from the API, so response text can't inject markup). If the fetch fails, times out, or the word is missing, it checks an offline dictionary object first and says which source answered. Toggle <strong>View raw JSON</strong> to inspect exactly what came back.</p>
+<p class="meta">Built by Rereloluwa Femi-Ladiran · <a href="https://github.com/rereisadeveloper">GitHub</a> · <a href="https://www.codewars.com/users/rere.exe">Codewars</a></p></section>
+<div class="grass-strip" aria-hidden="true"></div></main>
+<script>
+"use strict";
+/* Offline fallback: a plain dictionary object, keyed by word. */
+var OFFLINE = {
+  algorithm: { word:"algorithm", phonetic:"/ˈæl.ɡə.rɪ.ðəm/", meanings:[{partOfSpeech:"noun",definitions:[{definition:"A step-by-step set of rules for solving a problem or completing a task.",example:"Sorting a list uses an algorithm."}]}]},
+  api: { word:"api", phonetic:"/ˌeɪ.piːˈaɪ/", meanings:[{partOfSpeech:"noun",definitions:[{definition:"Application Programming Interface: a defined way for programs to request data or actions from each other.",example:"This page calls a dictionary API."}]}]},
+  cybersecurity: { word:"cybersecurity", phonetic:"/ˈsaɪ.bɚ.sɪˌkjʊr.ə.t̬i/", meanings:[{partOfSpeech:"noun",definitions:[{definition:"The practice of protecting systems, networks and data from digital attacks.",example:"She studies cybersecurity at York."}]}]},
+  dictionary: { word:"dictionary", phonetic:"/ˈdɪk.ʃə.ner.i/", meanings:[{partOfSpeech:"noun",definitions:[{definition:"A reference that lists words with their meanings.",example:"Look it up in the dictionary."}]},{partOfSpeech:"noun",definitions:[{definition:"In programming, a data structure that maps keys to values.",example:"history = { word: count } is a dictionary."}]}]},
+  encryption: { word:"encryption", phonetic:"/ɪnˈkrɪp.ʃən/", meanings:[{partOfSpeech:"noun",definitions:[{definition:"Converting information into a coded form so only authorized parties can read it."}]}]},
+  firewall: { word:"firewall", phonetic:"/ˈfaɪɚ.wɑːl/", meanings:[{partOfSpeech:"noun",definitions:[{definition:"A system that monitors and controls network traffic based on security rules."}]}]},
+  javascript: { word:"javascript", phonetic:"/ˈdʒɑː.və.skrɪpt/", meanings:[{partOfSpeech:"noun",definitions:[{definition:"A programming language that runs in web browsers and on servers.",example:"This demo is vanilla JavaScript."}]}]},
+  pixel: { word:"pixel", phonetic:"/ˈpɪk.səl/", meanings:[{partOfSpeech:"noun",definitions:[{definition:"The smallest unit of a digital image, a single dot of colour.",example:"Minecraft art is built pixel by pixel."}]}]},
+  python: { word:"python", phonetic:"/ˈpaɪ.θɑːn/", meanings:[{partOfSpeech:"noun",definitions:[{definition:"A readable, general-purpose programming language.",example:"The eval harness is written in Python."}]},{partOfSpeech:"noun",definitions:[{definition:"A large non-venomous snake that constricts its prey."}]}]},
+  radar: { word:"radar", phonetic:"/ˈreɪ.dɑːr/", meanings:[{partOfSpeech:"noun",definitions:[{definition:"A system that detects objects by sending out waves and measuring reflections.",example:"My Arduino radar sweeps 180 degrees."}]}]}
+};
+function normalizeWord(raw){
+  return String(raw||"").trim().toLowerCase().replace(/[^a-z'-]/g,"");
+}
+/* Normalize either the live API array or an offline entry into one shape. */
+function parseEntry(data){
+  var e = Array.isArray(data) ? data[0] : data;
+  if(!e || !e.word) return null;
+  var phonetic = e.phonetic || "";
+  if(!phonetic && Array.isArray(e.phonetics)){
+    for(var i=0;i<e.phonetics.length;i++){ if(e.phonetics[i].text){ phonetic=e.phonetics[i].text; break; } }
+  }
+  var meanings = (e.meanings||[]).map(function(m){
+    return { partOfSpeech: m.partOfSpeech||"", definitions: (m.definitions||[]).slice(0,3).map(function(d){
+      return { definition: d.definition||"", example: d.example||"" };
+    })};
+  }).filter(function(m){ return m.definitions.length; });
+  if(!meanings.length) return null;
+  return { word: e.word, phonetic: phonetic, meanings: meanings };
+}
+/* Live fetch first, offline dictionary fallback. fetchFn is injectable for tests. */
+function lookupWord(raw, fetchFn){
+  var word = normalizeWord(raw);
+  if(!word) return Promise.resolve({ ok:false, error:"Type a word first." });
+  fetchFn = fetchFn || (typeof fetch!=="undefined" ? fetch : null);
+  function offline(reason){
+    if(OFFLINE[word]) return { ok:true, source:"offline", entry:parseEntry(OFFLINE[word]), raw:OFFLINE[word], note:reason };
+    return { ok:false, error:"No definition found for \""+word+"\"." + (reason?" ("+reason+")":"") };
+  }
+  if(!fetchFn) return Promise.resolve(offline("no network available"));
+  var url = "https://api.dictionaryapi.dev/api/v2/entries/en/" + encodeURIComponent(word);
+  return fetchFn(url).then(function(res){
+    if(!res.ok) throw new Error("API returned " + res.status);
+    return res.json();
+  }).then(function(data){
+    var entry = parseEntry(data);
+    if(!entry) return offline("API response had no usable entry");
+    return { ok:true, source:"live", entry:entry, raw:data };
+  }).catch(function(err){
+    return offline("live API unavailable, used offline dictionary");
+  });
+}
+/* History + favorites as dictionary objects. */
+function createStore(saved){
+  var history = (saved && saved.history) || {};
+  var favorites = (saved && saved.favorites) || {};
+  return {
+    history: history, favorites: favorites,
+    record: function(word){ word=normalizeWord(word); if(word) history[word]=(history[word]||0)+1; return history[word]||0; },
+    toggleFavorite: function(entry){
+      var w = normalizeWord(entry && entry.word);
+      if(!w) return false;
+      if(favorites[w]){ delete favorites[w]; return false; }
+      favorites[w] = entry; return true;
+    },
+    isFavorite: function(word){ return !!favorites[normalizeWord(word)]; },
+    historyList: function(){ return Object.keys(history).sort(function(a,b){return history[b]-history[a]||a.localeCompare(b);})
+      .map(function(w){ return { word:w, count:history[w] }; }); },
+    favoriteList: function(){ return Object.keys(favorites).sort(); },
+    clear: function(){ history={}; favorites={}; this.history=history; this.favorites=favorites; }
+  };
+}
+if(typeof module!=="undefined"&&module.exports) module.exports={OFFLINE:OFFLINE,normalizeWord:normalizeWord,parseEntry:parseEntry,lookupWord:lookupWord,createStore:createStore};
+if(typeof document!=="undefined"){
+  var $=function(id){return document.getElementById(id)};
+  var saved=null;
+  try{ saved=JSON.parse(localStorage.getItem("rf-dict-store")||"null"); }catch(e){}
+  var store=createStore(saved), current=null, currentRaw=null;
+  function persist(){ try{ localStorage.setItem("rf-dict-store",JSON.stringify({history:store.history,favorites:store.favorites})); }catch(e){} }
+  function say(t,cls){ var m=$("dict-msg"); m.textContent=t; m.className=cls||""; }
+  function chip(label,word){
+    var b=document.createElement("button"); b.type="button"; b.className="chip chip-btn"; b.textContent=label;
+    b.addEventListener("click",function(){ $("word").value=word; search(word); });
+    return b;
+  }
+  function renderStore(){
+    var hl=$("history-list"); hl.innerHTML="";
+    var list=store.historyList();
+    $("history-count").textContent=list.length?("· "+list.length+" unique word"+(list.length===1?"":"s")):"";
+    if(!list.length) hl.innerHTML='<span class="meta">Nothing searched yet.</span>';
+    list.forEach(function(h){ hl.appendChild(chip(h.word+" ×"+h.count,h.word)); });
+    var fl=$("fav-list"); fl.innerHTML="";
+    var favs=store.favoriteList();
+    if(!favs.length) fl.innerHTML='<span class="meta">No favorites yet — save a word above.</span>';
+    favs.forEach(function(w){ fl.appendChild(chip(w,w)); });
+    persist();
+  }
+  function renderResult(res){
+    current=res.entry; currentRaw=res.raw;
+    $("result").hidden=false;
+    $("r-word").textContent=res.entry.word;
+    $("r-phonetic").textContent=res.entry.phonetic||"";
+    $("r-source").textContent=res.source==="live"?"Live API":"Offline dictionary";
+    var box=$("r-meanings"); box.innerHTML="";
+    res.entry.meanings.forEach(function(m){
+      var h=document.createElement("h3"); h.className="dict-pos"; h.textContent=m.partOfSpeech; box.appendChild(h);
+      var ol=document.createElement("ol"); ol.className="dict-defs";
+      m.definitions.forEach(function(d){
+        var li=document.createElement("li"); li.textContent=d.definition;
+        if(d.example){ var ex=document.createElement("span"); ex.className="dict-example"; ex.textContent="“"+d.example+"”"; li.appendChild(ex); }
+        ol.appendChild(li);
+      });
+      box.appendChild(ol);
+    });
+    $("json-view").hidden=true; $("json-btn").setAttribute("aria-expanded","false");
+    updateFavBtn();
+  }
+  function updateFavBtn(){
+    var fav=current&&store.isFavorite(current.word);
+    $("fav-btn").setAttribute("aria-pressed",fav?"true":"false");
+    $("fav-label").textContent=fav?"Saved — tap to remove":"Save to favorites";
+  }
+  function search(raw){
+    var word=normalizeWord(raw);
+    if(!word){ say("Type a word first.","err"); return; }
+    say("Fetching \""+word+"\" from the API…");
+    $("lookup-btn").disabled=true;
+    lookupWord(word).then(function(res){
+      $("lookup-btn").disabled=false;
+      if(!res.ok){ $("result").hidden=true; current=null; say(res.error,"err"); return; }
+      store.record(res.entry.word); renderStore(); renderResult(res);
+      say(res.source==="live"
+        ? "Live result for \""+res.entry.word+"\" from dictionaryapi.dev."
+        : "Offline result for \""+res.entry.word+"\" — "+(res.note||"built-in dictionary")+".");
+    });
+  }
+  $("dict-form").addEventListener("submit",function(e){ e.preventDefault(); search($("word").value); });
+  document.querySelectorAll("[data-try]").forEach(function(b){
+    b.addEventListener("click",function(){ $("word").value=b.dataset.try; search(b.dataset.try); });
+  });
+  $("random-btn").addEventListener("click",function(){
+    var words=Object.keys(OFFLINE).concat(["serendipity","resilience","curiosity","block","craft","explore"]);
+    var w=words[Math.floor(Math.random()*words.length)];
+    $("word").value=w; search(w);
+  });
+  $("fav-btn").addEventListener("click",function(){
+    if(!current) return;
+    var now=store.toggleFavorite(current); renderStore(); updateFavBtn();
+    say(now?("Saved \""+current.word+"\" to favorites."):("Removed \""+current.word+"\" from favorites."));
+  });
+  $("json-btn").addEventListener("click",function(){
+    var v=$("json-view"), show=v.hidden;
+    if(show) v.textContent=JSON.stringify(currentRaw,null,2);
+    v.hidden=!show; $("json-btn").setAttribute("aria-expanded",show?"true":"false");
+  });
+  $("clear-btn").addEventListener("click",function(){
+    store.clear(); renderStore(); updateFavBtn(); say("History and favorites cleared.");
+  });
+  renderStore();
+}
+</script><script src="../scrollspy.js" defer></script><script src="../minecraft.js" defer></script></body></html>
