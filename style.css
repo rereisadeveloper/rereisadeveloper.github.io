@@ -262,3 +262,8 @@ footer{border-top:none}
 
 .grass-ground{height:96px;margin-top:0;image-rendering:pixelated;border-top:6px solid #3d7a28;background:linear-gradient(#5fae3f 0 28px,#6b4a2f 28px),repeating-conic-gradient(#7a5636 0 25%,#5d3f27 0 50%) 0 28px/32px 32px;background-blend-mode:normal;box-shadow:inset 0 8px 0 rgba(255,255,255,.18),inset 0 -14px 0 rgba(0,0,0,.3)}
 footer{margin-bottom:0}
+.recipe-card{border-radius:4px!important;overflow:hidden;min-width:0;box-sizing:border-box}
+.recipe-card:hover,.recipe-card:focus-visible{border-radius:4px!important;transform:translateY(-4px) scale(1)!important}
+.recipe-result,.recipe-blurb{overflow-wrap:break-word;max-width:100%}
+@media(min-width:1000px){.recipe-grid{grid-template-columns:repeat(4,1fr)}}
+.grass-ground{display:block;width:100%;height:96px;background-color:#6b4a2f;background-image:linear-gradient(to bottom,#5fae3f 0,#5fae3f 28px,transparent 28px),repeating-conic-gradient(#7a5636 0% 25%,#5d3f27 0% 50%);background-size:100% 100%,32px 32px;background-position:0 0,0 28px}
