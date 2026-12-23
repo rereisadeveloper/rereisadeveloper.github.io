@@ -259,3 +259,6 @@ footer{border-top:none}
 #fav-btn[aria-pressed="true"]{background:var(--inv-bg);color:var(--inv-fg)}
 @media(min-width:900px){#certs .grid{display:flex;flex-wrap:wrap;justify-content:center}#certs .card{flex:0 1 calc(33.333% - 12px)}}
 @media(min-width:760px){#certs .grid{display:flex!important;flex-wrap:wrap;justify-content:center!important}#certs .card{flex:0 1 calc(33.333% - 12px)!important}}
+
+.grass-ground{height:96px;margin-top:0;image-rendering:pixelated;border-top:6px solid #3d7a28;background:linear-gradient(#5fae3f 0 28px,#6b4a2f 28px),repeating-conic-gradient(#7a5636 0 25%,#5d3f27 0 50%) 0 28px/32px 32px;background-blend-mode:normal;box-shadow:inset 0 8px 0 rgba(255,255,255,.18),inset 0 -14px 0 rgba(0,0,0,.3)}
+footer{margin-bottom:0}
