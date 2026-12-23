@@ -77,7 +77,7 @@
 
 
 <section id="stack"><div class="wrap"><h2>Stack the Blocks</h2>
-<p class="lead">Click each skill and certificate block to place it in the tower. Stack all nine to craft the build.</p>
+<p class="lead">Click each skill and certificate block to place it in the tower. Open the recipe book: stack the right ingredients to craft a role.</p>
 <div class="stack-layout">
 <div><h3>Inventory</h3><div id="block-tray"><button type="button" class="mc-block" data-block="python" data-tooltip="Place Python block">Python<small>language</small></button><button type="button" class="mc-block" data-block="javascript" data-tooltip="Place JavaScript block">JavaScript<small>language</small></button><button type="button" class="mc-block" data-block="sql" data-tooltip="Place SQL block">SQL<small>queries</small></button><button type="button" class="mc-block" data-block="git" data-tooltip="Place Git block">Git<small>version control</small></button><button type="button" class="mc-block" data-block="aiml" data-tooltip="Place AI / ML block">AI / ML<small>certificate</small></button><button type="button" class="mc-block" data-block="data" data-tooltip="Place Data Analysis block">Data Analysis<small>certificate</small></button><button type="button" class="mc-block" data-block="web" data-tooltip="Place Web Design block">Web Design<small>certificate</small></button><button type="button" class="mc-block" data-block="dsa" data-tooltip="Place DSA block">DSA<small>algorithms</small></button><button type="button" class="mc-block" data-block="cyber" data-tooltip="Place Cybersecurity block">Cybersecurity<small>core block</small></button></div></div>
 <div class="tower-wrap"><h3>Build Tower</h3>
@@ -85,8 +85,16 @@
 <div class="stack-meter" aria-hidden="true"><div id="stack-bar"></div></div>
 <p id="stack-count">0 / 9 blocks stacked</p>
 <p id="stack-msg" hidden></p>
+<p id="crafted-msg" role="status" aria-live="polite" hidden></p>
 <button type="button" class="secondary" id="stack-reset">Break it down / Reset</button>
-</div></div></div></section>
+</div></div>
+<div class="recipe-book-wrap">
+<h3><span class="book-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 3h13a3 3 0 0 1 3 3v15H7a3 3 0 0 1-3-3z"/><path d="M4 18a3 3 0 0 1 3-3h13"/></svg></span> Recipe Book</h3>
+<p class="lead">Pick a recipe to highlight its ingredients, then stack those blocks to craft it.</p>
+<div id="recipe-book" class="recipe-grid"></div>
+<p id="recipe-hint" aria-live="polite" hidden></p>
+</div>
+</div></section>
 <section id="certs"><div class="wrap"><h2>Certifications &amp; Education</h2>
 <div class="grid">
 <article class="card"><h3>York University</h3><p>B.Sc. Cybersecurity, 2026–2030. Coursework: object-oriented programming, discrete math, linear algebra, calculus, probability, microeconomics.</p></article>
@@ -128,4 +136,4 @@
  check();
 })();
 </script>
-<script src="stack.js" defer></script><script src="minecraft.js" defer></script></body></html>
+<script src="scrollspy.js" defer></script><script src="stack.js" defer></script><script src="minecraft.js" defer></script></body></html>

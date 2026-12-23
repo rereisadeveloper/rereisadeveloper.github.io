@@ -188,3 +188,60 @@ h1,h2{animation:head-pop .5s steps(5) both}
 .contact-grass{padding-top:44px}
 footer{border-top:none}
 @media(prefers-reduced-motion:reduce){.radar-figure img,h1,h2{animation:none}.mc-reveal{opacity:1;transform:none}}
+
+/* ---------- Scrollspy bubble nav ---------- */
+.nav-shell{--nav-shift:0px;transform:translateX(var(--nav-shift));transition:transform .5s cubic-bezier(.34,1.6,.64,1)}
+.bubble-nav{position:relative;transition:box-shadow .3s,transform .3s}
+.nav-shell.nav-scrolled .bubble-nav{transform:scale(.97);box-shadow:0 14px 34px var(--shadow),5px 5px 0 var(--line)}
+.nav-indicator{position:absolute;left:0;top:0;width:0;height:0;border-radius:999px;background:var(--inv-bg);
+  opacity:0;pointer-events:none;z-index:0;
+  transition:left .45s cubic-bezier(.34,1.8,.64,1),top .45s cubic-bezier(.34,1.8,.64,1),
+    width .45s cubic-bezier(.34,1.8,.64,1),height .45s cubic-bezier(.34,1.8,.64,1),
+    border-radius .45s,opacity .25s}
+.nav-indicator.ready{opacity:1}
+.bubble-nav a.bubble,.bubble-nav .logo,.bubble-nav button.bubble{position:relative;z-index:1}
+.bubble-nav a.bubble.active{color:var(--inv-fg);transform:scale(1.14) translateY(-2px);
+  border-radius:62% 38% 55% 45%/58% 62% 38% 42%;box-shadow:3px 3px 0 var(--line)}
+.bubble-nav a.bubble.active:hover{transform:scale(1.18) translateY(-3px)}
+.bubble-nav .logo.active{box-shadow:0 0 0 3px var(--bg),0 0 0 6px var(--fg)}
+
+/* ---------- Recipe book ---------- */
+.recipe-book-wrap{margin-top:30px;border:3px solid var(--fg);border-radius:4px;padding:22px;
+  background:var(--card);box-shadow:8px 8px 0 var(--line)}
+.recipe-book-wrap h3{font-family:'Press Start 2P',monospace;font-size:15px;line-height:1.5;margin:0 0 8px;
+  display:flex;align-items:center;gap:12px}
+.book-icon{display:inline-flex;width:38px;height:38px;border:2px solid var(--fg);border-radius:50%;
+  align-items:center;justify-content:center;flex:none}
+.book-icon svg{width:20px;height:20px}
+.recipe-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:14px;margin-top:16px}
+.recipe-card{display:flex;flex-direction:column;align-items:flex-start;gap:8px;text-align:left;
+  width:100%;border:3px solid var(--line);border-radius:4px;background:var(--bg);color:var(--fg);
+  padding:16px;box-shadow:inset -5px -5px 0 var(--line2),4px 4px 0 var(--line);
+  transition:transform .18s steps(3),box-shadow .18s steps(3),border-color .15s}
+.recipe-card:hover{transform:translateY(-4px);border-color:var(--fg);box-shadow:inset -5px -5px 0 var(--line2),6px 7px 0 var(--fg);border-radius:4px}
+.recipe-card.selected{border-color:var(--fg);outline:3px dashed var(--fg);outline-offset:4px}
+.recipe-card.unlocked{background:var(--inv-bg);color:var(--inv-fg);border-color:var(--fg)}
+.recipe-result{font-family:'Press Start 2P',monospace;font-size:12px;line-height:1.6}
+.recipe-blurb{color:var(--muted);font-size:13.5px;font-weight:400}
+.recipe-card.unlocked .recipe-blurb{color:inherit;opacity:.75}
+.recipe-ingredients{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.ingredient{font-family:'VT323',monospace;font-size:17px;line-height:1;border:2px solid var(--line);
+  padding:4px 8px;background:var(--card);color:var(--muted)}
+.ingredient.have{border-color:var(--fg);background:var(--inv-bg);color:var(--inv-fg)}
+.recipe-card.unlocked .ingredient{border-color:var(--inv-fg)}
+.recipe-plus{font-family:'VT323',monospace;font-size:18px;color:var(--faint)}
+.recipe-state{font-family:'VT323',monospace;font-size:18px;letter-spacing:.05em;text-transform:uppercase}
+.recipe-card.unlocked .recipe-state::before{content:"✓ "}
+#recipe-hint{font-family:'VT323',monospace;font-size:21px;margin:16px 0 0}
+#crafted-msg{font-family:'Press Start 2P',monospace;font-size:clamp(12px,2.2vw,16px);line-height:1.6;margin:14px 0;
+  animation:craft-pop .4s steps(4)}
+@keyframes craft-pop{from{transform:scale(.85);opacity:0}to{transform:none;opacity:1}}
+.mc-block.recipe-needed{outline:3px dashed var(--fg);outline-offset:4px;animation:need-pulse .7s steps(2) infinite}
+.mc-block.recipe-have{outline:3px solid #5fae3f;outline-offset:3px}
+#block-tower .mc-block.recipe-have{box-shadow:inset -6px -6px 0 var(--line2),inset 6px 6px 0 var(--card),4px 4px 0 #5fae3f}
+@keyframes need-pulse{50%{transform:translateY(-5px) scale(1.05)}}
+@media(prefers-reduced-motion:reduce){
+  .nav-shell,.nav-indicator{transition:none}
+  .mc-block.recipe-needed,#crafted-msg{animation:none}
+}
+.mc-block.placed.recipe-have{opacity:.7}
