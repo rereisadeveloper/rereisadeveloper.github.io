@@ -44,7 +44,7 @@
 <section class="panel"><h2>How it works</h2>
 <p>Vanilla JavaScript, no libraries. The secret is <code>Math.floor(Math.random() * (max - min + 1)) + min</code> — every integer in your range is equally likely, endpoints included. Inputs are validated (whole numbers, min &lt; max, guesses inside the range), tries are counted, and reset clears everything for a new range.</p>
 <p class="meta">Built by Rereloluwa Femi-Ladiran · <a href="https://github.com/rereisadeveloper">GitHub</a> · <a href="https://www.codewars.com/users/rere.exe">Codewars</a></p></section>
-</main>
+<div class="grass-strip" aria-hidden="true"></div></main>
 <script>
 "use strict";
 function createGame(min,max,random){
@@ -97,4 +97,4 @@ if(typeof document!=="undefined"){
     say("Set a new range to play again.");$("min").focus();
   });
 }
-</script></body></html>
+</script><script src="../minecraft.js" defer></script></body></html>
