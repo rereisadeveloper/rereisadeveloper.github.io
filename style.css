@@ -437,3 +437,5 @@ section{scroll-margin-top:110px}
 .rf-flip,[data-theme="light"] .rf-flip{transform:none!important;transition:none!important}
 .theme-flipping .rf-flip{animation:none!important}
 .theme-flipping .rf-logo{animation:logo-burn .65s steps(7)!important}
+.bubble-nav a,.bubble-nav a.active,.bubble-nav button{color:var(--fg)!important;background:transparent!important}
+.rf-flip{transform:none!important;animation:none!important}
