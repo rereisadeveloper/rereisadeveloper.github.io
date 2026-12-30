@@ -417,3 +417,6 @@ footer{margin-bottom:0}
 .bubble-nav .logo.rf-logo:hover{transform:none;border-radius:0!important;background:transparent!important}
 section{scroll-margin-top:110px}
 .hero{padding-top:120px}
+.bubble-nav{background:var(--bg)!important}
+.bubble-nav .logo.rf-logo{background:transparent!important}
+#miner .pick{transform-origin:46px 42px}
