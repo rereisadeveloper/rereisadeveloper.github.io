@@ -430,3 +430,5 @@ section{scroll-margin-top:110px}
 #projects .card:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(0,0,0,.28)}
 #projects .card:last-child{grid-column:1/-1}
 @media(max-width:760px){#projects .grid{grid-template-columns:1fr!important}}
+.nav-indicator{display:none!important}
+.bubble-nav a.active{text-decoration:underline;text-underline-offset:5px}
