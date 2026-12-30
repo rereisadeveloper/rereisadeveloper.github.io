@@ -402,3 +402,14 @@ footer{margin-bottom:0}
 #miner .pick-head{transition:transform .3s steps(4)}
 @media(max-width:760px){#miner{right:4px;width:42px;height:58px}}
 @media(prefers-reduced-motion:reduce){#miner .pick{animation:none}}
+#projects .grid{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr))!important}
+#projects .card{flex:none!important}
+#miner{width:72px;height:96px;filter:drop-shadow(4px 4px 0 rgba(0,0,0,.35))}
+#miner.broken .pick{opacity:0;transform:translateY(26px) rotate(80deg);transition:all .35s steps(5)}
+#miner .shard{opacity:0}
+#miner.broken .shard{opacity:1;animation:shard-fall .6s steps(6) forwards}
+@keyframes shard-fall{to{transform:translateY(34px) rotate(120deg);opacity:0}}
+.rf-logo{color:var(--fg)!important}
+.rf-face{position:static!important;backface-visibility:visible!important}
+.rf-face g{fill:currentColor!important}
+[data-theme="light"] .rf-flip{transform:none}
