@@ -420,3 +420,5 @@ section{scroll-margin-top:110px}
 .bubble-nav{background:var(--bg)!important}
 .bubble-nav .logo.rf-logo{background:transparent!important}
 #miner .pick{transform-origin:46px 42px}
+#miner.broken svg{animation:look-around 2.4s steps(6) infinite;transform-origin:50% 30%}
+@keyframes look-around{0%,100%{transform:rotate(0)}25%{transform:rotate(-4deg) translateX(-2px)}55%{transform:rotate(4deg) translateX(2px)}75%{transform:rotate(0) translateY(2px)}}
