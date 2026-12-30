@@ -422,3 +422,11 @@ section{scroll-margin-top:110px}
 #miner .pick{transform-origin:46px 42px}
 #miner.broken svg{animation:look-around 2.4s steps(6) infinite;transform-origin:50% 30%}
 @keyframes look-around{0%,100%{transform:rotate(0)}25%{transform:rotate(-4deg) translateX(-2px)}55%{transform:rotate(4deg) translateX(2px)}75%{transform:rotate(0) translateY(2px)}}
+.rf-logo::before,.rf-logo::after,.rf-flip::before,.rf-flip::after{display:none!important;content:none!important}
+.bubble-nav .logo.active{background:transparent!important;box-shadow:none!important}
+.rf-logo{filter:none!important;animation:none!important}
+#projects .grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:22px}
+#projects .card{padding:28px;border-radius:18px;transition:transform .25s ease,box-shadow .25s ease}
+#projects .card:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(0,0,0,.28)}
+#projects .card:last-child{grid-column:1/-1}
+@media(max-width:760px){#projects .grid{grid-template-columns:1fr!important}}
