@@ -384,3 +384,6 @@ footer{margin-bottom:0}
 .theme-flipping .rf-logo{animation:logo-burn .65s steps(7)}
 @keyframes logo-burn{35%{filter:invert(1) brightness(1.6)}55%{filter:invert(1)}100%{filter:none}}
 @media(prefers-reduced-motion:reduce){.rf-flip::before,.rf-flip::after,.theme-flipping .rf-logo{animation:none}}
+.bubble-nav .logo.rf-logo{background:transparent!important;padding:4px!important;border-radius:4px!important;overflow:visible}
+.rf-flip{display:block;width:40px;height:40px}
+.rf-face{display:block;width:40px!important;height:40px!important;opacity:1!important}
