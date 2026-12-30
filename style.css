@@ -432,3 +432,5 @@ section{scroll-margin-top:110px}
 @media(max-width:760px){#projects .grid{grid-template-columns:1fr!important}}
 .nav-indicator{display:none!important}
 .bubble-nav a.active{text-decoration:underline;text-underline-offset:5px}
+.rf-flip::before{display:block!important;content:""!important;width:22px;height:26px;bottom:88%}
+.rf-flip::after{display:block!important;content:""!important;width:12px;height:18px;bottom:92%}
