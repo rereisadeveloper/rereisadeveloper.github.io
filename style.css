@@ -413,3 +413,7 @@ footer{margin-bottom:0}
 .rf-face{position:static!important;backface-visibility:visible!important}
 .rf-face g{fill:currentColor!important}
 [data-theme="light"] .rf-flip{transform:none}
+.bubble-nav .logo.rf-logo{background:transparent!important;box-shadow:none!important;border-radius:0!important}
+.bubble-nav .logo.rf-logo:hover{transform:none;border-radius:0!important;background:transparent!important}
+section{scroll-margin-top:110px}
+.hero{padding-top:120px}
