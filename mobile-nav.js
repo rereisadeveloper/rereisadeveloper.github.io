@@ -46,7 +46,7 @@
     button.setAttribute('aria-haspopup', 'true');
     button.setAttribute('aria-label', 'Open menu');
     button.innerHTML =
-      '<span class="mc-menu-icon" aria-hidden="true"><span></span><span></span><span></span></span>' +
+      '<span class="mc-chest" aria-hidden="true"><span class="mc-chest-lid"></span><span class="mc-chest-body"></span><span class="mc-chest-latch"></span></span>' +
       '<span class="mc-menu-label">Menu</span>';
 
     var logo = nav.querySelector('.logo');
