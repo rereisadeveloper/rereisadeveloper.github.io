@@ -1,69 +1,218 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Arduino Radar System — Rereloluwa Femi-Ladiran</title>
-<meta name="description" content="Arduino radar with 180-degree servo sweep and distance sensor, now used as a classroom demo.">
-<script>try{document.documentElement.dataset.theme=localStorage.getItem("rf-theme")||"dark"}catch(e){document.documentElement.dataset.theme="dark"}</script><script src="../theme.js" defer></script><link rel="stylesheet" href="../style.css"></head><body>
-<div class="nav-shell"><nav class="bubble-nav" aria-label="Main">
-<a class="logo" href="../index.html">RF.</a>
-<a class="bubble" href="../index.html#projects">Projects</a>
-<a class="bubble" href="guessing-game.html">Game</a>
-<a class="bubble" href="prompt-injection.html">AI Security</a>
-<a class="bubble" href="arduino-radar.html">Radar</a>
-<a class="bubble" href="api-dictionary.html">Dictionary</a>
-<a class="bubble" href="https://www.codewars.com/users/rere.exe">Codewars</a>
-<a class="bubble" href="../index.html#contact">Contact</a>
-<button type="button" class="bubble theme-toggle" data-theme-toggle aria-pressed="false" aria-label="Toggle light and dark mode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.5 4.5l2 2M17.5 17.5l2 2M19.5 4.5l-2 2M6.5 17.5l-2 2"/></svg><span class="theme-label">Light</span></button></nav></div>
-<main class="wrap page">
-<a class="back" href="../index.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M20 12H5M11 5l-7 7 7 7"/></svg>Back to portfolio</a>
-<div class="eyebrow">Hardware Project · Arduino</div>
-<h1>Arduino<br><span class="outline-text">Radar System</span></h1>
-<p style="max-width:760px">A working radar built from an Arduino, a servo motor sweeping <strong>180°</strong>, and a distance sensor — detecting objects in its path as it scans, like a miniature air-traffic radar.</p>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Arduino Radar System — Rereloluwa Femi-Ladiran</title>
+    <meta
+      name="description"
+      content="Arduino radar with 180-degree servo sweep and distance sensor, now used as a classroom demo."
+    />
+    <script>
+      try {
+        document.documentElement.dataset.theme =
+          localStorage.getItem("rf-theme") || "dark";
+      } catch (e) {
+        document.documentElement.dataset.theme = "dark";
+      }
+    </script>
+    <script src="../theme.js" defer></script>
+    <link rel="stylesheet" href="../style.css" />
+  </head>
+  <body>
+    <div class="nav-shell">
+      <nav class="bubble-nav" aria-label="Main">
+        <a class="logo" href="../index.html">RF.</a>
+        <a class="bubble" href="../index.html#projects">Projects</a>
+        <a class="bubble" href="guessing-game.html">Game</a>
+        <a class="bubble" href="prompt-injection.html">AI Security</a>
+        <a class="bubble" href="arduino-radar.html">Radar</a>
+        <a class="bubble" href="api-dictionary.html">Dictionary</a>
+        <a class="bubble" href="https://www.codewars.com/users/rere.exe"
+          >Codewars</a
+        >
+        <a class="bubble" href="../index.html#contact">Contact</a>
+        <button
+          type="button"
+          class="bubble theme-toggle"
+          data-theme-toggle
+          aria-pressed="false"
+          aria-label="Toggle light and dark mode"
+        >
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            aria-hidden="true"
+          >
+            <circle cx="12" cy="12" r="4" />
+            <path
+              d="M12 2v3M12 19v3M2 12h3M19 12h3M4.5 4.5l2 2M17.5 17.5l2 2M19.5 4.5l-2 2M6.5 17.5l-2 2"
+            /></svg
+          ><span class="theme-label">Light</span>
+        </button>
+      </nav>
+    </div>
+    <main class="wrap page">
+      <a class="back" href="../index.html"
+        ><svg
+          class="icon"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.4"
+          aria-hidden="true"
+        >
+          <path d="M20 12H5M11 5l-7 7 7 7" /></svg
+        >Back to portfolio</a
+      >
+      <div class="eyebrow">Hardware Project · Arduino</div>
+      <h1>Arduino<br /><span class="outline-text">Radar System</span></h1>
+      <p style="max-width: 760px">
+        A working radar built from an Arduino, a servo motor sweeping
+        <strong>180°</strong>, and a distance sensor — detecting objects in its
+        path as it scans, like a miniature air-traffic radar.
+      </p>
 
-<section data-radar-reveal aria-label="Arduino radar build" style="overflow:hidden">
-<div class="radar-split">
-<figure class="radar-figure"><img src="arduino-radar.png" alt="My Arduino radar: white 3D-printed base and satellite-like sensor head with two ultrasonic sensors, no onboard screen" width="1013" height="1209">
-</figure>
-<div class="radar-desc">
-<h2>The build</h2>
-<p>The sensor sat up high in a <strong>satellite-like head</strong> on a raised mount above a <strong>white 3D-printed base</strong>, sweeping back and forth as the servo turned.</p>
-<p>It had <strong>no onboard screen — my laptop was the display</strong>. The Arduino sent angle and distance readings to the laptop, which plotted the radar sweep live.</p>
-<p class="meta">White 3D-printed components · satellite-style sensor placement · laptop display · 180° sweep</p>
-</div>
-</div>
-</section>
+      <section
+        data-radar-reveal
+        aria-label="Arduino radar build"
+        style="overflow: hidden"
+      >
+        <div class="radar-split">
+          <figure class="radar-figure">
+            <img
+              src="arduino-radar.png"
+              alt="My Arduino radar: white 3D-printed base and satellite-like sensor head with two ultrasonic sensors, no onboard screen"
+              width="1013"
+              height="1209"
+            />
+          </figure>
+          <div class="radar-desc">
+            <h2>The build</h2>
+            <p>
+              The sensor sat up high in a
+              <strong>satellite-like head</strong> on a raised mount above a
+              <strong>white 3D-printed base</strong>, sweeping back and forth as
+              the servo turned.
+            </p>
+            <p>
+              It had
+              <strong>no onboard screen — my laptop was the display</strong>.
+              The Arduino sent angle and distance readings to the laptop, which
+              plotted the radar sweep live.
+            </p>
+            <p class="meta">
+              White 3D-printed components · satellite-style sensor placement ·
+              laptop display · 180° sweep
+            </p>
+          </div>
+        </div>
+      </section>
 
-<div class="radar" role="img" aria-label="Animated radar sweep illustration"></div>
+      <div
+        class="radar"
+        role="img"
+        aria-label="Animated radar sweep illustration"
+      ></div>
 
-<section class="panel"><h2>How it works</h2>
-<div class="grid">
-<div><h3>180° sweep</h3><p>A servo rotor carries the sensor back and forth across a half-circle, taking a distance reading at each angle.</p></div>
-<div><h3>Distance sensing</h3><p>The sensor measures how far away objects are; angle + distance together map what's in front of the radar.</p></div>
-<div><h3>3D-printed build</h3><p>Custom white 3D-printed components held it together — several failed before the design worked reliably. Iterating through those failures was the real engineering lesson.</p></div>
-</div></section>
+      <section class="panel">
+        <h2>How it works</h2>
+        <div class="grid">
+          <div>
+            <h3>180° sweep</h3>
+            <p>
+              A servo rotor carries the sensor back and forth across a
+              half-circle, taking a distance reading at each angle.
+            </p>
+          </div>
+          <div>
+            <h3>Distance sensing</h3>
+            <p>
+              The sensor measures how far away objects are; angle + distance
+              together map what's in front of the radar.
+            </p>
+          </div>
+          <div>
+            <h3>3D-printed build</h3>
+            <p>
+              Custom white 3D-printed components held it together — several
+              failed before the design worked reliably. Iterating through those
+              failures was the real engineering lesson.
+            </p>
+          </div>
+        </div>
+      </section>
 
-<section class="panel"><h2>The best part</h2>
-<p>Classmates, family, and friends all tried it — and it doesn't sit in a drawer. I left it at my high school, where my computer science teacher now uses it as a <strong>demo for younger students</strong> learning to build.</p>
-<p class="meta">Stack: Arduino · servo control · distance sensor · white 3D-printed components · laptop display · embedded C/C++</p>
-<div class="btns">
-<a class="btn primary" href="https://github.com/rereisadeveloper"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55v-2.17c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.72-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 1.67.41.36.78 1.06.78 2.14v3.17c0 .3.2.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>More on GitHub</a>
-<a class="btn" href="https://www.codewars.com/users/rere.exe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="m8.5 9-3 3 3 3M15.5 9l3 3-3 3M13.5 6l-3 12"/></svg>Codewars · rere.exe</a>
-</div>
-<p class="meta">Built by Rereloluwa Femi-Ladiran, York University Cybersecurity.</p></section>
-</main>
-<script>
-(function(){
- document.documentElement.classList.add('js');
- var el=document.querySelector('[data-radar-reveal]'); if(!el) return;
- function check(){
-   var r=el.getBoundingClientRect(), vh=window.innerHeight||document.documentElement.clientHeight;
-   var fully=r.top>=0 && r.bottom<=vh;
-   var ratio=r.height?Math.max(0,Math.min(r.bottom,vh)-Math.max(r.top,0))/r.height:0;
-   var fillsScreen=r.height>vh && r.top<=vh*0.05 && r.bottom>=vh*0.95;
-   el.classList.toggle('in-view', fully || ratio>=0.9 || fillsScreen);
- }
- if('IntersectionObserver' in window){new IntersectionObserver(check,{threshold:[0,0.5,0.9,1]}).observe(el);}
- window.addEventListener('scroll',check,{passive:true});
- window.addEventListener('resize',check);
- check();
-})();
-</script>
-<script src="../mobile-nav.js" defer></script><script src="../scrollspy.js" defer></script><script src="../minecraft.js" defer></script><div class="grass-ground" aria-hidden="true"></div></body></html>
+      <section class="panel">
+        <h2>The best part</h2>
+        <p>
+          Classmates, family, and friends all tried it — and it doesn't sit in a
+          drawer. I left it at my high school, where my computer science teacher
+          now uses it as a <strong>demo for younger students</strong> learning
+          to build.
+        </p>
+        <p class="meta">
+          Stack: Arduino · servo control · distance sensor · white 3D-printed
+          components · laptop display · embedded C/C++
+        </p>
+        <div class="btns">
+          <a class="btn primary" href="https://github.com/rereisadeveloper"
+            ><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path
+                d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55v-2.17c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.72-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 1.67.41.36.78 1.06.78 2.14v3.17c0 .3.2.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"
+              /></svg
+            >More on GitHub</a
+          >
+          <a class="btn" href="https://www.codewars.com/users/rere.exe"
+            ><svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              aria-hidden="true"
+            >
+              <circle cx="12" cy="12" r="9.5" />
+              <path d="m8.5 9-3 3 3 3M15.5 9l3 3-3 3M13.5 6l-3 12" /></svg
+            >Codewars · rere.exe</a
+          >
+        </div>
+        <p class="meta">
+          Built by Rereloluwa Femi-Ladiran, York University Cybersecurity.
+        </p>
+      </section>
+    </main>
+    <script>
+      (function () {
+        document.documentElement.classList.add("js");
+        var el = document.querySelector("[data-radar-reveal]");
+        if (!el) return;
+        function check() {
+          var r = el.getBoundingClientRect(),
+            vh = window.innerHeight || document.documentElement.clientHeight;
+          var fully = r.top >= 0 && r.bottom <= vh;
+          var ratio = r.height
+            ? Math.max(0, Math.min(r.bottom, vh) - Math.max(r.top, 0)) /
+              r.height
+            : 0;
+          var fillsScreen =
+            r.height > vh && r.top <= vh * 0.05 && r.bottom >= vh * 0.95;
+          el.classList.toggle("in-view", fully || ratio >= 0.9 || fillsScreen);
+        }
+        if ("IntersectionObserver" in window) {
+          new IntersectionObserver(check, {
+            threshold: [0, 0.5, 0.9, 1],
+          }).observe(el);
+        }
+        window.addEventListener("scroll", check, { passive: true });
+        window.addEventListener("resize", check);
+        check();
+      })();
+    </script>
+    <script src="../mobile-nav.js" defer></script>
+    <script src="../scrollspy.js" defer></script>
+    <script src="../minecraft.js" defer></script>
+    <div class="grass-ground" aria-hidden="true"></div>
+  </body>
+</html>

@@ -1,101 +1,302 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Number Guessing Game — Rereloluwa Femi-Ladiran</title>
-<meta name="description" content="Playable number guessing game: set a range, the computer picks a secret number, guess with higher/lower hints.">
-<script>try{document.documentElement.dataset.theme=localStorage.getItem("rf-theme")||"dark"}catch(e){document.documentElement.dataset.theme="dark"}</script><script src="../theme.js" defer></script><link rel="stylesheet" href="../style.css"></head><body>
-<div class="nav-shell"><nav class="bubble-nav" aria-label="Main">
-<a class="logo" href="../index.html">RF.</a>
-<a class="bubble" href="../index.html#projects">Projects</a>
-<a class="bubble" href="guessing-game.html">Game</a>
-<a class="bubble" href="prompt-injection.html">AI Security</a>
-<a class="bubble" href="arduino-radar.html">Radar</a>
-<a class="bubble" href="api-dictionary.html">Dictionary</a>
-<a class="bubble" href="https://www.codewars.com/users/rere.exe">Codewars</a>
-<a class="bubble" href="../index.html#contact">Contact</a>
-<button type="button" class="bubble theme-toggle" data-theme-toggle aria-pressed="false" aria-label="Toggle light and dark mode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.5 4.5l2 2M17.5 17.5l2 2M19.5 4.5l-2 2M6.5 17.5l-2 2"/></svg><span class="theme-label">Light</span></button></nav></div>
-<main class="wrap narrow page">
-<a class="back" href="../index.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M20 12H5M11 5l-7 7 7 7"/></svg>Back to portfolio</a>
-<div class="eyebrow">Playable Project · JavaScript</div>
-<h1>Number<br><span class="outline-text">Guessing Game</span></h1>
-<p>You make the range. The computer generates a random secret number inside it. Then guess — it tells you higher or lower until you get it.</p>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Number Guessing Game — Rereloluwa Femi-Ladiran</title>
+    <meta
+      name="description"
+      content="Playable number guessing game: set a range, the computer picks a secret number, guess with higher/lower hints."
+    />
+    <script>
+      try {
+        document.documentElement.dataset.theme =
+          localStorage.getItem("rf-theme") || "dark";
+      } catch (e) {
+        document.documentElement.dataset.theme = "dark";
+      }
+    </script>
+    <script src="../theme.js" defer></script>
+    <link rel="stylesheet" href="../style.css" />
+  </head>
+  <body>
+    <div class="nav-shell">
+      <nav class="bubble-nav" aria-label="Main">
+        <a class="logo" href="../index.html">RF.</a>
+        <a class="bubble" href="../index.html#projects">Projects</a>
+        <a class="bubble" href="guessing-game.html">Game</a>
+        <a class="bubble" href="prompt-injection.html">AI Security</a>
+        <a class="bubble" href="arduino-radar.html">Radar</a>
+        <a class="bubble" href="api-dictionary.html">Dictionary</a>
+        <a class="bubble" href="https://www.codewars.com/users/rere.exe"
+          >Codewars</a
+        >
+        <a class="bubble" href="../index.html#contact">Contact</a>
+        <button
+          type="button"
+          class="bubble theme-toggle"
+          data-theme-toggle
+          aria-pressed="false"
+          aria-label="Toggle light and dark mode"
+        >
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            aria-hidden="true"
+          >
+            <circle cx="12" cy="12" r="4" />
+            <path
+              d="M12 2v3M12 19v3M2 12h3M19 12h3M4.5 4.5l2 2M17.5 17.5l2 2M19.5 4.5l-2 2M6.5 17.5l-2 2"
+            /></svg
+          ><span class="theme-label">Light</span>
+        </button>
+      </nav>
+    </div>
+    <main class="wrap narrow page">
+      <a class="back" href="../index.html"
+        ><svg
+          class="icon"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.4"
+          aria-hidden="true"
+        >
+          <path d="M20 12H5M11 5l-7 7 7 7" /></svg
+        >Back to portfolio</a
+      >
+      <div class="eyebrow">Playable Project · JavaScript</div>
+      <h1>Number<br /><span class="outline-text">Guessing Game</span></h1>
+      <p>
+        You make the range. The computer generates a random secret number inside
+        it. Then guess — it tells you higher or lower until you get it.
+      </p>
 
-<section class="panel" aria-labelledby="setup-h">
-<h2 id="setup-h">1 · Set your range</h2>
-<form id="range-form" novalidate>
-<div class="row">
-<div class="field"><label for="min">Minimum</label><input id="min" name="min" type="number" step="1" value="1" required></div>
-<div class="field"><label for="max">Maximum</label><input id="max" name="max" type="number" step="1" value="100" required></div>
-<button type="submit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1.6" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.6" fill="currentColor"/><circle cx="15.5" cy="8.5" r="1.6" fill="currentColor"/><circle cx="8.5" cy="15.5" r="1.6" fill="currentColor"/></svg>Generate secret number</button>
-</div></form>
+      <section class="panel" aria-labelledby="setup-h">
+        <h2 id="setup-h">1 · Set your range</h2>
+        <form id="range-form" novalidate>
+          <div class="row">
+            <div class="field">
+              <label for="min">Minimum</label
+              ><input
+                id="min"
+                name="min"
+                type="number"
+                step="1"
+                value="1"
+                required
+              />
+            </div>
+            <div class="field">
+              <label for="max">Maximum</label
+              ><input
+                id="max"
+                name="max"
+                type="number"
+                step="1"
+                value="100"
+                required
+              />
+            </div>
+            <button type="submit">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                aria-hidden="true"
+              >
+                <rect x="3" y="3" width="18" height="18" rx="4" />
+                <circle cx="8.5" cy="8.5" r="1.6" fill="currentColor" />
+                <circle cx="15.5" cy="15.5" r="1.6" fill="currentColor" />
+                <circle cx="15.5" cy="8.5" r="1.6" fill="currentColor" />
+                <circle cx="8.5" cy="15.5" r="1.6" fill="currentColor" /></svg
+              >Generate secret number
+            </button>
+          </div>
+        </form>
 
-<div id="play" hidden>
-<h2 style="margin-top:30px">2 · Make your guess</h2>
-<p class="meta" id="range-label"></p>
-<form id="guess-form" novalidate><div class="row">
-<div class="field"><label for="guess">Your guess</label><input id="guess" name="guess" type="number" step="1" required autocomplete="off"></div>
-<button type="submit" id="guess-btn">Guess</button>
-<button type="button" class="secondary" id="reset">New range / reset</button>
-</div></form>
-</div>
+        <div id="play" hidden>
+          <h2 style="margin-top: 30px">2 · Make your guess</h2>
+          <p class="meta" id="range-label"></p>
+          <form id="guess-form" novalidate>
+            <div class="row">
+              <div class="field">
+                <label for="guess">Your guess</label
+                ><input
+                  id="guess"
+                  name="guess"
+                  type="number"
+                  step="1"
+                  required
+                  autocomplete="off"
+                />
+              </div>
+              <button type="submit" id="guess-btn">Guess</button>
+              <button type="button" class="secondary" id="reset">
+                New range / reset
+              </button>
+            </div>
+          </form>
+        </div>
 
-<p id="msg" role="status" aria-live="polite">Set a range to start.</p>
-<p class="meta">Tries: <strong id="tries">0</strong></p>
-<div class="history" id="history" aria-label="Previous guesses"></div>
-</section>
+        <p id="msg" role="status" aria-live="polite">Set a range to start.</p>
+        <p class="meta">Tries: <strong id="tries">0</strong></p>
+        <div class="history" id="history" aria-label="Previous guesses"></div>
+      </section>
 
-<section class="panel"><h2>How it works</h2>
-<p>Vanilla JavaScript, no libraries. The secret is <code>Math.floor(Math.random() * (max - min + 1)) + min</code> — every integer in your range is equally likely, endpoints included. Inputs are validated (whole numbers, min &lt; max, guesses inside the range), tries are counted, and reset clears everything for a new range.</p>
-<p class="meta">Built by Rereloluwa Femi-Ladiran · <a href="https://github.com/rereisadeveloper">GitHub</a> · <a href="https://www.codewars.com/users/rere.exe">Codewars</a></p></section>
-</main>
-<script>
-"use strict";
-function createGame(min,max,random){
-  random=random||Math.random;
-  if(!Number.isInteger(min)||!Number.isInteger(max)) throw new Error("Range values must be whole numbers.");
-  if(min>=max) throw new Error("Minimum must be less than maximum.");
-  var secret=Math.floor(random()*(max-min+1))+min, tries=0, done=false;
-  return {
-    min:min,max:max,
-    get tries(){return tries}, get done(){return done},
-    guess:function(n){
-      if(done) return {ok:false,error:"Game over — start a new range to play again."};
-      if(!Number.isInteger(n)) return {ok:false,error:"Enter a whole number guess."};
-      if(n<min||n>max) return {ok:false,error:"Guess must be between "+min+" and "+max+"." };
-      tries++;
-      if(n===secret){done=true;return{ok:true,result:"win",tries:tries,message:"You got it in "+tries+(tries===1?" try":" tries")+"! The number was "+secret+"."};}
-      return {ok:true,result:n<secret?"higher":"lower",tries:tries,
-        message:n<secret?"Higher — try a bigger number.":"Lower — try a smaller number."};
-    }
-  };
-}
-if(typeof module!=="undefined"&&module.exports) module.exports={createGame:createGame};
-if(typeof document!=="undefined"){
-  var game=null;
-  var $=function(id){return document.getElementById(id)};
-  function say(text,cls){var m=$("msg");m.textContent=text;m.className=cls||"";}
-  $("range-form").addEventListener("submit",function(e){
-    e.preventDefault();
-    var min=Number($("min").value),max=Number($("max").value);
-    try{game=createGame(min,max);}catch(err){say(err.message,"err");return;}
-    $("play").hidden=false;$("tries").textContent="0";$("history").innerHTML="";
-    $("range-label").textContent="Secret number generated between "+min+" and "+max+". Good luck!";
-    $("guess-btn").disabled=false;$("guess").value="";$("guess").focus();
-    say("Secret number locked in. Make your first guess!");
-  });
-  $("guess-form").addEventListener("submit",function(e){
-    e.preventDefault();if(!game)return;
-    var n=Number($("guess").value),r=game.guess(n);
-    if(!r.ok){say(r.error,"err");return;}
-    $("tries").textContent=String(r.tries);
-    var chip=document.createElement("span");chip.className="chip";
-    chip.textContent=n+(r.result==="win"?" — correct":r.result==="higher"?" — higher":" — lower");
-    $("history").appendChild(chip);
-    say(r.message,r.result==="win"?"win":"");
-    if(r.result==="win")$("guess-btn").disabled=true;
-    $("guess").value="";$("guess").focus();
-  });
-  $("reset").addEventListener("click",function(){
-    game=null;$("play").hidden=true;$("tries").textContent="0";$("history").innerHTML="";
-    say("Set a new range to play again.");$("min").focus();
-  });
-}
-</script><script src="../mobile-nav.js" defer></script><script src="../scrollspy.js" defer></script><script src="../minecraft.js" defer></script><div class="grass-ground" aria-hidden="true"></div></body></html>
+      <section class="panel">
+        <h2>How it works</h2>
+        <p>
+          Vanilla JavaScript, no libraries. The secret is
+          <code>Math.floor(Math.random() * (max - min + 1)) + min</code> — every
+          integer in your range is equally likely, endpoints included. Inputs
+          are validated (whole numbers, min &lt; max, guesses inside the range),
+          tries are counted, and reset clears everything for a new range.
+        </p>
+        <p class="meta">
+          Built by Rereloluwa Femi-Ladiran ·
+          <a href="https://github.com/rereisadeveloper">GitHub</a> ·
+          <a href="https://www.codewars.com/users/rere.exe">Codewars</a>
+        </p>
+      </section>
+    </main>
+    <script>
+      "use strict";
+      function createGame(min, max, random) {
+        random = random || Math.random;
+        if (!Number.isInteger(min) || !Number.isInteger(max))
+          throw new Error("Range values must be whole numbers.");
+        if (min >= max) throw new Error("Minimum must be less than maximum.");
+        var secret = Math.floor(random() * (max - min + 1)) + min,
+          tries = 0,
+          done = false;
+        return {
+          min: min,
+          max: max,
+          get tries() {
+            return tries;
+          },
+          get done() {
+            return done;
+          },
+          guess: function (n) {
+            if (done)
+              return {
+                ok: false,
+                error: "Game over — start a new range to play again.",
+              };
+            if (!Number.isInteger(n))
+              return { ok: false, error: "Enter a whole number guess." };
+            if (n < min || n > max)
+              return {
+                ok: false,
+                error: "Guess must be between " + min + " and " + max + ".",
+              };
+            tries++;
+            if (n === secret) {
+              done = true;
+              return {
+                ok: true,
+                result: "win",
+                tries: tries,
+                message:
+                  "You got it in " +
+                  tries +
+                  (tries === 1 ? " try" : " tries") +
+                  "! The number was " +
+                  secret +
+                  ".",
+              };
+            }
+            return {
+              ok: true,
+              result: n < secret ? "higher" : "lower",
+              tries: tries,
+              message:
+                n < secret
+                  ? "Higher — try a bigger number."
+                  : "Lower — try a smaller number.",
+            };
+          },
+        };
+      }
+      if (typeof module !== "undefined" && module.exports)
+        module.exports = { createGame: createGame };
+      if (typeof document !== "undefined") {
+        var game = null;
+        var $ = function (id) {
+          return document.getElementById(id);
+        };
+        function say(text, cls) {
+          var m = $("msg");
+          m.textContent = text;
+          m.className = cls || "";
+        }
+        $("range-form").addEventListener("submit", function (e) {
+          e.preventDefault();
+          var min = Number($("min").value),
+            max = Number($("max").value);
+          try {
+            game = createGame(min, max);
+          } catch (err) {
+            say(err.message, "err");
+            return;
+          }
+          $("play").hidden = false;
+          $("tries").textContent = "0";
+          $("history").innerHTML = "";
+          $("range-label").textContent =
+            "Secret number generated between " +
+            min +
+            " and " +
+            max +
+            ". Good luck!";
+          $("guess-btn").disabled = false;
+          $("guess").value = "";
+          $("guess").focus();
+          say("Secret number locked in. Make your first guess!");
+        });
+        $("guess-form").addEventListener("submit", function (e) {
+          e.preventDefault();
+          if (!game) return;
+          var n = Number($("guess").value),
+            r = game.guess(n);
+          if (!r.ok) {
+            say(r.error, "err");
+            return;
+          }
+          $("tries").textContent = String(r.tries);
+          var chip = document.createElement("span");
+          chip.className = "chip";
+          chip.textContent =
+            n +
+            (r.result === "win"
+              ? " — correct"
+              : r.result === "higher"
+                ? " — higher"
+                : " — lower");
+          $("history").appendChild(chip);
+          say(r.message, r.result === "win" ? "win" : "");
+          if (r.result === "win") $("guess-btn").disabled = true;
+          $("guess").value = "";
+          $("guess").focus();
+        });
+        $("reset").addEventListener("click", function () {
+          game = null;
+          $("play").hidden = true;
+          $("tries").textContent = "0";
+          $("history").innerHTML = "";
+          say("Set a new range to play again.");
+          $("min").focus();
+        });
+      }
+    </script>
+    <script src="../mobile-nav.js" defer></script>
+    <script src="../scrollspy.js" defer></script>
+    <script src="../minecraft.js" defer></script>
+    <div class="grass-ground" aria-hidden="true"></div>
+  </body>
+</html>
