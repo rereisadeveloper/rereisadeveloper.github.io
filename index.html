@@ -1,161 +1,741 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Rereloluwa Femi-Ladiran — Cybersecurity @ York University</title>
-<meta name="description" content="York University cybersecurity student building AI security, Python and web projects. Seeking Summer 2027 internships in Toronto.">
-<script>try{document.documentElement.dataset.theme=localStorage.getItem("rf-theme")||"dark"}catch(e){document.documentElement.dataset.theme="dark"}</script><script src="theme.js" defer></script><link rel="icon" type="image/svg+xml" href="favicon.svg"><link rel="apple-touch-icon" href="favicon.svg"><link rel="stylesheet" href="style.css?v=1798605422"></head><body>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Rereloluwa Femi-Ladiran — Cybersecurity @ York University</title>
+    <meta
+      name="description"
+      content="York University cybersecurity student building AI security, Python and web projects. Seeking Summer 2027 internships in Toronto."
+    />
+    <script>
+      try {
+        document.documentElement.dataset.theme =
+          localStorage.getItem("rf-theme") || "dark";
+      } catch (e) {
+        document.documentElement.dataset.theme = "dark";
+      }
+    </script>
+    <script src="theme.js" defer></script>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="apple-touch-icon" href="favicon.svg" />
+    <link rel="stylesheet" href="style.css?v=1798605422" />
+  </head>
+  <body>
+    <div class="nav-shell">
+      <nav class="bubble-nav" aria-label="Main">
+        <a class="logo rf-logo" href="#top" aria-label="R home"
+          ><span class="rf-flip"
+            ><svg class="rf-face" viewBox="0 0 64 64" aria-hidden="true">
+              <g fill="#fff">
+                <rect x="15" y="4" width="5" height="5" />
+                <rect x="45" y="4" width="5" height="5" />
+                <rect x="15" y="9" width="5" height="5" />
+                <rect x="20" y="9" width="5" height="5" />
+                <rect x="30" y="9" width="5" height="5" />
+                <rect x="40" y="9" width="5" height="5" />
+                <rect x="45" y="9" width="5" height="5" />
+                <rect x="15" y="14" width="5" height="5" />
+                <rect x="20" y="14" width="5" height="5" />
+                <rect x="25" y="14" width="5" height="5" />
+                <rect x="30" y="14" width="5" height="5" />
+                <rect x="35" y="14" width="5" height="5" />
+                <rect x="40" y="14" width="5" height="5" />
+                <rect x="45" y="14" width="5" height="5" />
+                <rect x="15" y="19" width="5" height="5" />
+                <rect x="20" y="19" width="5" height="5" />
+                <rect x="25" y="19" width="5" height="5" />
+                <rect x="30" y="19" width="5" height="5" />
+                <rect x="35" y="19" width="5" height="5" />
+                <rect x="40" y="19" width="5" height="5" />
+                <rect x="45" y="19" width="5" height="5" />
+                <rect x="20" y="27" width="5" height="5" />
+                <rect x="25" y="27" width="5" height="5" />
+                <rect x="30" y="27" width="5" height="5" />
+                <rect x="35" y="27" width="5" height="5" />
+                <rect x="20" y="32" width="5" height="5" />
+                <rect x="40" y="32" width="5" height="5" />
+                <rect x="20" y="37" width="5" height="5" />
+                <rect x="40" y="37" width="5" height="5" />
+                <rect x="20" y="42" width="5" height="5" />
+                <rect x="25" y="42" width="5" height="5" />
+                <rect x="30" y="42" width="5" height="5" />
+                <rect x="35" y="42" width="5" height="5" />
+                <rect x="20" y="47" width="5" height="5" />
+                <rect x="30" y="47" width="5" height="5" />
+                <rect x="20" y="52" width="5" height="5" />
+                <rect x="35" y="52" width="5" height="5" />
+                <rect x="20" y="57" width="5" height="5" />
+                <rect x="40" y="57" width="5" height="5" />
+              </g></svg></span
+        ></a>
+        <a class="bubble" href="#projects">Projects</a>
+        <a class="bubble" href="#skills">Skills</a>
+        <a class="bubble" href="#stack">Stack</a>
+        <a class="bubble" href="#certs">Certifications</a>
+        <a class="bubble" href="#contact">Contact</a>
+        <a class="bubble" href="https://www.codewars.com/users/rere.exe"
+          >Codewars</a
+        >
+        <button
+          type="button"
+          class="bubble theme-toggle"
+          data-theme-toggle
+          aria-pressed="false"
+          aria-label="Toggle light and dark mode"
+        >
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            aria-hidden="true"
+          >
+            <circle cx="12" cy="12" r="4" />
+            <path
+              d="M12 2v3M12 19v3M2 12h3M19 12h3M4.5 4.5l2 2M17.5 17.5l2 2M19.5 4.5l-2 2M6.5 17.5l-2 2"
+            /></svg
+          ><span class="theme-label">Light</span>
+        </button>
+      </nav>
+    </div>
 
-<div class="nav-shell"><nav class="bubble-nav" aria-label="Main">
-<a class="logo rf-logo" href="#top" aria-label="R home"><span class="rf-flip"><svg class="rf-face" viewBox="0 0 64 64" aria-hidden="true"><g fill="#fff"><rect x="15" y="4" width="5" height="5"/><rect x="45" y="4" width="5" height="5"/><rect x="15" y="9" width="5" height="5"/><rect x="20" y="9" width="5" height="5"/><rect x="30" y="9" width="5" height="5"/><rect x="40" y="9" width="5" height="5"/><rect x="45" y="9" width="5" height="5"/><rect x="15" y="14" width="5" height="5"/><rect x="20" y="14" width="5" height="5"/><rect x="25" y="14" width="5" height="5"/><rect x="30" y="14" width="5" height="5"/><rect x="35" y="14" width="5" height="5"/><rect x="40" y="14" width="5" height="5"/><rect x="45" y="14" width="5" height="5"/><rect x="15" y="19" width="5" height="5"/><rect x="20" y="19" width="5" height="5"/><rect x="25" y="19" width="5" height="5"/><rect x="30" y="19" width="5" height="5"/><rect x="35" y="19" width="5" height="5"/><rect x="40" y="19" width="5" height="5"/><rect x="45" y="19" width="5" height="5"/><rect x="20" y="27" width="5" height="5"/><rect x="25" y="27" width="5" height="5"/><rect x="30" y="27" width="5" height="5"/><rect x="35" y="27" width="5" height="5"/><rect x="20" y="32" width="5" height="5"/><rect x="40" y="32" width="5" height="5"/><rect x="20" y="37" width="5" height="5"/><rect x="40" y="37" width="5" height="5"/><rect x="20" y="42" width="5" height="5"/><rect x="25" y="42" width="5" height="5"/><rect x="30" y="42" width="5" height="5"/><rect x="35" y="42" width="5" height="5"/><rect x="20" y="47" width="5" height="5"/><rect x="30" y="47" width="5" height="5"/><rect x="20" y="52" width="5" height="5"/><rect x="35" y="52" width="5" height="5"/><rect x="20" y="57" width="5" height="5"/><rect x="40" y="57" width="5" height="5"/></g></svg></span></a>
-<a class="bubble" href="#projects">Projects</a>
-<a class="bubble" href="#skills">Skills</a>
-<a class="bubble" href="#stack">Stack</a>
-<a class="bubble" href="#certs">Certifications</a>
-<a class="bubble" href="#contact">Contact</a>
-<a class="bubble" href="https://www.codewars.com/users/rere.exe">Codewars</a>
-<button type="button" class="bubble theme-toggle" data-theme-toggle aria-pressed="false" aria-label="Toggle light and dark mode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.5 4.5l2 2M17.5 17.5l2 2M19.5 4.5l-2 2M6.5 17.5l-2 2"/></svg><span class="theme-label">Light</span></button></nav></div>
+    <header class="hero" id="top">
+      <div class="wrap">
+        <div class="eyebrow">
+          Cybersecurity @ York University · Toronto, Canada
+        </div>
+        <h1>Rereloluwa<br /><span class="outline-text">Femi-Ladiran</span></h1>
+        <p class="sub">
+          First-year cybersecurity student building at the intersection of
+          <strong>AI security, Python, and web development</strong> — freelance
+          developer since 2024, now red-teaming LLM agents and shipping security
+          tools.
+        </p>
+        <div class="status">
+          <span class="dot" aria-hidden="true"></span> Seeking Summer 2027
+          internships · Cybersecurity / AI / Data / Software
+        </div>
+        <div class="btns">
+          <a class="btn primary" href="#projects"
+            >Explore projects
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.4"
+              aria-hidden="true"
+            >
+              <path d="M4 12h15M13 5l7 7-7 7" /></svg
+          ></a>
+          <a class="btn" href="https://github.com/rereisadeveloper">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path
+                d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55v-2.17c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.72-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 1.67.41.36.78 1.06.78 2.14v3.17c0 .3.2.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"
+              /></svg
+            >GitHub</a
+          >
+          <a
+            class="btn"
+            href="https://www.linkedin.com/in/rereloluwa-femi-ladiran/"
+          >
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path
+                d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.55C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.72C24 .77 23.2 0 22.22 0z"
+              /></svg
+            >LinkedIn</a
+          >
+          <a class="btn" href="mailto:rereloluwafemi@gmail.com">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              aria-hidden="true"
+            >
+              <rect x="2.5" y="5" width="19" height="14" rx="2" />
+              <path d="m3 7 9 6 9-6" /></svg
+            >Email me</a
+          >
+          <a class="btn" href="https://www.codewars.com/users/rere.exe">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              aria-hidden="true"
+            >
+              <circle cx="12" cy="12" r="9.5" />
+              <path d="m8.5 9-3 3 3 3M15.5 9l3 3-3 3M13.5 6l-3 12" /></svg
+            >Codewars</a
+          >
+        </div>
+      </div>
+    </header>
 
-<header class="hero" id="top"><div class="wrap">
-<div class="eyebrow">Cybersecurity @ York University · Toronto, Canada</div>
-<h1>Rereloluwa<br><span class="outline-text">Femi-Ladiran</span></h1>
-<p class="sub">First-year cybersecurity student building at the intersection of <strong>AI security, Python, and web development</strong> — freelance developer since 2024, now red-teaming LLM agents and shipping security tools.</p>
-<div class="status"><span class="dot" aria-hidden="true"></span> Seeking Summer 2027 internships · Cybersecurity / AI / Data / Software</div>
-<div class="btns">
-<a class="btn primary" href="#projects">Explore projects
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M4 12h15M13 5l7 7-7 7"/></svg></a>
-<a class="btn" href="https://github.com/rereisadeveloper">
-<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55v-2.17c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.72-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 1.67.41.36.78 1.06.78 2.14v3.17c0 .3.2.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>GitHub</a>
-<a class="btn" href="https://www.linkedin.com/in/rereloluwa-femi-ladiran/">
-<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.55C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.72C24 .77 23.2 0 22.22 0z"/></svg>LinkedIn</a>
-<a class="btn" href="mailto:rereloluwafemi@gmail.com">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Email me</a>
-<a class="btn" href="https://www.codewars.com/users/rere.exe">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="m8.5 9-3 3 3 3M15.5 9l3 3-3 3M13.5 6l-3 12"/></svg>Codewars</a>
-</div>
-</div></header>
+    <section id="projects">
+      <div class="wrap">
+        <h2>Projects</h2>
+        <p class="lead">
+          Five builds — play one, read the Python, see the hardware, call an
+          API, hunt brute-force logins. Honest labels: in-progress work says so.
+        </p>
+        <div class="grid">
+          <article class="card" data-tooltip="Playable build">
+            <div class="card-icon">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                aria-hidden="true"
+              >
+                <circle cx="12" cy="12" r="9" />
+                <circle cx="12" cy="12" r="5" />
+                <circle cx="12" cy="12" r="1.4" fill="currentColor" />
+              </svg>
+            </div>
+            <span class="tag">Playable · JavaScript</span>
+            <h3>Number Guessing Game</h3>
+            <p>
+              You set the range. The computer picks a secret number inside it.
+              Guess with higher/lower hints and see how few tries you need.
+            </p>
+            <p>JavaScript · DOM · input validation · game logic</p>
+            <p>
+              <a class="project-link" href="projects/guessing-game.html"
+                >Play the game</a
+              >
+            </p>
+          </article>
 
-<section id="projects"><div class="wrap"><h2>Projects</h2>
-<p class="lead">Five builds — play one, read the Python, see the hardware, call an API, hunt brute-force logins. Honest labels: in-progress work says so.</p>
-<div class="grid">
+          <article class="card">
+            <div class="card-icon">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                aria-hidden="true"
+              >
+                <path
+                  d="M12 2.5 20 5.5v6c0 5-3.4 8.4-8 10-4.6-1.6-8-5-8-10v-6z"
+                />
+                <path d="m8.5 12 2.5 2.5 4.5-5" />
+              </svg>
+            </div>
+            <span class="tag">AI Security · Python</span>
+            <h3>Prompt Injection Eval Harness</h3>
+            <p>
+              Python harness that fires adversarial prompts at a toy LLM agent
+              holding a secret canary, measuring leak rate by attack type before
+              and after mitigations.
+            </p>
+            <p>
+              <strong>Toy baseline:</strong> vulnerable 16/30 leaks, hardened
+              0/30. Toy-agent numbers, not a real-model result.
+            </p>
+            <p>
+              <a
+                class="project-link"
+                href="https://github.com/rereisadeveloper/prompt-injection-eval"
+                >View on GitHub</a
+              >
+            </p>
+          </article>
 
-<article class="card" data-tooltip="Playable build">
-<div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/></svg></div>
-<span class="tag">Playable · JavaScript</span><h3>Number Guessing Game</h3>
-<p>You set the range. The computer picks a secret number inside it. Guess with higher/lower hints and see how few tries you need.</p>
-<p>JavaScript · DOM · input validation · game logic</p>
-<p><a class="project-link" href="projects/guessing-game.html">Play the game</a></p></article>
+          <article class="card" data-tooltip="Live API demo">
+            <div class="card-icon">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                aria-hidden="true"
+              >
+                <path d="M4 3h13a3 3 0 0 1 3 3v15H7a3 3 0 0 1-3-3z" />
+                <path d="M4 18a3 3 0 0 1 3-3h13" />
+                <circle cx="15.5" cy="10.5" r="2.6" />
+                <path d="m17.4 12.4 2.1 2.1" />
+              </svg>
+            </div>
+            <span class="tag">Interactive · APIs + Dictionaries</span>
+            <h3>API Dictionary</h3>
+            <p>
+              Live word lookup from the dictionaryapi.dev API with an offline
+              dictionary fallback, raw JSON viewer, and search history +
+              favorites stored in JavaScript dictionary objects.
+            </p>
+            <p>JavaScript · fetch API · JSON · dictionary objects</p>
+            <p>
+              <a class="project-link" href="projects/api-dictionary.html"
+                >Look up a word</a
+              >
+            </p>
+          </article>
 
-<article class="card">
-<div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2.5 20 5.5v6c0 5-3.4 8.4-8 10-4.6-1.6-8-5-8-10v-6z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg></div>
-<span class="tag">AI Security · Python</span><h3>Prompt Injection Eval Harness</h3>
-<p>Python harness that fires adversarial prompts at a toy LLM agent holding a secret canary, measuring leak rate by attack type before and after mitigations.</p>
-<p><strong>Toy baseline:</strong> vulnerable 16/30 leaks, hardened 0/30. Toy-agent numbers, not a real-model result.</p>
-<p><a class="project-link" href="https://github.com/rereisadeveloper/prompt-injection-eval">View on GitHub</a></p></article>
+          <article class="card">
+            <div class="card-icon">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                aria-hidden="true"
+              >
+                <circle cx="11" cy="11" r="7" />
+                <path d="m21 21-4.3-4.3M8 11h6M11 8v6" />
+              </svg>
+            </div>
+            <span class="tag">SOC · Python · Log Analysis</span>
+            <h3>LogLens</h3>
+            <p>
+              Python SOC analyzer that parses authentication logs, counts failed
+              logins by IP, flags brute-force suspects, and detects success
+              after repeated failures.
+            </p>
+            <p>Python · dictionaries · detection logic</p>
+            <p>
+              <a
+                class="project-link"
+                href="https://github.com/rereisadeveloper/loglens"
+                >View on GitHub</a
+              >
+            </p>
+          </article>
 
-<article class="card" data-tooltip="Live API demo">
-<div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 3h13a3 3 0 0 1 3 3v15H7a3 3 0 0 1-3-3z"/><path d="M4 18a3 3 0 0 1 3-3h13"/><circle cx="15.5" cy="10.5" r="2.6"/><path d="m17.4 12.4 2.1 2.1"/></svg></div>
-<span class="tag">Interactive · APIs + Dictionaries</span><h3>API Dictionary</h3>
-<p>Live word lookup from the dictionaryapi.dev API with an offline dictionary fallback, raw JSON viewer, and search history + favorites stored in JavaScript dictionary objects.</p>
-<p>JavaScript · fetch API · JSON · dictionary objects</p>
-<p><a class="project-link" href="projects/api-dictionary.html">Look up a word</a></p></article>
+          <article class="card">
+            <span class="tag">Chrome Extension · JavaScript · Security</span>
+            <h3>PhishingLens</h3>
+            <p>
+              Chrome extension scoring current tab URL for phishing red flags
+              and checking password strength locally.
+            </p>
+            <p>
+              <a
+                class="project-link"
+                href="https://github.com/rereisadeveloper/phishinglens-extension"
+                >View on GitHub</a
+              >
+            </p>
+          </article>
+          <article class="card">
+            <span class="tag">Data · Python · Fraud Detection</span>
+            <h3>TransactionLens</h3>
+            <p>
+              Python fraud-flagging dashboard data: 500 synthetic banking
+              transactions, 125 flagged for large amount, non-CA country, or
+              night hour.
+            </p>
+            <p>
+              <a
+                class="project-link"
+                href="https://github.com/rereisadeveloper/transactionlens"
+                >View on GitHub</a
+              >
+            </p>
+          </article>
+          <article class="card radar-card" data-radar-reveal>
+            <div class="card-icon">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                aria-hidden="true"
+              >
+                <circle cx="12" cy="12" r="9" />
+                <circle cx="12" cy="12" r="4.5" />
+                <path d="M12 12 19 5" />
+                <circle cx="16.5" cy="15.5" r="1.4" fill="currentColor" />
+              </svg>
+            </div>
+            <span class="tag">Hardware · Arduino</span>
+            <h3>Arduino Radar System</h3>
+            <div class="radar-split">
+              <figure class="radar-figure">
+                <img
+                  src="projects/arduino-radar.png"
+                  alt="My Arduino radar: white 3D-printed base and satellite-like sensor head with two ultrasonic sensors, no onboard screen"
+                  width="1013"
+                  height="1209"
+                  loading="lazy"
+                />
+              </figure>
+              <div class="radar-desc">
+                <p>
+                  180° servo sweep + distance sensor, mounted satellite-style on
+                  a raised head above a white 3D-printed base. There was
+                  <strong>no onboard screen — my laptop was the display</strong
+                  >, plotting each sweep as the sensor scanned.
+                </p>
+                <p>
+                  Iterated through failing 3D-printed components until it worked
+                  — now a demo at my high school for younger students.
+                </p>
+                <p>
+                  Arduino · sensors · white 3D-printed components · embedded
+                </p>
+                <p>
+                  <a class="project-link" href="projects/arduino-radar.html"
+                    >See the radar</a
+                  >
+                </p>
+              </div>
+            </div>
+          </article>
+        </div>
+        <p class="lead" style="margin-top: 24px">
+          Also: freelance client websites since August 2024 (~3 shipped).
+        </p>
+      </div>
+    </section>
 
-<article class="card">
-<div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3M8 11h6M11 8v6"/></svg></div>
-<span class="tag">SOC · Python · Log Analysis</span><h3>LogLens</h3>
-<p>Python SOC analyzer that parses authentication logs, counts failed logins by IP, flags brute-force suspects, and detects success after repeated failures.</p>
-<p>Python · dictionaries · detection logic</p>
-<p><a class="project-link" href="https://github.com/rereisadeveloper/loglens">View on GitHub</a></p></article>
+    <section id="skills">
+      <div class="wrap">
+        <h2>Skills</h2>
+        <p class="lead">
+          What I build with today. Tableau, Power BI, and cloud are learning
+          goals, not claimed experience.
+        </p>
+        <div class="skills">
+          <span class="pill" data-tooltip="Python · equipped">Python</span
+          ><span class="pill" data-tooltip="JavaScript · equipped"
+            >JavaScript</span
+          ><span class="pill" data-tooltip="HTML5 · equipped">HTML5</span
+          ><span class="pill" data-tooltip="CSS3 · equipped">CSS3</span>
+          <span class="pill" data-tooltip="SQL · equipped">SQL</span
+          ><span class="pill" data-tooltip="Git · equipped">Git</span
+          ><span class="pill" data-tooltip="GitHub · equipped">GitHub</span
+          ><span class="pill" data-tooltip="Cybersecurity · equipped"
+            >Cybersecurity</span
+          >
+          <span class="pill" data-tooltip="AI / Machine Learning · equipped"
+            >AI / Machine Learning</span
+          ><span class="pill" data-tooltip="Data Analysis · equipped"
+            >Data Analysis</span
+          ><span
+            class="pill"
+            data-tooltip="Data Structures &amp; Algorithms · equipped"
+            >Data Structures &amp; Algorithms</span
+          >
+          <span class="pill" data-tooltip="Arduino · equipped">Arduino</span
+          ><span class="pill" data-tooltip="Responsive Web Design · equipped"
+            >Responsive Web Design</span
+          >
+        </div>
+      </div>
+    </section>
 
-<article class="card">
-<span class="tag">Chrome Extension · JavaScript · Security</span><h3>PhishingLens</h3>
-<p>Chrome extension scoring current tab URL for phishing red flags and checking password strength locally.</p>
-<p><a class="project-link" href="https://github.com/rereisadeveloper/phishinglens-extension">View on GitHub</a></p></article>
-<article class="card">
-<span class="tag">Data · Python · Fraud Detection</span><h3>TransactionLens</h3>
-<p>Python fraud-flagging dashboard data: 500 synthetic banking transactions, 125 flagged for large amount, non-CA country, or night hour.</p>
-<p><a class="project-link" href="https://github.com/rereisadeveloper/transactionlens">View on GitHub</a></p></article>
-<article class="card radar-card" data-radar-reveal>
-<div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><path d="M12 12 19 5"/><circle cx="16.5" cy="15.5" r="1.4" fill="currentColor"/></svg></div>
-<span class="tag">Hardware · Arduino</span><h3>Arduino Radar System</h3>
-<div class="radar-split">
-<figure class="radar-figure"><img src="projects/arduino-radar.png" alt="My Arduino radar: white 3D-printed base and satellite-like sensor head with two ultrasonic sensors, no onboard screen" width="1013" height="1209" loading="lazy">
-</figure>
-<div class="radar-desc">
-<p>180° servo sweep + distance sensor, mounted satellite-style on a raised head above a white 3D-printed base. There was <strong>no onboard screen — my laptop was the display</strong>, plotting each sweep as the sensor scanned.</p>
-<p>Iterated through failing 3D-printed components until it worked — now a demo at my high school for younger students.</p>
-<p>Arduino · sensors · white 3D-printed components · embedded</p>
-<p><a class="project-link" href="projects/arduino-radar.html">See the radar</a></p>
-</div></div></article>
-</div>
-<p class="lead" style="margin-top:24px">Also: freelance client websites since August 2024 (~3 shipped).</p>
-</div></section>
+    <section id="stack">
+      <div class="wrap">
+        <h2>Stack the Blocks</h2>
+        <p class="lead">
+          Click each skill and certificate block to place it in the tower. Open
+          the recipe book: stack the right ingredients to craft a role.
+        </p>
+        <div class="stack-layout">
+          <div>
+            <h3>Inventory</h3>
+            <div id="block-tray">
+              <button
+                type="button"
+                class="mc-block"
+                data-block="python"
+                data-tooltip="Place Python block"
+              >
+                Python<small>language</small></button
+              ><button
+                type="button"
+                class="mc-block"
+                data-block="javascript"
+                data-tooltip="Place JavaScript block"
+              >
+                JavaScript<small>language</small></button
+              ><button
+                type="button"
+                class="mc-block"
+                data-block="sql"
+                data-tooltip="Place SQL block"
+              >
+                SQL<small>queries</small></button
+              ><button
+                type="button"
+                class="mc-block"
+                data-block="git"
+                data-tooltip="Place Git block"
+              >
+                Git<small>version control</small></button
+              ><button
+                type="button"
+                class="mc-block"
+                data-block="aiml"
+                data-tooltip="Place AI / ML block"
+              >
+                AI / ML<small>certificate</small></button
+              ><button
+                type="button"
+                class="mc-block"
+                data-block="data"
+                data-tooltip="Place Data Analysis block"
+              >
+                Data Analysis<small>certificate</small></button
+              ><button
+                type="button"
+                class="mc-block"
+                data-block="web"
+                data-tooltip="Place Web Design block"
+              >
+                Web Design<small>certificate</small></button
+              ><button
+                type="button"
+                class="mc-block"
+                data-block="dsa"
+                data-tooltip="Place DSA block"
+              >
+                DSA<small>algorithms</small></button
+              ><button
+                type="button"
+                class="mc-block"
+                data-block="cyber"
+                data-tooltip="Place Cybersecurity block"
+              >
+                Cybersecurity<small>core block</small>
+              </button>
+            </div>
+          </div>
+          <div class="tower-wrap">
+            <h3>Build Tower</h3>
+            <div id="block-tower" aria-live="polite"></div>
+            <div class="stack-meter" aria-hidden="true">
+              <div id="stack-bar"></div>
+            </div>
+            <p id="stack-count">0 / 9 blocks stacked</p>
+            <p id="stack-msg" hidden></p>
+            <p id="crafted-msg" role="status" aria-live="polite" hidden></p>
+            <button type="button" class="secondary" id="stack-reset">
+              Break it down / Reset
+            </button>
+          </div>
+        </div>
+        <div class="recipe-book-wrap">
+          <h3>
+            <span class="book-icon" aria-hidden="true"
+              ><svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <path d="M4 3h13a3 3 0 0 1 3 3v15H7a3 3 0 0 1-3-3z" />
+                <path d="M4 18a3 3 0 0 1 3-3h13" /></svg
+            ></span>
+            Recipe Book
+          </h3>
+          <p class="lead">
+            Pick a recipe to highlight its ingredients, then stack those blocks
+            to craft it.
+          </p>
+          <div id="recipe-book" class="recipe-grid"></div>
+          <p id="recipe-hint" aria-live="polite" hidden></p>
+        </div>
+      </div>
+    </section>
+    <section id="certs">
+      <div class="wrap">
+        <h2>Certifications &amp; Education</h2>
+        <div class="grid">
+          <article class="card">
+            <h3>York University</h3>
+            <p>
+              B.Sc. Cybersecurity, 2026–2030. Coursework: object-oriented
+              programming, discrete math, linear algebra, calculus, probability,
+              microeconomics.
+            </p>
+          </article>
+          <article class="card">
+            <h3>AI &amp; Machine Learning with Python</h3>
+            <p>
+              Circuit Stream in partnership with University of Toronto School of
+              Continuing Studies.
+            </p>
+          </article>
+          <article class="card">
+            <h3>Data Analysis</h3>
+            <p>
+              Circuit Stream in partnership with University of Toronto School of
+              Continuing Studies.
+            </p>
+          </article>
+          <article class="card">
+            <h3>freeCodeCamp</h3>
+            <p>
+              Responsive Web Design; JavaScript Algorithms and Data Structures.
+            </p>
+          </article>
+          <article class="card">
+            <h3>York Bethune College Hackathon</h3>
+            <p>
+              Built and pitched a prototype tied to the UN Sustainable
+              Development Goals in one weekend, 2026.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
 
-<section id="skills"><div class="wrap"><h2>Skills</h2>
-<p class="lead">What I build with today. Tableau, Power BI, and cloud are learning goals, not claimed experience.</p>
-<div class="skills">
-<span class="pill" data-tooltip="Python · equipped">Python</span><span class="pill" data-tooltip="JavaScript · equipped">JavaScript</span><span class="pill" data-tooltip="HTML5 · equipped">HTML5</span><span class="pill" data-tooltip="CSS3 · equipped">CSS3</span>
-<span class="pill" data-tooltip="SQL · equipped">SQL</span><span class="pill" data-tooltip="Git · equipped">Git</span><span class="pill" data-tooltip="GitHub · equipped">GitHub</span><span class="pill" data-tooltip="Cybersecurity · equipped">Cybersecurity</span>
-<span class="pill" data-tooltip="AI / Machine Learning · equipped">AI / Machine Learning</span><span class="pill" data-tooltip="Data Analysis · equipped">Data Analysis</span><span class="pill" data-tooltip="Data Structures &amp; Algorithms · equipped">Data Structures &amp; Algorithms</span>
-<span class="pill" data-tooltip="Arduino · equipped">Arduino</span><span class="pill" data-tooltip="Responsive Web Design · equipped">Responsive Web Design</span>
-</div></div></section>
+    <section id="contact" class="contact-grass">
+      <div class="wrap">
+        <h2>Reach out</h2>
+        <p class="lead">
+          Open to Summer 2027 internships in Toronto, hybrid, or remote across
+          Canada.
+        </p>
+        <div class="btns">
+          <a class="btn primary" href="mailto:rereloluwafemi@gmail.com">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              aria-hidden="true"
+            >
+              <rect x="2.5" y="5" width="19" height="14" rx="2" />
+              <path d="m3 7 9 6 9-6" /></svg
+            >rereloluwafemi@gmail.com</a
+          >
+          <a class="btn" href="https://github.com/rereisadeveloper">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path
+                d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55v-2.17c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.72-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 1.67.41.36.78 1.06.78 2.14v3.17c0 .3.2.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"
+              /></svg
+            >github.com/rereisadeveloper</a
+          >
+          <a
+            class="btn"
+            href="https://www.linkedin.com/in/rereloluwa-femi-ladiran/"
+          >
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path
+                d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.55C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.72C24 .77 23.2 0 22.22 0z"
+              /></svg
+            >LinkedIn</a
+          >
+          <a class="btn" href="https://www.codewars.com/users/rere.exe">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              aria-hidden="true"
+            >
+              <circle cx="12" cy="12" r="9.5" />
+              <path d="m8.5 9-3 3 3 3M15.5 9l3 3-3 3M13.5 6l-3 12" /></svg
+            >Codewars · rere.exe</a
+          >
+        </div>
+      </div>
+    </section>
 
-
-<section id="stack"><div class="wrap"><h2>Stack the Blocks</h2>
-<p class="lead">Click each skill and certificate block to place it in the tower. Open the recipe book: stack the right ingredients to craft a role.</p>
-<div class="stack-layout">
-<div><h3>Inventory</h3><div id="block-tray"><button type="button" class="mc-block" data-block="python" data-tooltip="Place Python block">Python<small>language</small></button><button type="button" class="mc-block" data-block="javascript" data-tooltip="Place JavaScript block">JavaScript<small>language</small></button><button type="button" class="mc-block" data-block="sql" data-tooltip="Place SQL block">SQL<small>queries</small></button><button type="button" class="mc-block" data-block="git" data-tooltip="Place Git block">Git<small>version control</small></button><button type="button" class="mc-block" data-block="aiml" data-tooltip="Place AI / ML block">AI / ML<small>certificate</small></button><button type="button" class="mc-block" data-block="data" data-tooltip="Place Data Analysis block">Data Analysis<small>certificate</small></button><button type="button" class="mc-block" data-block="web" data-tooltip="Place Web Design block">Web Design<small>certificate</small></button><button type="button" class="mc-block" data-block="dsa" data-tooltip="Place DSA block">DSA<small>algorithms</small></button><button type="button" class="mc-block" data-block="cyber" data-tooltip="Place Cybersecurity block">Cybersecurity<small>core block</small></button></div></div>
-<div class="tower-wrap"><h3>Build Tower</h3>
-<div id="block-tower" aria-live="polite"></div>
-<div class="stack-meter" aria-hidden="true"><div id="stack-bar"></div></div>
-<p id="stack-count">0 / 9 blocks stacked</p>
-<p id="stack-msg" hidden></p>
-<p id="crafted-msg" role="status" aria-live="polite" hidden></p>
-<button type="button" class="secondary" id="stack-reset">Break it down / Reset</button>
-</div></div>
-<div class="recipe-book-wrap">
-<h3><span class="book-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 3h13a3 3 0 0 1 3 3v15H7a3 3 0 0 1-3-3z"/><path d="M4 18a3 3 0 0 1 3-3h13"/></svg></span> Recipe Book</h3>
-<p class="lead">Pick a recipe to highlight its ingredients, then stack those blocks to craft it.</p>
-<div id="recipe-book" class="recipe-grid"></div>
-<p id="recipe-hint" aria-live="polite" hidden></p>
-</div>
-</div></section>
-<section id="certs"><div class="wrap"><h2>Certifications &amp; Education</h2>
-<div class="grid">
-<article class="card"><h3>York University</h3><p>B.Sc. Cybersecurity, 2026–2030. Coursework: object-oriented programming, discrete math, linear algebra, calculus, probability, microeconomics.</p></article>
-<article class="card"><h3>AI &amp; Machine Learning with Python</h3><p>Circuit Stream in partnership with University of Toronto School of Continuing Studies.</p></article>
-<article class="card"><h3>Data Analysis</h3><p>Circuit Stream in partnership with University of Toronto School of Continuing Studies.</p></article>
-<article class="card"><h3>freeCodeCamp</h3><p>Responsive Web Design; JavaScript Algorithms and Data Structures.</p></article>
-<article class="card"><h3>York Bethune College Hackathon</h3><p>Built and pitched a prototype tied to the UN Sustainable Development Goals in one weekend, 2026.</p></article>
-</div></div></section>
-
-<section id="contact" class="contact-grass"><div class="wrap"><h2>Reach out</h2>
-<p class="lead">Open to Summer 2027 internships in Toronto, hybrid, or remote across Canada.</p>
-<div class="btns">
-<a class="btn primary" href="mailto:rereloluwafemi@gmail.com">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>rereloluwafemi@gmail.com</a>
-<a class="btn" href="https://github.com/rereisadeveloper">
-<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55v-2.17c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.72-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 1.67.41.36.78 1.06.78 2.14v3.17c0 .3.2.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>github.com/rereisadeveloper</a>
-<a class="btn" href="https://www.linkedin.com/in/rereloluwa-femi-ladiran/">
-<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.55C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.72C24 .77 23.2 0 22.22 0z"/></svg>LinkedIn</a>
-<a class="btn" href="https://www.codewars.com/users/rere.exe">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="m8.5 9-3 3 3 3M15.5 9l3 3-3 3M13.5 6l-3 12"/></svg>Codewars · rere.exe</a>
-</div></div></section>
-
-<footer><div class="wrap">© <span id="y"></span> Rereloluwa Femi-Ladiran · Toronto, Canada</div></footer>
-<script>document.getElementById('y').textContent=new Date().getFullYear()</script>
-<script>
-(function(){
- document.documentElement.classList.add('js');
- var el=document.querySelector('[data-radar-reveal]'); if(!el) return;
- function check(){
-   var r=el.getBoundingClientRect(), vh=window.innerHeight||document.documentElement.clientHeight;
-   var fully=r.top>=0 && r.bottom<=vh;
-   var ratio=r.height?Math.max(0,Math.min(r.bottom,vh)-Math.max(r.top,0))/r.height:0;
-   var fillsScreen=r.height>vh && r.top<=vh*0.05 && r.bottom>=vh*0.95;
-   el.classList.toggle('in-view', fully || ratio>=0.9 || fillsScreen);
- }
- if('IntersectionObserver' in window){new IntersectionObserver(check,{threshold:[0,0.5,0.9,1]}).observe(el);}
- window.addEventListener('scroll',check,{passive:true});
- window.addEventListener('resize',check);
- check();
-})();
-</script>
-<script src="mobile-nav.js" defer></script><script src="scrollspy.js" defer></script><script src="stack.js" defer></script><script src="minecraft.js" defer></script><div id="miner" aria-hidden="true"><svg viewBox="0 0 84 96"><rect x="22" y="8" width="24" height="24" fill="#8a5a3b"/><rect x="22" y="8" width="24" height="7" fill="#111"/><rect x="18" y="2" width="6" height="8" fill="#ffd700"/><rect x="27" y="0" width="6" height="10" fill="#ffd700"/><rect x="36" y="2" width="6" height="8" fill="#ffd700"/><rect x="18" y="10" width="32" height="6" fill="#ffd700"/><rect x="34" y="18" width="14" height="6" fill="#000"/><rect x="42" y="20" width="4" height="3" fill="#fff"/><rect x="20" y="32" width="28" height="28" fill="#111"/><rect x="28" y="34" width="14" height="5" fill="#ffd700"/><rect x="34" y="39" width="6" height="7" fill="#ffd700"/><rect x="20" y="60" width="12" height="30" fill="#222"/><rect x="36" y="60" width="12" height="30" fill="#333"/><rect x="18" y="88" width="16" height="6" fill="#fff"/><rect x="36" y="88" width="16" height="6" fill="#fff"/><rect x="44" y="36" width="22" height="9" fill="#8a5a3b" transform="rotate(28 44 40)"/><g class="pick"><rect x="58" y="34" width="7" height="42" fill="#8a5a2b" transform="rotate(-42 61 55)"/><path d="M38 28h10v-6h12v-6h12v8h-8v6h-8v6h-8v-6h-6v6h-6z" fill="#46e6e6" stroke="#0e8f9e" stroke-width="2"/></g><path class="shard" d="M62 34l9 4-6 7z" fill="#46e6e6"/><path class="shard" d="M52 42l8 2-4 8z" fill="#46e6e6"/></svg></div><script>addEventListener("scroll",function(){var h=document.documentElement,p=h.scrollTop/Math.max(1,h.scrollHeight-h.clientHeight),m=document.getElementById("miner");m.style.top=(70+p*(innerHeight-190))+"px";if(p>.93){m.classList.add("broken");}},{passive:true})</script><div class="grass-ground" aria-hidden="true"></div></body></html>
+    <footer>
+      <div class="wrap">
+        © <span id="y"></span> Rereloluwa Femi-Ladiran · Toronto, Canada
+      </div>
+    </footer>
+    <script>
+      document.getElementById("y").textContent = new Date().getFullYear();
+    </script>
+    <script>
+      (function () {
+        document.documentElement.classList.add("js");
+        var el = document.querySelector("[data-radar-reveal]");
+        if (!el) return;
+        function check() {
+          var r = el.getBoundingClientRect(),
+            vh = window.innerHeight || document.documentElement.clientHeight;
+          var fully = r.top >= 0 && r.bottom <= vh;
+          var ratio = r.height
+            ? Math.max(0, Math.min(r.bottom, vh) - Math.max(r.top, 0)) /
+              r.height
+            : 0;
+          var fillsScreen =
+            r.height > vh && r.top <= vh * 0.05 && r.bottom >= vh * 0.95;
+          el.classList.toggle("in-view", fully || ratio >= 0.9 || fillsScreen);
+        }
+        if ("IntersectionObserver" in window) {
+          new IntersectionObserver(check, {
+            threshold: [0, 0.5, 0.9, 1],
+          }).observe(el);
+        }
+        window.addEventListener("scroll", check, { passive: true });
+        window.addEventListener("resize", check);
+        check();
+      })();
+    </script>
+    <script src="mobile-nav.js" defer></script>
+    <script src="scrollspy.js" defer></script>
+    <script src="stack.js" defer></script>
+    <script src="minecraft.js" defer></script>
+    <div id="miner" aria-hidden="true">
+      <svg viewBox="0 0 84 96">
+        <rect x="22" y="8" width="24" height="24" fill="#8a5a3b" />
+        <rect x="22" y="8" width="24" height="7" fill="#111" />
+        <rect x="18" y="2" width="6" height="8" fill="#ffd700" />
+        <rect x="27" y="0" width="6" height="10" fill="#ffd700" />
+        <rect x="36" y="2" width="6" height="8" fill="#ffd700" />
+        <rect x="18" y="10" width="32" height="6" fill="#ffd700" />
+        <rect x="34" y="18" width="14" height="6" fill="#000" />
+        <rect x="42" y="20" width="4" height="3" fill="#fff" />
+        <rect x="20" y="32" width="28" height="28" fill="#111" />
+        <rect x="28" y="34" width="14" height="5" fill="#ffd700" />
+        <rect x="34" y="39" width="6" height="7" fill="#ffd700" />
+        <rect x="20" y="60" width="12" height="30" fill="#222" />
+        <rect x="36" y="60" width="12" height="30" fill="#333" />
+        <rect x="18" y="88" width="16" height="6" fill="#fff" />
+        <rect x="36" y="88" width="16" height="6" fill="#fff" />
+        <rect
+          x="44"
+          y="36"
+          width="22"
+          height="9"
+          fill="#8a5a3b"
+          transform="rotate(28 44 40)"
+        />
+        <g class="pick">
+          <rect
+            x="58"
+            y="34"
+            width="7"
+            height="42"
+            fill="#8a5a2b"
+            transform="rotate(-42 61 55)"
+          />
+          <path
+            d="M38 28h10v-6h12v-6h12v8h-8v6h-8v6h-8v-6h-6v6h-6z"
+            fill="#46e6e6"
+            stroke="#0e8f9e"
+            stroke-width="2"
+          />
+        </g>
+        <path class="shard" d="M62 34l9 4-6 7z" fill="#46e6e6" />
+        <path class="shard" d="M52 42l8 2-4 8z" fill="#46e6e6" />
+      </svg>
+    </div>
+    <script>
+      addEventListener(
+        "scroll",
+        function () {
+          var h = document.documentElement,
+            p = h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight),
+            m = document.getElementById("miner");
+          m.style.top = 70 + p * (innerHeight - 190) + "px";
+          if (p > 0.93) {
+            m.classList.add("broken");
+          }
+        },
+        { passive: true },
+      );
+    </script>
+    <div class="grass-ground" aria-hidden="true"></div>
+  </body>
+</html>
