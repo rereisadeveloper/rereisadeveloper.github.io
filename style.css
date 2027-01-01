@@ -1325,7 +1325,7 @@ footer {
 .nav-links {
   display: contents;
 }
-@media (max-width: 760px) {
+@media (max-width: 900px) {
   .nav-shell {
     padding: 10px 12px 0;
     transform: none;
@@ -1489,7 +1489,7 @@ footer {
     box-shadow: 4px 4px 0 var(--line);
   }
 }
-@media (max-width: 760px) and (prefers-reduced-motion: reduce) {
+@media (max-width: 900px) and (prefers-reduced-motion: reduce) {
   .bubble-nav.has-mobile-menu.nav-open .nav-links {
     animation: none;
   }
@@ -1500,7 +1500,7 @@ footer {
 }
 
 /* ===== Dec 29: B/W chest menu, wind grass, crafting table ===== */
-@media (max-width: 760px) {
+@media (max-width: 900px) {
   .mc-menu-btn {
     color: var(--fg);
     background: var(--bg);
@@ -2228,4 +2228,276 @@ section {
 }
 #miner {
   display: none !important;
+}
+
+/* ===== Jan 1: mobile optimization pass (390px + tablet) =====
+   Final overrides: earlier rules (e.g. .hero padding-top:120px)
+   were overriding the mobile breakpoints and crowding phones. */
+img,
+svg,
+video {
+  max-width: 100%;
+}
+@media (max-width: 900px) {
+  .wrap {
+    padding: 0 20px;
+  }
+  section {
+    padding: 48px 0;
+    scroll-margin-top: 92px;
+  }
+  .hero {
+    padding: 44px 0 52px;
+  }
+  #projects .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 18px;
+  }
+  #projects .card:last-child {
+    grid-column: 1 / -1;
+  }
+}
+@media (max-width: 760px) {
+  .nav-shell {
+    top: 8px;
+    padding: 8px 12px 0;
+  }
+  .bubble-nav {
+    width: 100%;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 7px;
+  }
+  .bubble-nav .logo.rf-logo {
+    min-width: 46px;
+    min-height: 46px;
+    justify-content: center;
+    padding: 6px 8px;
+  }
+  .bubble-nav .logo.rf-logo svg {
+    width: 30px;
+    height: 30px;
+  }
+  .mc-menu-btn {
+    min-height: 46px;
+    padding: 10px 13px;
+  }
+  .bubble-nav button.theme-toggle {
+    min-width: 46px;
+    min-height: 46px;
+    padding: 10px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+  .bubble-nav.has-mobile-menu .nav-links {
+    max-height: calc(100dvh - 110px);
+    overflow-y: auto;
+  }
+  .nav-links a.bubble {
+    min-height: 48px;
+    display: flex;
+    align-items: center;
+  }
+  .hero {
+    padding: 34px 0 46px;
+  }
+  .eyebrow {
+    font-size: 18px;
+    letter-spacing: 0.08em;
+    line-height: 1.35;
+  }
+  h1 {
+    font-size: clamp(23px, 7vw, 34px);
+    line-height: 1.45;
+    overflow-wrap: break-word;
+  }
+  h2 {
+    font-size: 16px;
+    line-height: 1.55;
+  }
+  .sub {
+    font-size: 16px;
+  }
+  .status {
+    display: flex;
+    align-items: flex-start;
+    border-radius: 18px;
+    line-height: 1.5;
+    padding: 10px 14px;
+  }
+  .status .dot {
+    margin-top: 7px;
+  }
+  .btns {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .btn {
+    min-height: 48px;
+    justify-content: center;
+    text-align: center;
+    padding: 12px 10px;
+    overflow-wrap: anywhere;
+  }
+  .btn.primary {
+    grid-column: 1 / -1;
+  }
+  #contact .btns {
+    grid-template-columns: 1fr;
+  }
+  #contact .btn {
+    justify-content: flex-start;
+    text-align: left;
+  }
+  #projects .grid {
+    grid-template-columns: 1fr !important;
+    gap: 16px;
+  }
+  #projects .card {
+    padding: 22px 20px;
+    min-width: 0;
+  }
+  .card:hover,
+  .btn:hover,
+  .pill:hover {
+    transform: none;
+  }
+  .tag {
+    max-width: 100%;
+    white-space: normal;
+    line-height: 1.35;
+  }
+  .project-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 6px 2px;
+  }
+  .radar-split {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .radar-figure img {
+    max-height: 300px;
+    margin: 0 auto;
+  }
+  .skills {
+    gap: 8px;
+  }
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+    padding: 8px 14px;
+  }
+  [data-tooltip]::after {
+    display: none;
+  }
+  #stack .stack-layout {
+    padding: 14px;
+    gap: 18px;
+    box-shadow:
+      inset -5px -5px 0 var(--line2),
+      inset 5px 5px 0 var(--bg),
+      6px 6px 0 var(--line);
+  }
+  #block-tray,
+  #block-tower {
+    gap: 6px;
+    padding: 8px;
+  }
+  .mc-block {
+    font-size: 16px;
+    padding: 5px 3px;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .mc-block small {
+    font-size: 13px;
+    display: block;
+  }
+  #block-tower {
+    min-height: 252px;
+  }
+  .tower-wrap {
+    padding: 14px;
+  }
+  .recipe-grid {
+    grid-template-columns: 1fr !important;
+  }
+  .recipe-card {
+    min-height: 48px;
+    min-width: 0;
+  }
+  button.secondary {
+    min-height: 46px;
+    width: 100%;
+  }
+  .panel {
+    padding: 20px;
+  }
+  pre {
+    padding: 14px;
+    font-size: 12.5px;
+  }
+}
+@media (max-width: 430px) {
+  .wrap {
+    padding: 0 18px;
+  }
+  .theme-label {
+    display: none;
+  }
+  .mc-menu-label {
+    font-size: 9px;
+  }
+  h1 {
+    font-size: clamp(22px, 6.9vw, 28px);
+  }
+  .btns {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 900px) {
+  .nav-shell {
+    padding-top: 18px;
+  }
+  .bubble-nav {
+    overflow: visible;
+  }
+  .mc-menu-btn:hover,
+  .mc-menu-btn:focus-visible,
+  .bubble-nav button.theme-toggle:hover,
+  .bubble-nav button.theme-toggle:focus-visible {
+    border-radius: 3px;
+    transform: none;
+  }
+}
+@media (max-width: 760px) {
+  .mc-block {
+    font-size: 14.5px;
+    overflow-wrap: normal;
+    word-break: keep-all;
+    hyphens: none;
+  }
+  .mc-block small {
+    font-size: 12.5px;
+  }
+}
+@media (max-width: 900px) {
+  .bubble-nav {
+    width: 100%;
+  }
+}
+@media (max-width: 760px) {
+  .mc-block {
+    font-size: 13.5px;
+  }
+  .mc-block[data-block="cyber"] {
+    font-size: 12px;
+    letter-spacing: -0.02em;
+  }
 }
