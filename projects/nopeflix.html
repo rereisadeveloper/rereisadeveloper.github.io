@@ -1,0 +1,1596 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Nopeflix — Movie Recommendation Search</title>
+    <meta
+      name="description"
+      content="Nopeflix: a Netflix-inspired movie recommendation search engine with local demo sign-in, search, genre and mood filters, and a personal My List."
+    />
+    <style>
+      :root {
+        --bg: #0b0b0f;
+        --panel: #16161d;
+        --panel-2: #1f1f28;
+        --text: #f5f5f7;
+        --muted: #b3b3bc;
+        --red: #e50914;
+        --red-dark: #b00610;
+        --green: #46d369;
+        --radius: 10px;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family:
+          "Helvetica Neue", Helvetica, Arial, system-ui, sans-serif;
+        line-height: 1.45;
+        overflow-x: clip;
+      }
+
+      a {
+        color: inherit;
+      }
+
+      button,
+      input,
+      select {
+        font: inherit;
+      }
+
+      button {
+        cursor: pointer;
+      }
+
+      /* ---------- Top navigation ---------- */
+      .topbar {
+        position: fixed;
+        inset: 0 0 auto 0;
+        z-index: 50;
+        display: flex;
+        align-items: center;
+        gap: 28px;
+        padding: 14px 4vw;
+        background: linear-gradient(
+          to bottom,
+          rgba(0, 0, 0, 0.85),
+          rgba(0, 0, 0, 0)
+        );
+        transition: background 0.3s ease;
+      }
+
+      .topbar.scrolled {
+        background: rgba(11, 11, 15, 0.96);
+      }
+
+      .logo {
+        color: var(--red);
+        font-size: clamp(26px, 4vw, 36px);
+        font-weight: 900;
+        letter-spacing: 1px;
+        text-decoration: none;
+        text-transform: uppercase;
+        white-space: nowrap;
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 18px;
+        font-size: 14px;
+      }
+
+      .nav-links a {
+        color: #e5e5e5;
+        text-decoration: none;
+        padding: 8px 2px;
+      }
+
+      .nav-links a:hover {
+        color: #b3b3b3;
+      }
+
+      .topbar-right {
+        margin-left: auto;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        min-width: 0;
+      }
+
+      .search-box {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        background: rgba(0, 0, 0, 0.75);
+        border: 1px solid #777;
+        padding: 7px 10px;
+        min-width: 0;
+      }
+
+      .search-box input {
+        background: transparent;
+        border: 0;
+        color: #fff;
+        outline: none;
+        width: 190px;
+        max-width: 38vw;
+        font-size: 14px;
+      }
+
+      .search-box input::placeholder {
+        color: #b3b3b3;
+      }
+
+      .btn {
+        border: 0;
+        border-radius: 4px;
+        padding: 9px 18px;
+        font-weight: 700;
+        font-size: 15px;
+        min-height: 40px;
+      }
+
+      .btn-red {
+        background: var(--red);
+        color: #fff;
+      }
+
+      .btn-red:hover {
+        background: var(--red-dark);
+      }
+
+      .btn-ghost {
+        background: rgba(109, 109, 110, 0.7);
+        color: #fff;
+      }
+
+      .btn-ghost:hover {
+        background: rgba(109, 109, 110, 0.45);
+      }
+
+      .btn-white {
+        background: #fff;
+        color: #000;
+      }
+
+      .user-chip {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 14px;
+        white-space: nowrap;
+      }
+
+      .avatar {
+        width: 32px;
+        height: 32px;
+        border-radius: 4px;
+        background: linear-gradient(135deg, var(--red), #7a1fa2);
+        display: grid;
+        place-items: center;
+        font-weight: 900;
+      }
+
+      .link-btn {
+        background: none;
+        border: 0;
+        color: #e5e5e5;
+        padding: 8px 2px;
+        font-size: 14px;
+      }
+
+      .link-btn:hover {
+        text-decoration: underline;
+      }
+
+      .back-link {
+        font-size: 13px;
+        color: var(--muted);
+        text-decoration: none;
+        white-space: nowrap;
+      }
+
+      /* ---------- Hero ---------- */
+      .hero {
+        position: relative;
+        min-height: 92vh;
+        display: flex;
+        align-items: flex-end;
+        padding: 120px 4vw 90px;
+        isolation: isolate;
+      }
+
+      .hero-art {
+        position: absolute;
+        inset: 0;
+        z-index: -2;
+        background:
+          radial-gradient(
+            900px 500px at 78% 30%,
+            rgba(229, 9, 20, 0.35),
+            transparent 60%
+          ),
+          radial-gradient(
+            700px 500px at 15% 80%,
+            rgba(63, 81, 181, 0.4),
+            transparent 60%
+          ),
+          linear-gradient(120deg, #14141c, #23232f 55%, #0b0b0f);
+      }
+
+      .hero::after {
+        content: "";
+        position: absolute;
+        inset: auto 0 0 0;
+        height: 180px;
+        z-index: -1;
+        background: linear-gradient(to bottom, transparent, var(--bg));
+      }
+
+      .hero-content {
+        max-width: 640px;
+      }
+
+      .hero-kicker {
+        letter-spacing: 4px;
+        font-size: 13px;
+        font-weight: 700;
+        color: #fff;
+        text-transform: uppercase;
+      }
+
+      .hero-kicker b {
+        color: var(--red);
+        font-size: 20px;
+        letter-spacing: 0;
+      }
+
+      .hero h1 {
+        font-size: clamp(42px, 7vw, 84px);
+        line-height: 0.98;
+        margin: 12px 0 16px;
+        text-transform: uppercase;
+      }
+
+      .hero-meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        align-items: center;
+        font-size: 15px;
+        margin-bottom: 14px;
+      }
+
+      .match {
+        color: var(--green);
+        font-weight: 700;
+      }
+
+      .badge {
+        border: 1px solid #777;
+        padding: 1px 7px;
+        font-size: 12px;
+      }
+
+      .hero p {
+        font-size: clamp(16px, 2vw, 19px);
+        text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
+        max-width: 560px;
+      }
+
+      .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 22px;
+      }
+
+      .hero-actions .btn {
+        padding: 11px 26px;
+        font-size: 17px;
+        border-radius: 4px;
+      }
+
+      /* ---------- Filters ---------- */
+      .filters {
+        padding: 8px 4vw 4px;
+        position: relative;
+        z-index: 5;
+      }
+
+      .filter-row {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin-bottom: 12px;
+      }
+
+      .filter-label {
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        color: var(--muted);
+        min-width: 58px;
+      }
+
+      .chip {
+        background: var(--panel-2);
+        color: #e5e5e5;
+        border: 1px solid #3a3a46;
+        border-radius: 999px;
+        padding: 8px 16px;
+        font-size: 14px;
+        min-height: 38px;
+      }
+
+      .chip:hover {
+        border-color: #888;
+      }
+
+      .chip.active {
+        background: #fff;
+        color: #000;
+        border-color: #fff;
+        font-weight: 700;
+      }
+
+      .results-note {
+        color: var(--muted);
+        font-size: 14px;
+        padding: 0 4vw;
+        min-height: 20px;
+      }
+
+      /* ---------- Rows and cards ---------- */
+      main {
+        padding-bottom: 70px;
+      }
+
+      .row {
+        margin: 26px 0 8px;
+      }
+
+      .row h2 {
+        font-size: clamp(18px, 2.4vw, 24px);
+        margin: 0 0 12px;
+        padding: 0 4vw;
+        font-weight: 700;
+      }
+
+      .row-scroll {
+        display: flex;
+        gap: 10px;
+        overflow-x: auto;
+        padding: 6px 4vw 18px;
+        scrollbar-width: thin;
+        scroll-snap-type: x proximity;
+      }
+
+      .card {
+        flex: 0 0 230px;
+        scroll-snap-align: start;
+        background: var(--panel);
+        border-radius: var(--radius);
+        overflow: hidden;
+        text-align: left;
+        border: 0;
+        color: var(--text);
+        padding: 0;
+        transition:
+          transform 0.25s ease,
+          box-shadow 0.25s ease;
+      }
+
+      .card:hover,
+      .card:focus-visible {
+        transform: scale(1.05);
+        box-shadow: 0 18px 40px rgba(0, 0, 0, 0.65);
+        z-index: 3;
+        position: relative;
+      }
+
+      .poster {
+        aspect-ratio: 16 / 9;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        padding: 14px;
+        position: relative;
+      }
+
+      .poster::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          to top,
+          rgba(0, 0, 0, 0.72),
+          transparent 62%
+        );
+      }
+
+      .poster-title {
+        position: relative;
+        z-index: 1;
+        font-size: 21px;
+        font-weight: 900;
+        line-height: 1.08;
+        text-transform: uppercase;
+        text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
+      }
+
+      .poster-genre {
+        position: relative;
+        z-index: 1;
+        font-size: 11px;
+        letter-spacing: 2.5px;
+        text-transform: uppercase;
+        color: #ffd9db;
+        margin-bottom: 5px;
+      }
+
+      .card-body {
+        padding: 12px 14px 14px;
+      }
+
+      .card-meta {
+        display: flex;
+        gap: 9px;
+        align-items: center;
+        font-size: 13px;
+        color: var(--muted);
+        flex-wrap: wrap;
+      }
+
+      .card-overview {
+        font-size: 13px;
+        color: #d6d6dc;
+        display: -webkit-box;
+        -webkit-line-clamp: 3;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+        margin: 8px 0 0;
+      }
+
+      .grid-results {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(min(230px, 100%), 1fr));
+        gap: 16px;
+        padding: 6px 4vw 18px;
+      }
+
+      .grid-results .card {
+        flex: none;
+        width: 100%;
+      }
+
+      .empty {
+        padding: 28px 4vw;
+        color: var(--muted);
+        font-size: 16px;
+      }
+
+      /* ---------- Modals ---------- */
+      .modal-backdrop {
+        position: fixed;
+        inset: 0;
+        z-index: 100;
+        background: rgba(0, 0, 0, 0.72);
+        display: none;
+        align-items: flex-start;
+        justify-content: center;
+        overflow-y: auto;
+        padding: 28px 16px;
+      }
+
+      .modal-backdrop.open {
+        display: flex;
+      }
+
+      .modal {
+        background: #181818;
+        border-radius: 12px;
+        width: min(860px, 100%);
+        overflow: hidden;
+        box-shadow: 0 30px 80px rgba(0, 0, 0, 0.8);
+        position: relative;
+      }
+
+      .modal-close {
+        position: absolute;
+        top: 14px;
+        right: 14px;
+        z-index: 5;
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        border: 0;
+        background: #181818;
+        color: #fff;
+        font-size: 20px;
+      }
+
+      .detail-hero {
+        min-height: 300px;
+        display: flex;
+        align-items: flex-end;
+        padding: 34px 44px;
+        position: relative;
+      }
+
+      .detail-hero::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(to top, #181818, transparent 65%);
+      }
+
+      .detail-hero h2 {
+        position: relative;
+        z-index: 1;
+        font-size: clamp(34px, 6vw, 58px);
+        margin: 0;
+        text-transform: uppercase;
+        line-height: 1;
+      }
+
+      .detail-body {
+        padding: 8px 44px 40px;
+      }
+
+      .detail-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin: 18px 0;
+      }
+
+      .similar-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(min(200px, 100%), 1fr));
+        gap: 14px;
+      }
+
+      .similar-grid .card {
+        flex: none;
+        width: 100%;
+      }
+
+      /* ---------- Auth ---------- */
+      .auth-modal {
+        width: min(450px, 100%);
+        background: rgba(10, 10, 12, 0.94);
+        padding: 44px 52px 36px;
+      }
+
+      .auth-modal h2 {
+        font-size: 32px;
+        margin: 0 0 24px;
+      }
+
+      .auth-tabs {
+        display: flex;
+        gap: 10px;
+        margin-bottom: 20px;
+      }
+
+      .auth-tabs button {
+        flex: 1;
+        background: var(--panel-2);
+        color: #fff;
+        border: 1px solid #3a3a46;
+        border-radius: 4px;
+        padding: 11px;
+        font-weight: 700;
+        min-height: 44px;
+      }
+
+      .auth-tabs button.active {
+        background: var(--red);
+        border-color: var(--red);
+      }
+
+      .field {
+        margin-bottom: 16px;
+      }
+
+      .field label {
+        display: block;
+        font-size: 13px;
+        color: var(--muted);
+        margin-bottom: 6px;
+      }
+
+      .field input {
+        width: 100%;
+        background: #333;
+        border: 1px solid #555;
+        border-radius: 4px;
+        color: #fff;
+        padding: 14px 16px;
+        font-size: 16px;
+        outline: none;
+      }
+
+      .field input:focus {
+        border-color: #fff;
+        background: #454545;
+      }
+
+      .auth-submit {
+        width: 100%;
+        padding: 14px;
+        font-size: 17px;
+        margin-top: 6px;
+      }
+
+      .auth-error {
+        background: #e87c03;
+        color: #fff;
+        border-radius: 4px;
+        padding: 12px 16px;
+        font-size: 14px;
+        margin-bottom: 16px;
+        display: none;
+      }
+
+      .auth-error.show {
+        display: block;
+      }
+
+      .auth-note {
+        color: #8c8c8c;
+        font-size: 13px;
+        margin-top: 22px;
+      }
+
+      .toast {
+        position: fixed;
+        left: 50%;
+        bottom: 26px;
+        transform: translate(-50%, 90px);
+        z-index: 200;
+        background: #fff;
+        color: #000;
+        font-weight: 700;
+        border-radius: 6px;
+        padding: 13px 22px;
+        transition: transform 0.3s ease;
+        max-width: calc(100vw - 32px);
+        text-align: center;
+        box-shadow: 0 16px 44px rgba(0, 0, 0, 0.6);
+      }
+
+      .toast.show {
+        transform: translate(-50%, 0);
+      }
+
+      footer {
+        padding: 30px 4vw 50px;
+        color: #8c8c8c;
+        font-size: 13px;
+        border-top: 1px solid #26262f;
+      }
+
+      @media (max-width: 820px) {
+        .nav-links {
+          display: none;
+        }
+
+        .back-link {
+          display: none;
+        }
+      }
+
+      @media (max-width: 600px) {
+        .topbar {
+          gap: 10px;
+          padding: 12px 14px;
+        }
+
+        .logo {
+          font-size: 21px;
+          letter-spacing: 0.5px;
+        }
+
+        .topbar-right {
+          flex: 1;
+          gap: 9px;
+        }
+
+        .search-box {
+          flex: 1;
+          min-width: 0;
+          padding: 7px 8px;
+        }
+
+        .search-box input {
+          width: 100%;
+          max-width: none;
+          min-width: 0;
+        }
+
+        .topbar .btn {
+          white-space: nowrap;
+          padding: 9px 12px;
+        }
+
+        .btn {
+          padding: 9px 13px;
+          font-size: 14px;
+        }
+
+        .user-name {
+          display: none;
+        }
+
+        .hero {
+          min-height: 78vh;
+          padding: 104px 20px 64px;
+        }
+
+        .filters,
+        .results-note {
+          padding-left: 20px;
+          padding-right: 20px;
+        }
+
+        .row h2 {
+          padding: 0 20px;
+        }
+
+        .row-scroll,
+        .grid-results {
+          padding-left: 20px;
+          padding-right: 20px;
+        }
+
+        .card {
+          flex-basis: 196px;
+        }
+
+        .detail-hero {
+          padding: 28px 22px;
+          min-height: 230px;
+        }
+
+        .detail-body {
+          padding: 8px 22px 32px;
+        }
+
+        .auth-modal {
+          padding: 36px 24px 30px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="topbar" id="topbar">
+      <a class="logo" href="#" aria-label="Nopeflix home">Nopeflix</a>
+      <nav class="nav-links" aria-label="Nopeflix">
+        <a href="#home">Home</a>
+        <a href="#movies">Movies</a>
+        <a href="#my-list">My List</a>
+      </nav>
+      <div class="topbar-right">
+        <a class="back-link" href="../index.html#projects">← Portfolio</a>
+        <label class="search-box">
+          <span aria-hidden="true">⌕</span>
+          <input
+            id="search-input"
+            type="search"
+            placeholder="Titles, genres, moods"
+            aria-label="Search movies"
+            autocomplete="off"
+          />
+        </label>
+        <div id="auth-area"></div>
+      </div>
+    </header>
+
+    <section class="hero" id="home">
+      <div class="hero-art" id="hero-art" aria-hidden="true"></div>
+      <div class="hero-content">
+        <div class="hero-kicker"><b>N</b> Nopeflix Original Pick</div>
+        <h1 id="hero-title">Loading…</h1>
+        <div class="hero-meta" id="hero-meta"></div>
+        <p id="hero-overview"></p>
+        <div class="hero-actions">
+          <button class="btn btn-white" id="hero-details" type="button">
+            ▶ More Info
+          </button>
+          <button class="btn btn-ghost" id="hero-list" type="button">
+            + My List
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="filters" id="movies" aria-label="Movie filters">
+      <div class="filter-row" id="genre-filters">
+        <span class="filter-label">Genre</span>
+      </div>
+      <div class="filter-row" id="mood-filters">
+        <span class="filter-label">Mood</span>
+      </div>
+    </section>
+    <p class="results-note" id="results-note" role="status"></p>
+
+    <main id="rows"></main>
+
+    <footer>
+      Nopeflix is a portfolio demo by Rereloluwa Femi-Ladiran — a movie
+      recommendation search engine with original branding and CSS-generated
+      poster art. Not affiliated with Netflix. Demo sign-in stores accounts
+      only in your browser (localStorage, SHA-256 hashed passwords) — it is
+      not production server authentication, so do not reuse a real password.
+    </footer>
+
+    <!-- Detail modal -->
+    <div class="modal-backdrop" id="detail-backdrop">
+      <div
+        class="modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="detail-title"
+      >
+        <button
+          class="modal-close"
+          type="button"
+          data-close="detail-backdrop"
+          aria-label="Close details"
+        >
+          ×
+        </button>
+        <div class="detail-hero" id="detail-hero">
+          <h2 id="detail-title"></h2>
+        </div>
+        <div class="detail-body">
+          <div class="hero-meta" id="detail-meta"></div>
+          <p id="detail-overview"></p>
+          <p id="detail-tags" style="color: var(--muted)"></p>
+          <div class="detail-actions">
+            <button class="btn btn-white" id="detail-list" type="button">
+              + My List
+            </button>
+            <button class="btn btn-ghost" id="detail-similar" type="button">
+              More Like This
+            </button>
+          </div>
+          <h3>More Like This</h3>
+          <div class="similar-grid" id="similar-grid"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Auth modal -->
+    <div class="modal-backdrop" id="auth-backdrop">
+      <div
+        class="modal auth-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="auth-title"
+      >
+        <button
+          class="modal-close"
+          type="button"
+          data-close="auth-backdrop"
+          aria-label="Close sign in"
+        >
+          ×
+        </button>
+        <h2 id="auth-title">Sign In</h2>
+        <div class="auth-tabs" role="tablist">
+          <button type="button" id="tab-signin" class="active">Sign In</button>
+          <button type="button" id="tab-signup">Sign Up</button>
+        </div>
+        <div class="auth-error" id="auth-error" role="alert"></div>
+        <form id="auth-form">
+          <div class="field" id="name-field" hidden>
+            <label for="auth-name">Name</label>
+            <input id="auth-name" type="text" autocomplete="name" />
+          </div>
+          <div class="field">
+            <label for="auth-email">Email</label>
+            <input
+              id="auth-email"
+              type="email"
+              autocomplete="email"
+              required
+            />
+          </div>
+          <div class="field">
+            <label for="auth-password">Password</label>
+            <input
+              id="auth-password"
+              type="password"
+              autocomplete="current-password"
+              required
+              minlength="6"
+            />
+          </div>
+          <button class="btn btn-red auth-submit" type="submit" id="auth-submit">
+            Sign In
+          </button>
+        </form>
+        <p class="auth-note">
+          Demo auth: your account, hashed password, and My List are stored
+          only in this browser via localStorage. No server, no real account —
+          please do not reuse a real password.
+        </p>
+      </div>
+    </div>
+
+    <div class="toast" id="toast" role="status"></div>
+
+    <script>
+      "use strict";
+
+      /* ============================================================
+         Nopeflix data — curated local dataset.
+         Poster art is CSS-generated (gradients + typography),
+         so no copyrighted posters or logos are used.
+         ============================================================ */
+      const MOVIES = [
+        { id: "dune2", title: "Dune: Part Two", year: 2024, rating: 8.2, runtime: "2h 46m", genres: ["Sci-Fi", "Adventure"], moods: ["Epic", "Mind-bending"], overview: "Paul Atreides unites with the Fremen and wages war against House Harkonnen while fighting the pull of a dark destiny.", hue: 32 },
+        { id: "oppenheimer", title: "Oppenheimer", year: 2023, rating: 8.1, runtime: "3h 0m", genres: ["Drama", "Thriller"], moods: ["Intense", "Thoughtful"], overview: "The story of J. Robert Oppenheimer and the creation of the atomic bomb, and the fallout that followed.", hue: 18 },
+        { id: "spiderverse", title: "Spider-Man: Across the Spider-Verse", year: 2023, rating: 8.4, runtime: "2h 20m", genres: ["Animation", "Action"], moods: ["Fun", "Epic"], overview: "Miles Morales catapults across the multiverse and clashes with a team of Spider-People over how to handle a new threat.", hue: 350 },
+        { id: "johnwick4", title: "John Wick: Chapter 4", year: 2023, rating: 7.7, runtime: "2h 49m", genres: ["Action", "Thriller"], moods: ["Intense", "Adrenaline"], overview: "John Wick uncovers a path to defeating the High Table, but must face a new enemy with powerful alliances worldwide.", hue: 265 },
+        { id: "interstellar", title: "Interstellar", year: 2014, rating: 8.7, runtime: "2h 49m", genres: ["Sci-Fi", "Drama"], moods: ["Mind-bending", "Emotional"], overview: "Explorers travel through a wormhole in space in an attempt to ensure humanity's survival as Earth becomes uninhabitable.", hue: 220 },
+        { id: "inception", title: "Inception", year: 2010, rating: 8.4, runtime: "2h 28m", genres: ["Sci-Fi", "Action"], moods: ["Mind-bending", "Intense"], overview: "A thief who steals secrets from dreams is offered one last job: plant an idea inside a target's mind.", hue: 200 },
+        { id: "darkknight", title: "The Dark Knight", year: 2008, rating: 9.0, runtime: "2h 32m", genres: ["Action", "Crime"], moods: ["Intense", "Dark"], overview: "Batman raises the stakes in his war on crime, but the Joker plunges Gotham into anarchy.", hue: 230 },
+        { id: "parasite", title: "Parasite", year: 2019, rating: 8.5, runtime: "2h 12m", genres: ["Thriller", "Drama"], moods: ["Dark", "Thoughtful"], overview: "Greed and class discrimination threaten the newly formed symbiotic relationship between the wealthy Park family and the destitute Kim clan.", hue: 140 },
+        { id: "getout", title: "Get Out", year: 2017, rating: 7.7, runtime: "1h 44m", genres: ["Horror", "Thriller"], moods: ["Dark", "Intense"], overview: "A young man visits his girlfriend's parents for the weekend, where simmering unease turns into a nightmare.", hue: 280 },
+        { id: "coco", title: "Coco", year: 2017, rating: 8.2, runtime: "1h 45m", genres: ["Animation", "Family"], moods: ["Emotional", "Fun"], overview: "Aspiring musician Miguel journeys to the Land of the Dead to find his idol and unlock his family's real history.", hue: 25 },
+        { id: "paddington2", title: "Paddington 2", year: 2017, rating: 7.8, runtime: "1h 43m", genres: ["Family", "Comedy"], moods: ["Cozy", "Fun"], overview: "Paddington takes up a series of odd jobs to buy the perfect present, only for it to be stolen.", hue: 210 },
+        { id: "superbad", title: "Superbad", year: 2007, rating: 7.3, runtime: "1h 53m", genres: ["Comedy"], moods: ["Fun", "Cozy"], overview: "Two inseparable best friends navigate the last weeks of high school and one legendary party.", hue: 45 },
+        { id: "grandbudapest", title: "The Grand Budapest Hotel", year: 2014, rating: 8.0, runtime: "1h 39m", genres: ["Comedy", "Drama"], moods: ["Cozy", "Fun"], overview: "A legendary concierge and his protégé become entangled in a battle for a fortune and a priceless painting.", hue: 330 },
+        { id: "madmax", title: "Mad Max: Fury Road", year: 2015, rating: 7.6, runtime: "2h 0m", genres: ["Action", "Sci-Fi"], moods: ["Adrenaline", "Epic"], overview: "In a post-apocalyptic wasteland, Max joins the fearless Furiosa as she flees a tyrant who controls the land's water.", hue: 15 },
+        { id: "whiplash", title: "Whiplash", year: 2014, rating: 8.4, runtime: "1h 46m", genres: ["Drama"], moods: ["Intense", "Thoughtful"], overview: "A young drummer enrolls at a cut-throat music conservatory where his mentor will stop at nothing to realize a student's potential.", hue: 40 },
+        { id: "spirited", title: "Spirited Away", year: 2001, rating: 8.6, runtime: "2h 5m", genres: ["Animation", "Family"], moods: ["Cozy", "Emotional"], overview: "A young girl wanders into a world ruled by gods, witches and spirits, where humans are changed into beasts.", hue: 170 },
+        { id: "se7en", title: "Se7en", year: 1995, rating: 8.6, runtime: "2h 7m", genres: ["Crime", "Thriller"], moods: ["Dark", "Intense"], overview: "Two detectives hunt a serial killer who uses the seven deadly sins as his motives.", hue: 60 },
+        { id: "gone-girl", title: "Gone Girl", year: 2014, rating: 8.1, runtime: "2h 29m", genres: ["Thriller", "Drama"], moods: ["Dark", "Mind-bending"], overview: "With his wife's disappearance becoming the focus of an intense media circus, a man sees the spotlight turned on him.", hue: 240 },
+        { id: "matrix", title: "The Matrix", year: 1999, rating: 8.7, runtime: "2h 16m", genres: ["Sci-Fi", "Action"], moods: ["Mind-bending", "Adrenaline"], overview: "A hacker learns the shocking truth: reality as he knows it is a simulation created by machines.", hue: 130 },
+        { id: "shawshank", title: "The Shawshank Redemption", year: 1994, rating: 9.3, runtime: "2h 22m", genres: ["Drama", "Crime"], moods: ["Emotional", "Thoughtful"], overview: "Imprisoned for a crime he did not commit, a banker forms an unlikely friendship and discovers hope over decades.", hue: 205 },
+        { id: "pulp", title: "Pulp Fiction", year: 1994, rating: 8.9, runtime: "2h 34m", genres: ["Crime", "Drama"], moods: ["Dark", "Fun"], overview: "The lives of two mob hitmen, a boxer, a gangster's wife and a pair of diner bandits intertwine in four tales of violence and redemption.", hue: 0 },
+        { id: "lotr", title: "The Lord of the Rings: The Fellowship of the Ring", year: 2001, rating: 8.8, runtime: "2h 58m", genres: ["Adventure", "Fantasy"], moods: ["Epic", "Emotional"], overview: "A meek Hobbit and eight companions set out on a journey to destroy the One Ring and defeat the Dark Lord Sauron.", hue: 95 },
+        { id: "harrypotter", title: "Harry Potter and the Prisoner of Azkaban", year: 2004, rating: 7.9, runtime: "2h 22m", genres: ["Fantasy", "Adventure"], moods: ["Cozy", "Epic"], overview: "Harry, Ron and Hermione return to Hogwarts as an escaped prisoner poses a grave threat to Harry.", hue: 255 },
+        { id: "toy-story", title: "Toy Story", year: 1995, rating: 8.3, runtime: "1h 21m", genres: ["Animation", "Family"], moods: ["Cozy", "Fun"], overview: "A cowboy doll is profoundly threatened when a new spaceman figure supplants him as top toy in a boy's room.", hue: 195 },
+        { id: "hereditary", title: "Hereditary", year: 2018, rating: 7.3, runtime: "2h 7m", genres: ["Horror", "Drama"], moods: ["Dark", "Intense"], overview: "A grieving family is haunted by tragic and disturbing occurrences after the death of their secretive grandmother.", hue: 285 },
+        { id: "quietplace", title: "A Quiet Place", year: 2018, rating: 7.4, runtime: "1h 30m", genres: ["Horror", "Thriller"], moods: ["Intense", "Emotional"], overview: "In a post-apocalyptic world, a family is forced to live in silence while hiding from monsters with ultra-sensitive hearing.", hue: 90 },
+        { id: "lalaland", title: "La La Land", year: 2016, rating: 7.9, runtime: "2h 8m", genres: ["Romance", "Drama"], moods: ["Emotional", "Cozy"], overview: "An aspiring actress and a dedicated jazz musician struggle to make ends meet in Los Angeles while pursuing their dreams.", hue: 275 },
+        { id: "pride", title: "Pride & Prejudice", year: 2005, rating: 7.8, runtime: "2h 9m", genres: ["Romance", "Drama"], moods: ["Cozy", "Emotional"], overview: "Sparks fly when spirited Elizabeth Bennet meets the proud Mr. Darcy in Jane Austen's classic tale.", hue: 320 },
+        { id: "knives", title: "Knives Out", year: 2019, rating: 7.8, runtime: "2h 10m", genres: ["Crime", "Comedy"], moods: ["Fun", "Mind-bending"], overview: "A detective investigates the death of a patriarch of an eccentric, combative family.", hue: 35 },
+        { id: "social", title: "The Social Network", year: 2010, rating: 7.7, runtime: "2h 0m", genres: ["Drama"], moods: ["Thoughtful", "Intense"], overview: "Harvard student Mark Zuckerberg creates a social networking site that becomes a global phenomenon and a legal battle.", hue: 215 },
+        { id: "arrival", title: "Arrival", year: 2016, rating: 7.9, runtime: "1h 56m", genres: ["Sci-Fi", "Drama"], moods: ["Thoughtful", "Emotional"], overview: "A linguist works with the military to communicate with alien lifeforms after twelve mysterious spacecraft appear.", hue: 185 },
+        { id: "crazyrich", title: "Crazy Rich Asians", year: 2018, rating: 6.9, runtime: "2h 0m", genres: ["Romance", "Comedy"], moods: ["Fun", "Cozy"], overview: "A New Yorker travels to Singapore to meet her boyfriend's family and discovers they are one of the richest families in Asia.", hue: 345 },
+        { id: "blackpanther", title: "Black Panther", year: 2018, rating: 7.3, runtime: "2h 14m", genres: ["Action", "Adventure"], moods: ["Epic", "Fun"], overview: "T'Challa returns home to Wakanda to take his rightful place as king, but a powerful old enemy reappears.", hue: 260 },
+        { id: "topgun", title: "Top Gun: Maverick", year: 2022, rating: 8.2, runtime: "2h 10m", genres: ["Action", "Drama"], moods: ["Adrenaline", "Emotional"], overview: "After thirty years, Maverick must confront the ghosts of his past when he trains a new squad of graduates for an impossible mission.", hue: 205 },
+        { id: "barbie", title: "Barbie", year: 2023, rating: 7.0, runtime: "1h 54m", genres: ["Comedy", "Adventure"], moods: ["Fun", "Thoughtful"], overview: "Barbie suffers a crisis that leads her to question her world and embark on a journey to the real one.", hue: 325 },
+        { id: "everything", title: "Everything Everywhere All at Once", year: 2022, rating: 7.8, runtime: "2h 19m", genres: ["Sci-Fi", "Comedy"], moods: ["Mind-bending", "Emotional"], overview: "An unlikely hero must channel her newfound powers across the multiverse to fight bizarre dangers.", hue: 300 },
+      ];
+
+      const GENRES = [...new Set(MOVIES.flatMap((m) => m.genres))].sort();
+      const MOODS = [...new Set(MOVIES.flatMap((m) => m.moods))].sort();
+
+      /* ============================================================
+         Pure recommendation / search logic (unit-testable)
+         ============================================================ */
+      function searchMovies(movies, query) {
+        const q = String(query || "").trim().toLowerCase();
+        if (!q) return movies.slice();
+        return movies.filter((m) => {
+          const haystack = [
+            m.title,
+            String(m.year),
+            ...m.genres,
+            ...m.moods,
+            m.overview,
+          ]
+            .join(" ")
+            .toLowerCase();
+          return q.split(/\s+/).every((word) => haystack.includes(word));
+        });
+      }
+
+      function filterMovies(movies, genre, mood) {
+        return movies.filter((m) => {
+          if (genre && genre !== "All" && !m.genres.includes(genre)) {
+            return false;
+          }
+          if (mood && mood !== "All" && !m.moods.includes(mood)) {
+            return false;
+          }
+          return true;
+        });
+      }
+
+      function similarityScore(a, b) {
+        let score = 0;
+        for (const g of a.genres) if (b.genres.includes(g)) score += 3;
+        for (const mood of a.moods) if (b.moods.includes(mood)) score += 2;
+        if (Math.abs(a.year - b.year) <= 5) score += 1;
+        score += b.rating / 10;
+        return score;
+      }
+
+      function similarMovies(movies, movie, limit) {
+        return movies
+          .filter((m) => m.id !== movie.id)
+          .map((m) => ({ movie: m, score: similarityScore(movie, m) }))
+          .sort((x, y) => y.score - x.score)
+          .slice(0, limit || 8)
+          .map((entry) => entry.movie);
+      }
+
+      function trendingMovies(movies, limit) {
+        return movies
+          .slice()
+          .sort((a, b) => b.year - a.year || b.rating - a.rating)
+          .slice(0, limit || 12);
+      }
+
+      function topRatedMovies(movies, limit) {
+        return movies
+          .slice()
+          .sort((a, b) => b.rating - a.rating)
+          .slice(0, limit || 12);
+      }
+
+      /* ============================================================
+         Demo auth — localStorage only, SHA-256 hashed passwords.
+         NOT production authentication: there is no server.
+         ============================================================ */
+      const USERS_KEY = "nopeflix_users_v1";
+      const SESSION_KEY = "nopeflix_session_v1";
+
+      function loadUsers() {
+        try {
+          return JSON.parse(localStorage.getItem(USERS_KEY)) || {};
+        } catch (e) {
+          return {};
+        }
+      }
+
+      function saveUsers(users) {
+        localStorage.setItem(USERS_KEY, JSON.stringify(users));
+      }
+
+      async function hashPassword(email, password) {
+        const data = new TextEncoder().encode(
+          "nopeflix-demo:" + email.toLowerCase() + ":" + password
+        );
+        const digest = await crypto.subtle.digest("SHA-256", data);
+        return [...new Uint8Array(digest)]
+          .map((b) => b.toString(16).padStart(2, "0"))
+          .join("");
+      }
+
+      async function signUp(name, email, password) {
+        email = email.trim().toLowerCase();
+        if (!name.trim()) throw new Error("Please enter your name.");
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+          throw new Error("Please enter a valid email address.");
+        }
+        if (password.length < 6) {
+          throw new Error("Password must be at least 6 characters.");
+        }
+        const users = loadUsers();
+        if (users[email]) {
+          throw new Error("An account with that email already exists. Sign in instead.");
+        }
+        users[email] = {
+          name: name.trim(),
+          email,
+          passwordHash: await hashPassword(email, password),
+          watchlist: [],
+          createdAt: new Date().toISOString(),
+        };
+        saveUsers(users);
+        localStorage.setItem(SESSION_KEY, email);
+        return users[email];
+      }
+
+      async function signIn(email, password) {
+        email = email.trim().toLowerCase();
+        const users = loadUsers();
+        const user = users[email];
+        if (!user) {
+          throw new Error("No account found for that email. Sign up first.");
+        }
+        const hash = await hashPassword(email, password);
+        if (hash !== user.passwordHash) {
+          throw new Error("Incorrect password. Please try again.");
+        }
+        localStorage.setItem(SESSION_KEY, email);
+        return user;
+      }
+
+      function signOut() {
+        localStorage.removeItem(SESSION_KEY);
+      }
+
+      function currentUser() {
+        const email = localStorage.getItem(SESSION_KEY);
+        if (!email) return null;
+        return loadUsers()[email] || null;
+      }
+
+      function toggleWatchlist(movieId) {
+        const user = currentUser();
+        if (!user) return null;
+        const users = loadUsers();
+        const record = users[user.email];
+        const index = record.watchlist.indexOf(movieId);
+        if (index >= 0) {
+          record.watchlist.splice(index, 1);
+        } else {
+          record.watchlist.push(movieId);
+        }
+        saveUsers(users);
+        return record.watchlist.slice();
+      }
+
+      function isInWatchlist(movieId) {
+        const user = currentUser();
+        return Boolean(user && user.watchlist.includes(movieId));
+      }
+
+      /* ============================================================
+         UI
+         ============================================================ */
+      const state = { query: "", genre: "All", mood: "All", detailId: null };
+      const $ = (id) => document.getElementById(id);
+
+      function escapeHtml(text) {
+        return String(text)
+          .replaceAll("&", "&amp;")
+          .replaceAll("<", "&lt;")
+          .replaceAll(">", "&gt;")
+          .replaceAll('"', "&quot;");
+      }
+
+      function posterStyle(movie) {
+        return (
+          "background: linear-gradient(140deg, hsl(" +
+          movie.hue +
+          ", 72%, 34%), hsl(" +
+          ((movie.hue + 55) % 360) +
+          ", 78%, 16%));"
+        );
+      }
+
+      function matchPercent(movie) {
+        return Math.round(72 + movie.rating * 2.6);
+      }
+
+      function cardHtml(movie) {
+        return (
+          '<button type="button" class="card" data-movie="' +
+          movie.id +
+          '" aria-label="View ' +
+          escapeHtml(movie.title) +
+          '">' +
+          '<span class="poster" style="' +
+          posterStyle(movie) +
+          '">' +
+          '<span class="poster-genre">' +
+          escapeHtml(movie.genres.join(" · ")) +
+          "</span>" +
+          '<span class="poster-title">' +
+          escapeHtml(movie.title) +
+          "</span></span>" +
+          '<span class="card-body">' +
+          '<span class="card-meta"><span class="match">' +
+          matchPercent(movie) +
+          "% Match</span><span>" +
+          movie.year +
+          '</span><span class="badge">' +
+          movie.runtime +
+          "</span><span>★ " +
+          movie.rating.toFixed(1) +
+          "</span></span>" +
+          '<span class="card-overview">' +
+          escapeHtml(movie.overview) +
+          "</span></span></button>"
+        );
+      }
+
+      function rowHtml(title, movies, id) {
+        if (!movies.length) return "";
+        return (
+          '<section class="row"' +
+          (id ? ' id="' + id + '"' : "") +
+          "><h2>" +
+          escapeHtml(title) +
+          '</h2><div class="row-scroll">' +
+          movies.map(cardHtml).join("") +
+          "</div></section>"
+        );
+      }
+
+      function visibleMovies() {
+        return filterMovies(
+          searchMovies(MOVIES, state.query),
+          state.genre,
+          state.mood
+        );
+      }
+
+      function renderRows() {
+        const user = currentUser();
+        const filtering =
+          state.query.trim() || state.genre !== "All" || state.mood !== "All";
+        const note = $("results-note");
+
+        if (filtering) {
+          const results = visibleMovies();
+          note.textContent =
+            results.length +
+            (results.length === 1 ? " title" : " titles") +
+            " found" +
+            (state.query ? ' for "' + state.query + '"' : "") +
+            (state.genre !== "All" ? " · " + state.genre : "") +
+            (state.mood !== "All" ? " · " + state.mood + " mood" : "");
+          $("rows").innerHTML = results.length
+            ? '<section class="row"><h2>Results</h2><div class="grid-results">' +
+              results.map(cardHtml).join("") +
+              "</div></section>"
+            : '<p class="empty">No titles match that search. Try another title, genre, or mood.</p>';
+          return;
+        }
+
+        note.textContent = "";
+        let html = "";
+        html += rowHtml("Trending Now", trendingMovies(MOVIES, 12));
+        html += rowHtml("Top Rated on Nopeflix", topRatedMovies(MOVIES, 12));
+
+        const anchor =
+          user && user.watchlist.length
+            ? MOVIES.find((m) => m.id === user.watchlist[user.watchlist.length - 1])
+            : MOVIES.find((m) => m.id === "interstellar");
+        if (anchor) {
+          html += rowHtml(
+            "Because You Liked " + anchor.title,
+            similarMovies(MOVIES, anchor, 10)
+          );
+        }
+
+        html += rowHtml(
+          "Feel-Good Picks",
+          filterMovies(MOVIES, "All", "Cozy").slice(0, 10)
+        );
+        html += rowHtml(
+          "Mind-Bending",
+          filterMovies(MOVIES, "All", "Mind-bending").slice(0, 10)
+        );
+
+        if (user) {
+          const mine = user.watchlist
+            .map((id) => MOVIES.find((m) => m.id === id))
+            .filter(Boolean);
+          html += mine.length
+            ? rowHtml("My List", mine, "my-list")
+            : '<section class="row" id="my-list"><h2>My List</h2>' +
+              '<p class="empty">Your list is empty — tap + My List on any title to save it here.</p></section>';
+        } else {
+          html +=
+            '<section class="row" id="my-list"><h2>My List</h2>' +
+            '<p class="empty">Sign in to build your own list. ' +
+            '<button type="button" class="link-btn" data-open-auth style="color:#fff;text-decoration:underline">Sign in</button></p></section>';
+        }
+
+        $("rows").innerHTML = html;
+      }
+
+      function renderFilters() {
+        const genreBox = $("genre-filters");
+        genreBox.querySelectorAll(".chip").forEach((c) => c.remove());
+        for (const genre of ["All", ...GENRES]) {
+          const chip = document.createElement("button");
+          chip.type = "button";
+          chip.className = "chip" + (state.genre === genre ? " active" : "");
+          chip.textContent = genre;
+          chip.addEventListener("click", () => {
+            state.genre = genre;
+            renderFilters();
+            renderRows();
+          });
+          genreBox.appendChild(chip);
+        }
+
+        const moodBox = $("mood-filters");
+        moodBox.querySelectorAll(".chip").forEach((c) => c.remove());
+        for (const mood of ["All", ...MOODS]) {
+          const chip = document.createElement("button");
+          chip.type = "button";
+          chip.className = "chip" + (state.mood === mood ? " active" : "");
+          chip.textContent = mood;
+          chip.addEventListener("click", () => {
+            state.mood = mood;
+            renderFilters();
+            renderRows();
+          });
+          moodBox.appendChild(chip);
+        }
+      }
+
+      function renderAuthArea() {
+        const user = currentUser();
+        const area = $("auth-area");
+        if (!user) {
+          area.innerHTML =
+            '<button type="button" class="btn btn-red" data-open-auth>Sign In</button>';
+          return;
+        }
+        area.innerHTML =
+          '<div class="user-chip"><span class="avatar" aria-hidden="true">' +
+          escapeHtml(user.name.charAt(0).toUpperCase()) +
+          '</span><span class="user-name">Hi, ' +
+          escapeHtml(user.name.split(" ")[0]) +
+          '</span><button type="button" class="link-btn" id="sign-out">Sign out</button></div>';
+        $("sign-out").addEventListener("click", () => {
+          signOut();
+          renderAuthArea();
+          renderRows();
+          updateHeroListButton();
+          showToast("Signed out. See you soon.");
+        });
+      }
+
+      const heroMovie = MOVIES.find((m) => m.id === "dune2");
+
+      function updateHeroListButton() {
+        $("hero-list").textContent = isInWatchlist(heroMovie.id)
+          ? "✓ In My List"
+          : "+ My List";
+      }
+
+      function renderHero() {
+        $("hero-title").textContent = heroMovie.title;
+        $("hero-meta").innerHTML =
+          '<span class="match">' +
+          matchPercent(heroMovie) +
+          "% Match</span><span>" +
+          heroMovie.year +
+          '</span><span class="badge">' +
+          heroMovie.runtime +
+          "</span><span>★ " +
+          heroMovie.rating.toFixed(1) +
+          "</span><span>" +
+          escapeHtml(heroMovie.genres.join(" · ")) +
+          "</span>";
+        $("hero-overview").textContent = heroMovie.overview;
+        $("hero-art").style.background =
+          "radial-gradient(900px 500px at 78% 30%, hsla(" +
+          heroMovie.hue +
+          ", 85%, 45%, 0.5), transparent 60%), " +
+          "radial-gradient(700px 500px at 15% 80%, rgba(63,81,181,0.4), transparent 60%), " +
+          "linear-gradient(120deg, #14141c, #23232f 55%, #0b0b0f)";
+        updateHeroListButton();
+      }
+
+      let toastTimer = null;
+      function showToast(message) {
+        const toast = $("toast");
+        toast.textContent = message;
+        toast.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove("show"), 2600);
+      }
+
+      function openModal(id) {
+        $(id).classList.add("open");
+        document.body.style.overflow = "hidden";
+      }
+
+      function closeModal(id) {
+        $(id).classList.remove("open");
+        document.body.style.overflow = "";
+      }
+
+      function openDetail(movieId) {
+        const movie = MOVIES.find((m) => m.id === movieId);
+        if (!movie) return;
+        state.detailId = movieId;
+        $("detail-title").textContent = movie.title;
+        $("detail-hero").style.cssText = posterStyle(movie);
+        $("detail-meta").innerHTML =
+          '<span class="match">' +
+          matchPercent(movie) +
+          "% Match</span><span>" +
+          movie.year +
+          '</span><span class="badge">' +
+          movie.runtime +
+          "</span><span>★ " +
+          movie.rating.toFixed(1) +
+          "</span>";
+        $("detail-overview").textContent = movie.overview;
+        $("detail-tags").textContent =
+          "Genres: " +
+          movie.genres.join(", ") +
+          " · Moods: " +
+          movie.moods.join(", ");
+        $("detail-list").textContent = isInWatchlist(movie.id)
+          ? "✓ In My List"
+          : "+ My List";
+        $("similar-grid").innerHTML = similarMovies(MOVIES, movie, 6)
+          .map(cardHtml)
+          .join("");
+        openModal("detail-backdrop");
+        $("detail-backdrop").scrollTop = 0;
+      }
+
+      function handleListToggle(movieId) {
+        if (!currentUser()) {
+          openAuth("signup");
+          showToast("Sign up or sign in to save titles to My List.");
+          return;
+        }
+        const wasIn = isInWatchlist(movieId);
+        toggleWatchlist(movieId);
+        const movie = MOVIES.find((m) => m.id === movieId);
+        showToast(
+          wasIn
+            ? "Removed " + movie.title + " from My List."
+            : "Added " + movie.title + " to My List."
+        );
+        renderRows();
+        updateHeroListButton();
+        if (state.detailId === movieId && $("detail-backdrop").classList.contains("open")) {
+          $("detail-list").textContent = isInWatchlist(movieId)
+            ? "✓ In My List"
+            : "+ My List";
+        }
+      }
+
+      /* ---------- Auth UI ---------- */
+      let authMode = "signin";
+
+      function openAuth(mode) {
+        setAuthMode(mode || "signin");
+        $("auth-error").classList.remove("show");
+        openModal("auth-backdrop");
+        setTimeout(() => $("auth-email").focus(), 50);
+      }
+
+      function setAuthMode(mode) {
+        authMode = mode;
+        $("tab-signin").classList.toggle("active", mode === "signin");
+        $("tab-signup").classList.toggle("active", mode === "signup");
+        $("name-field").hidden = mode !== "signup";
+        $("auth-title").textContent = mode === "signup" ? "Sign Up" : "Sign In";
+        $("auth-submit").textContent = mode === "signup" ? "Sign Up" : "Sign In";
+        $("auth-password").autocomplete =
+          mode === "signup" ? "new-password" : "current-password";
+      }
+
+      function showAuthError(message) {
+        const box = $("auth-error");
+        box.textContent = message;
+        box.classList.add("show");
+      }
+
+      /* ---------- Events ---------- */
+      document.addEventListener("click", (event) => {
+        const card = event.target.closest("[data-movie]");
+        if (card) {
+          openDetail(card.dataset.movie);
+          return;
+        }
+        if (event.target.closest("[data-open-auth]")) {
+          openAuth("signin");
+          return;
+        }
+        const closer = event.target.closest("[data-close]");
+        if (closer) closeModal(closer.dataset.close);
+      });
+
+      for (const id of ["detail-backdrop", "auth-backdrop"]) {
+        $(id).addEventListener("click", (event) => {
+          if (event.target === $(id)) closeModal(id);
+        });
+      }
+
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape") {
+          closeModal("detail-backdrop");
+          closeModal("auth-backdrop");
+        }
+      });
+
+      $("search-input").addEventListener("input", (event) => {
+        state.query = event.target.value;
+        renderRows();
+        if (state.query.trim()) {
+          $("movies").scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      });
+
+      $("hero-details").addEventListener("click", () => openDetail(heroMovie.id));
+      $("hero-list").addEventListener("click", () => handleListToggle(heroMovie.id));
+      $("detail-list").addEventListener("click", () => {
+        if (state.detailId) handleListToggle(state.detailId);
+      });
+      $("detail-similar").addEventListener("click", () => {
+        const movie = MOVIES.find((m) => m.id === state.detailId);
+        if (!movie) return;
+        closeModal("detail-backdrop");
+        state.query = "";
+        $("search-input").value = "";
+        state.genre = movie.genres[0];
+        state.mood = "All";
+        renderFilters();
+        renderRows();
+        $("movies").scrollIntoView({ behavior: "smooth" });
+      });
+
+      $("tab-signin").addEventListener("click", () => setAuthMode("signin"));
+      $("tab-signup").addEventListener("click", () => setAuthMode("signup"));
+
+      $("auth-form").addEventListener("submit", async (event) => {
+        event.preventDefault();
+        const name = $("auth-name").value;
+        const email = $("auth-email").value;
+        const password = $("auth-password").value;
+        try {
+          const user =
+            authMode === "signup"
+              ? await signUp(name, email, password)
+              : await signIn(email, password);
+          closeModal("auth-backdrop");
+          $("auth-form").reset();
+          renderAuthArea();
+          renderRows();
+          updateHeroListButton();
+          showToast(
+            authMode === "signup"
+              ? "Welcome to Nopeflix, " + user.name.split(" ")[0] + "!"
+              : "Welcome back, " + user.name.split(" ")[0] + "!"
+          );
+        } catch (error) {
+          showAuthError(error.message);
+        }
+      });
+
+      window.addEventListener("scroll", () => {
+        $("topbar").classList.toggle("scrolled", window.scrollY > 24);
+      });
+
+      /* Exposed for local logic tests */
+      window.NopeflixLogic = {
+        MOVIES,
+        searchMovies,
+        filterMovies,
+        similarMovies,
+        trendingMovies,
+        topRatedMovies,
+        signUp,
+        signIn,
+        signOut,
+        currentUser,
+        toggleWatchlist,
+        isInWatchlist,
+        hashPassword,
+      };
+
+      renderHero();
+      renderFilters();
+      renderAuthArea();
+      renderRows();
+    </script>
+  </body>
+</html>
