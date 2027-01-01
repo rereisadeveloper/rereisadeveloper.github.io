@@ -6,7 +6,7 @@
     <title>Nopeflix — Movie Recommendation Search</title>
     <meta
       name="description"
-      content="Nopeflix: a Netflix-inspired movie recommendation search engine with local demo sign-in, search, genre and mood filters, and a personal My List."
+      content="Nopeflix: a Netflix-inspired movie and series recommendation search engine with posters, local demo sign-in, search, filters, and a personal My List."
     />
     <style>
       :root {
@@ -380,7 +380,7 @@
       }
 
       .card {
-        flex: 0 0 230px;
+        flex: 0 0 190px;
         scroll-snap-align: start;
         background: var(--panel);
         border-radius: var(--radius);
@@ -403,12 +403,21 @@
       }
 
       .poster {
-        aspect-ratio: 16 / 9;
+        aspect-ratio: 2 / 3;
+        overflow: hidden;
         display: flex;
         flex-direction: column;
         justify-content: flex-end;
         padding: 14px;
         position: relative;
+      }
+
+      .poster img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
       }
 
       .poster::after {
@@ -549,6 +558,18 @@
 
       .detail-body {
         padding: 8px 44px 40px;
+      }
+
+      .detail-poster {
+        width: 150px;
+        aspect-ratio: 2 / 3;
+        object-fit: cover;
+        border-radius: 8px;
+        margin-top: -72px;
+        position: relative;
+        z-index: 2;
+        box-shadow: 0 16px 36px rgba(0, 0, 0, 0.7);
+        background: var(--panel);
       }
 
       .detail-actions {
@@ -759,7 +780,7 @@
         }
 
         .card {
-          flex-basis: 196px;
+          flex-basis: 160px;
         }
 
         .detail-hero {
@@ -782,7 +803,8 @@
       <a class="logo" href="#" aria-label="Nopeflix home">Nopeflix</a>
       <nav class="nav-links" aria-label="Nopeflix">
         <a href="#home">Home</a>
-        <a href="#movies">Movies</a>
+        <a href="#movies" data-type-link="movie">Movies</a>
+        <a href="#series" data-type-link="series">Series</a>
         <a href="#my-list">My List</a>
       </nav>
       <div class="topbar-right">
@@ -793,7 +815,7 @@
             id="search-input"
             type="search"
             placeholder="Titles, genres, moods"
-            aria-label="Search movies"
+            aria-label="Search movies and series"
             autocomplete="off"
           />
         </label>
@@ -819,7 +841,10 @@
       </div>
     </section>
 
-    <section class="filters" id="movies" aria-label="Movie filters">
+    <section class="filters" id="movies" aria-label="Title filters">
+      <div class="filter-row" id="type-filters">
+        <span class="filter-label">Type</span>
+      </div>
       <div class="filter-row" id="genre-filters">
         <span class="filter-label">Genre</span>
       </div>
@@ -833,8 +858,9 @@
 
     <footer>
       Nopeflix is a portfolio demo by Rereloluwa Femi-Ladiran — a movie
-      recommendation search engine with original branding and CSS-generated
-      poster art. Not affiliated with Netflix. Demo sign-in stores accounts
+      and series recommendation search engine with original branding.
+      Poster and backdrop images are sourced from the web for this demo.
+      Not affiliated with Netflix. Demo sign-in stores accounts
       only in your browser (localStorage, SHA-256 hashed passwords) — it is
       not production server authentication, so do not reuse a real password.
     </footer>
@@ -859,6 +885,7 @@
           <h2 id="detail-title"></h2>
         </div>
         <div class="detail-body">
+          <img class="detail-poster" id="detail-poster" alt="" />
           <div class="hero-meta" id="detail-meta"></div>
           <p id="detail-overview"></p>
           <p id="detail-tags" style="color: var(--muted)"></p>
@@ -940,51 +967,65 @@
       "use strict";
 
       /* ============================================================
-         Nopeflix data — curated local dataset.
-         Poster art is CSS-generated (gradients + typography),
-         so no copyrighted posters or logos are used.
+         Nopeflix data — curated local dataset of movies + series.
+         Poster/backdrop URLs were sourced via image search and
+         hotlink-preflighted; gradient art remains as the fallback
+         if an image fails to load. No Netflix logo is used.
          ============================================================ */
-      const MOVIES = [
-        { id: "dune2", title: "Dune: Part Two", year: 2024, rating: 8.2, runtime: "2h 46m", genres: ["Sci-Fi", "Adventure"], moods: ["Epic", "Mind-bending"], overview: "Paul Atreides unites with the Fremen and wages war against House Harkonnen while fighting the pull of a dark destiny.", hue: 32 },
-        { id: "oppenheimer", title: "Oppenheimer", year: 2023, rating: 8.1, runtime: "3h 0m", genres: ["Drama", "Thriller"], moods: ["Intense", "Thoughtful"], overview: "The story of J. Robert Oppenheimer and the creation of the atomic bomb, and the fallout that followed.", hue: 18 },
-        { id: "spiderverse", title: "Spider-Man: Across the Spider-Verse", year: 2023, rating: 8.4, runtime: "2h 20m", genres: ["Animation", "Action"], moods: ["Fun", "Epic"], overview: "Miles Morales catapults across the multiverse and clashes with a team of Spider-People over how to handle a new threat.", hue: 350 },
-        { id: "johnwick4", title: "John Wick: Chapter 4", year: 2023, rating: 7.7, runtime: "2h 49m", genres: ["Action", "Thriller"], moods: ["Intense", "Adrenaline"], overview: "John Wick uncovers a path to defeating the High Table, but must face a new enemy with powerful alliances worldwide.", hue: 265 },
-        { id: "interstellar", title: "Interstellar", year: 2014, rating: 8.7, runtime: "2h 49m", genres: ["Sci-Fi", "Drama"], moods: ["Mind-bending", "Emotional"], overview: "Explorers travel through a wormhole in space in an attempt to ensure humanity's survival as Earth becomes uninhabitable.", hue: 220 },
-        { id: "inception", title: "Inception", year: 2010, rating: 8.4, runtime: "2h 28m", genres: ["Sci-Fi", "Action"], moods: ["Mind-bending", "Intense"], overview: "A thief who steals secrets from dreams is offered one last job: plant an idea inside a target's mind.", hue: 200 },
-        { id: "darkknight", title: "The Dark Knight", year: 2008, rating: 9.0, runtime: "2h 32m", genres: ["Action", "Crime"], moods: ["Intense", "Dark"], overview: "Batman raises the stakes in his war on crime, but the Joker plunges Gotham into anarchy.", hue: 230 },
-        { id: "parasite", title: "Parasite", year: 2019, rating: 8.5, runtime: "2h 12m", genres: ["Thriller", "Drama"], moods: ["Dark", "Thoughtful"], overview: "Greed and class discrimination threaten the newly formed symbiotic relationship between the wealthy Park family and the destitute Kim clan.", hue: 140 },
-        { id: "getout", title: "Get Out", year: 2017, rating: 7.7, runtime: "1h 44m", genres: ["Horror", "Thriller"], moods: ["Dark", "Intense"], overview: "A young man visits his girlfriend's parents for the weekend, where simmering unease turns into a nightmare.", hue: 280 },
-        { id: "coco", title: "Coco", year: 2017, rating: 8.2, runtime: "1h 45m", genres: ["Animation", "Family"], moods: ["Emotional", "Fun"], overview: "Aspiring musician Miguel journeys to the Land of the Dead to find his idol and unlock his family's real history.", hue: 25 },
-        { id: "paddington2", title: "Paddington 2", year: 2017, rating: 7.8, runtime: "1h 43m", genres: ["Family", "Comedy"], moods: ["Cozy", "Fun"], overview: "Paddington takes up a series of odd jobs to buy the perfect present, only for it to be stolen.", hue: 210 },
-        { id: "superbad", title: "Superbad", year: 2007, rating: 7.3, runtime: "1h 53m", genres: ["Comedy"], moods: ["Fun", "Cozy"], overview: "Two inseparable best friends navigate the last weeks of high school and one legendary party.", hue: 45 },
-        { id: "grandbudapest", title: "The Grand Budapest Hotel", year: 2014, rating: 8.0, runtime: "1h 39m", genres: ["Comedy", "Drama"], moods: ["Cozy", "Fun"], overview: "A legendary concierge and his protégé become entangled in a battle for a fortune and a priceless painting.", hue: 330 },
-        { id: "madmax", title: "Mad Max: Fury Road", year: 2015, rating: 7.6, runtime: "2h 0m", genres: ["Action", "Sci-Fi"], moods: ["Adrenaline", "Epic"], overview: "In a post-apocalyptic wasteland, Max joins the fearless Furiosa as she flees a tyrant who controls the land's water.", hue: 15 },
-        { id: "whiplash", title: "Whiplash", year: 2014, rating: 8.4, runtime: "1h 46m", genres: ["Drama"], moods: ["Intense", "Thoughtful"], overview: "A young drummer enrolls at a cut-throat music conservatory where his mentor will stop at nothing to realize a student's potential.", hue: 40 },
-        { id: "spirited", title: "Spirited Away", year: 2001, rating: 8.6, runtime: "2h 5m", genres: ["Animation", "Family"], moods: ["Cozy", "Emotional"], overview: "A young girl wanders into a world ruled by gods, witches and spirits, where humans are changed into beasts.", hue: 170 },
-        { id: "se7en", title: "Se7en", year: 1995, rating: 8.6, runtime: "2h 7m", genres: ["Crime", "Thriller"], moods: ["Dark", "Intense"], overview: "Two detectives hunt a serial killer who uses the seven deadly sins as his motives.", hue: 60 },
-        { id: "gone-girl", title: "Gone Girl", year: 2014, rating: 8.1, runtime: "2h 29m", genres: ["Thriller", "Drama"], moods: ["Dark", "Mind-bending"], overview: "With his wife's disappearance becoming the focus of an intense media circus, a man sees the spotlight turned on him.", hue: 240 },
-        { id: "matrix", title: "The Matrix", year: 1999, rating: 8.7, runtime: "2h 16m", genres: ["Sci-Fi", "Action"], moods: ["Mind-bending", "Adrenaline"], overview: "A hacker learns the shocking truth: reality as he knows it is a simulation created by machines.", hue: 130 },
-        { id: "shawshank", title: "The Shawshank Redemption", year: 1994, rating: 9.3, runtime: "2h 22m", genres: ["Drama", "Crime"], moods: ["Emotional", "Thoughtful"], overview: "Imprisoned for a crime he did not commit, a banker forms an unlikely friendship and discovers hope over decades.", hue: 205 },
-        { id: "pulp", title: "Pulp Fiction", year: 1994, rating: 8.9, runtime: "2h 34m", genres: ["Crime", "Drama"], moods: ["Dark", "Fun"], overview: "The lives of two mob hitmen, a boxer, a gangster's wife and a pair of diner bandits intertwine in four tales of violence and redemption.", hue: 0 },
-        { id: "lotr", title: "The Lord of the Rings: The Fellowship of the Ring", year: 2001, rating: 8.8, runtime: "2h 58m", genres: ["Adventure", "Fantasy"], moods: ["Epic", "Emotional"], overview: "A meek Hobbit and eight companions set out on a journey to destroy the One Ring and defeat the Dark Lord Sauron.", hue: 95 },
-        { id: "harrypotter", title: "Harry Potter and the Prisoner of Azkaban", year: 2004, rating: 7.9, runtime: "2h 22m", genres: ["Fantasy", "Adventure"], moods: ["Cozy", "Epic"], overview: "Harry, Ron and Hermione return to Hogwarts as an escaped prisoner poses a grave threat to Harry.", hue: 255 },
-        { id: "toy-story", title: "Toy Story", year: 1995, rating: 8.3, runtime: "1h 21m", genres: ["Animation", "Family"], moods: ["Cozy", "Fun"], overview: "A cowboy doll is profoundly threatened when a new spaceman figure supplants him as top toy in a boy's room.", hue: 195 },
-        { id: "hereditary", title: "Hereditary", year: 2018, rating: 7.3, runtime: "2h 7m", genres: ["Horror", "Drama"], moods: ["Dark", "Intense"], overview: "A grieving family is haunted by tragic and disturbing occurrences after the death of their secretive grandmother.", hue: 285 },
-        { id: "quietplace", title: "A Quiet Place", year: 2018, rating: 7.4, runtime: "1h 30m", genres: ["Horror", "Thriller"], moods: ["Intense", "Emotional"], overview: "In a post-apocalyptic world, a family is forced to live in silence while hiding from monsters with ultra-sensitive hearing.", hue: 90 },
-        { id: "lalaland", title: "La La Land", year: 2016, rating: 7.9, runtime: "2h 8m", genres: ["Romance", "Drama"], moods: ["Emotional", "Cozy"], overview: "An aspiring actress and a dedicated jazz musician struggle to make ends meet in Los Angeles while pursuing their dreams.", hue: 275 },
-        { id: "pride", title: "Pride & Prejudice", year: 2005, rating: 7.8, runtime: "2h 9m", genres: ["Romance", "Drama"], moods: ["Cozy", "Emotional"], overview: "Sparks fly when spirited Elizabeth Bennet meets the proud Mr. Darcy in Jane Austen's classic tale.", hue: 320 },
-        { id: "knives", title: "Knives Out", year: 2019, rating: 7.8, runtime: "2h 10m", genres: ["Crime", "Comedy"], moods: ["Fun", "Mind-bending"], overview: "A detective investigates the death of a patriarch of an eccentric, combative family.", hue: 35 },
-        { id: "social", title: "The Social Network", year: 2010, rating: 7.7, runtime: "2h 0m", genres: ["Drama"], moods: ["Thoughtful", "Intense"], overview: "Harvard student Mark Zuckerberg creates a social networking site that becomes a global phenomenon and a legal battle.", hue: 215 },
-        { id: "arrival", title: "Arrival", year: 2016, rating: 7.9, runtime: "1h 56m", genres: ["Sci-Fi", "Drama"], moods: ["Thoughtful", "Emotional"], overview: "A linguist works with the military to communicate with alien lifeforms after twelve mysterious spacecraft appear.", hue: 185 },
-        { id: "crazyrich", title: "Crazy Rich Asians", year: 2018, rating: 6.9, runtime: "2h 0m", genres: ["Romance", "Comedy"], moods: ["Fun", "Cozy"], overview: "A New Yorker travels to Singapore to meet her boyfriend's family and discovers they are one of the richest families in Asia.", hue: 345 },
-        { id: "blackpanther", title: "Black Panther", year: 2018, rating: 7.3, runtime: "2h 14m", genres: ["Action", "Adventure"], moods: ["Epic", "Fun"], overview: "T'Challa returns home to Wakanda to take his rightful place as king, but a powerful old enemy reappears.", hue: 260 },
-        { id: "topgun", title: "Top Gun: Maverick", year: 2022, rating: 8.2, runtime: "2h 10m", genres: ["Action", "Drama"], moods: ["Adrenaline", "Emotional"], overview: "After thirty years, Maverick must confront the ghosts of his past when he trains a new squad of graduates for an impossible mission.", hue: 205 },
-        { id: "barbie", title: "Barbie", year: 2023, rating: 7.0, runtime: "1h 54m", genres: ["Comedy", "Adventure"], moods: ["Fun", "Thoughtful"], overview: "Barbie suffers a crisis that leads her to question her world and embark on a journey to the real one.", hue: 325 },
-        { id: "everything", title: "Everything Everywhere All at Once", year: 2022, rating: 7.8, runtime: "2h 19m", genres: ["Sci-Fi", "Comedy"], moods: ["Mind-bending", "Emotional"], overview: "An unlikely hero must channel her newfound powers across the multiverse to fight bizarre dangers.", hue: 300 },
+      const TITLES = [
+        { id: "dune2", title: "Dune: Part Two", year: 2024, rating: 8.2, runtime: "2h 46m", genres: ["Sci-Fi", "Adventure"], moods: ["Epic", "Mind-bending"], overview: "Paul Atreides unites with the Fremen and wages war against House Harkonnen while fighting the pull of a dark destiny.", type: "movie", poster: "https://images.theposterdb.com/prod/public/images/posters/optimized/movies/725392/xbzCOEOwW2L07lHRFYWUTJTWmT1EoAYCDdhvSBEf.webp", backdrop: "https://image.tmdb.org/t/p/original/4wtuXhDpvJRWDk03g8YLqtTUzRo.jpg", hue: 32 },
+        { id: "oppenheimer", title: "Oppenheimer", year: 2023, rating: 8.1, runtime: "3h 0m", genres: ["Drama", "Thriller"], moods: ["Intense", "Thoughtful"], overview: "The story of J. Robert Oppenheimer and the creation of the atomic bomb, and the fallout that followed.", type: "movie", poster: "https://images.theposterdb.com/prod/public/images/posters/optimized/movies/1384472/Q9lMjeCdtbor2MStXhQvmEx8EyEld7N1dx87eBxU.webp", backdrop: "https://image.tmdb.org/t/p/original/fm6KqXpk3M2HVveHwCrBSSBaO0V.jpg", hue: 18 },
+        { id: "spiderverse", title: "Spider-Man: Across the Spider-Verse", year: 2023, rating: 8.4, runtime: "2h 20m", genres: ["Animation", "Action"], moods: ["Fun", "Epic"], overview: "Miles Morales catapults across the multiverse and clashes with a team of Spider-People over how to handle a new threat.", type: "movie", poster: "https://image.tmdb.org/t/p/original/8Vt6mWEReuy4Of61Lnj5Xj704m8.jpg", backdrop: "https://image.tmdb.org/t/p/w1280/2I5eBh98Q4aPq8WdQrHdTC8ARhY.jpg", hue: 350 },
+        { id: "johnwick4", title: "John Wick: Chapter 4", year: 2023, rating: 7.7, runtime: "2h 49m", genres: ["Action", "Thriller"], moods: ["Intense", "Adrenaline"], overview: "John Wick uncovers a path to defeating the High Table, but must face a new enemy with powerful alliances worldwide.", type: "movie", poster: "https://image.tmdb.org/t/p/w780/rbRA9bmzng5sDkOJXo6XdZrqztQ.jpg", backdrop: "https://www.nfbio.se/sites/nfbio.se/files/media-images/2023-02/John_Wick_4_Thumb4.jpg", hue: 265 },
+        { id: "interstellar", title: "Interstellar", year: 2014, rating: 8.7, runtime: "2h 49m", genres: ["Sci-Fi", "Drama"], moods: ["Mind-bending", "Emotional"], overview: "Explorers travel through a wormhole in space in an attempt to ensure humanity's survival as Earth becomes uninhabitable.", type: "movie", poster: "https://image.tmdb.org/t/p/w500/yQvGrMoipbRoddT0ZR8tPoR7NfX.jpg", backdrop: "https://artfiles.alphacoders.com/793/thumb-1920-79374.jpg", hue: 220 },
+        { id: "inception", title: "Inception", year: 2010, rating: 8.4, runtime: "2h 28m", genres: ["Sci-Fi", "Action"], moods: ["Mind-bending", "Intense"], overview: "A thief who steals secrets from dreams is offered one last job: plant an idea inside a target's mind.", type: "movie", poster: "https://image.tmdb.org/t/p/w500/siwBgxiw39ox1eQ2GsTu49u7HNF.jpg", backdrop: "https://image.tmdb.org/t/p/original/uKc498Sa5V8UTfez75P7EM8Blxp.jpg", hue: 200 },
+        { id: "darkknight", title: "The Dark Knight", year: 2008, rating: 9.0, runtime: "2h 32m", genres: ["Action", "Crime"], moods: ["Intense", "Dark"], overview: "Batman raises the stakes in his war on crime, but the Joker plunges Gotham into anarchy.", type: "movie", poster: "https://image.tmdb.org/t/p/original/qJ2tW6WMUDux911r6m7haRef0WH.jpg", backdrop: "https://image.tmdb.org/t/p/original/nqU0eVOm08kFzNEW3I2NIiMi1CQ.jpg", hue: 230 },
+        { id: "parasite", title: "Parasite", year: 2019, rating: 8.5, runtime: "2h 12m", genres: ["Thriller", "Drama"], moods: ["Dark", "Thoughtful"], overview: "Greed and class discrimination threaten the newly formed symbiotic relationship between the wealthy Park family and the destitute Kim clan.", type: "movie", poster: "https://image.tmdb.org/t/p/w342/7hLSzZX2jROmEXz2aEoh6JKUFy2.jpg", backdrop: "https://image.tmdb.org/t/p/original/qM6jxoWrqbw27gVQLWfZvgUeWSv.jpg", hue: 140 },
+        { id: "getout", title: "Get Out", year: 2017, rating: 7.7, runtime: "1h 44m", genres: ["Horror", "Thriller"], moods: ["Dark", "Intense"], overview: "A young man visits his girlfriend's parents for the weekend, where simmering unease turns into a nightmare.", type: "movie", poster: "https://cdn.posteritati.com/posters/000/000/063/623/get-out-md-web.jpg", backdrop: "https://movieservice.mymovies.dk/Backdrops/10578356-5342-46ce-9249-b6262541703e.jpg", hue: 280 },
+        { id: "coco", title: "Coco", year: 2017, rating: 8.2, runtime: "1h 45m", genres: ["Animation", "Family"], moods: ["Emotional", "Fun"], overview: "Aspiring musician Miguel journeys to the Land of the Dead to find his idol and unlock his family's real history.", type: "movie", poster: "https://image.tmdb.org/t/p/w500/s6auPXBYxNP9EnYNBELxHhHXL1V.jpg", backdrop: "https://image.tmdb.org/t/p/original/lAbAlXWAoOQ9gOZ21P2TTwLhtS8.jpg", hue: 25 },
+        { id: "paddington2", title: "Paddington 2", year: 2017, rating: 7.8, runtime: "1h 43m", genres: ["Family", "Comedy"], moods: ["Cozy", "Fun"], overview: "Paddington takes up a series of odd jobs to buy the perfect present, only for it to be stolen.", type: "movie", poster: "https://image.tmdb.org/t/p/w780/zb7vOrNmkQkbKnLaos4LkeOxUus.jpg", backdrop: "https://image.tmdb.org/t/p/original/6mAkHNBq6yY0kgjgJbmjLLqtd9O.jpg", hue: 210 },
+        { id: "superbad", title: "Superbad", year: 2007, rating: 7.3, runtime: "1h 53m", genres: ["Comedy"], moods: ["Fun", "Cozy"], overview: "Two inseparable best friends navigate the last weeks of high school and one legendary party.", type: "movie", poster: "https://images.flickdirect.com/movies/superbad/superbad-poster.jpg", backdrop: "https://image.tmdb.org/t/p/w1280/qN8gddK3VT5mNSzcJoTGzTcbHmB.jpg", hue: 45 },
+        { id: "grandbudapest", title: "The Grand Budapest Hotel", year: 2014, rating: 8.0, runtime: "1h 39m", genres: ["Comedy", "Drama"], moods: ["Cozy", "Fun"], overview: "A legendary concierge and his protégé become entangled in a battle for a fortune and a priceless painting.", type: "movie", poster: "https://image.tmdb.org/t/p/w500/qcWTuWPu6x6t2MKt0MTfbResJiV.jpg", backdrop: "https://image.tmdb.org/t/p/original/9udCLTxTFl28RxnK8Q05E154ZGa.jpg", hue: 330 },
+        { id: "madmax", title: "Mad Max: Fury Road", year: 2015, rating: 7.6, runtime: "2h 0m", genres: ["Action", "Sci-Fi"], moods: ["Adrenaline", "Epic"], overview: "In a post-apocalyptic wasteland, Max joins the fearless Furiosa as she flees a tyrant who controls the land's water.", type: "movie", poster: "https://image.tmdb.org/t/p/w1280/xygwFuag2OlxWgIigbGjNzW1IUT.jpg", backdrop: "https://image.tmdb.org/t/p/original/uT895WNwm0aIJRtGizcQhrejWUo.jpg", hue: 15 },
+        { id: "whiplash", title: "Whiplash", year: 2014, rating: 8.4, runtime: "1h 46m", genres: ["Drama"], moods: ["Intense", "Thoughtful"], overview: "A young drummer enrolls at a cut-throat music conservatory where his mentor will stop at nothing to realize a student's potential.", type: "movie", poster: "https://image.tmdb.org/t/p/original/7fn624j5lj3xTme2SgiLCeuedmO.jpg", backdrop: "https://media.senscritique.com/media/000019336140/0/whiplash.jpg", hue: 40 },
+        { id: "spirited", title: "Spirited Away", year: 2001, rating: 8.6, runtime: "2h 5m", genres: ["Animation", "Family"], moods: ["Cozy", "Emotional"], overview: "A young girl wanders into a world ruled by gods, witches and spirits, where humans are changed into beasts.", type: "movie", poster: "https://image.tmdb.org/t/p/w500/9tqpaQfIPfnNnu4zDuDFyzlTh3I.jpg", backdrop: "https://image.tmdb.org/t/p/original/ogRfsqklWMRpzmq4ZJcI0MvqzlN.jpg", hue: 170 },
+        { id: "se7en", title: "Se7en", year: 1995, rating: 8.6, runtime: "2h 7m", genres: ["Crime", "Thriller"], moods: ["Dark", "Intense"], overview: "Two detectives hunt a serial killer who uses the seven deadly sins as his motives.", type: "movie", poster: "https://image.tmdb.org/t/p/original/3jrpMEdUH58gRw77OQv4P1RUevn.jpg", backdrop: "https://image.tmdb.org/t/p/original/fh08SegETZw5S2v4voPJAb6emlo.jpg", hue: 60 },
+        { id: "gone-girl", title: "Gone Girl", year: 2014, rating: 8.1, runtime: "2h 29m", genres: ["Thriller", "Drama"], moods: ["Dark", "Mind-bending"], overview: "With his wife's disappearance becoming the focus of an intense media circus, a man sees the spotlight turned on him.", type: "movie", poster: "https://artworks.thetvdb.com/banners/movies/130/posters/1872356.jpg", backdrop: "https://image.tmdb.org/t/p/original/eSdl8ANr4BashmiBmcE6eitK74D.jpg", hue: 240 },
+        { id: "matrix", title: "The Matrix", year: 1999, rating: 8.7, runtime: "2h 16m", genres: ["Sci-Fi", "Action"], moods: ["Mind-bending", "Adrenaline"], overview: "A hacker learns the shocking truth: reality as he knows it is a simulation created by machines.", type: "movie", poster: "https://images.theposterdb.com/prod/public/images/posters/optimized/movies/633/7Sjd9t8FibM41Vfejw6HzbveIeCmjw2kXe3EN2qO.webp", backdrop: "https://image.tmdb.org/t/p/original/tlm8UkiQsitc8rSuIAscQDCnP8d.jpg", hue: 130 },
+        { id: "shawshank", title: "The Shawshank Redemption", year: 1994, rating: 9.3, runtime: "2h 22m", genres: ["Drama", "Crime"], moods: ["Emotional", "Thoughtful"], overview: "Imprisoned for a crime he did not commit, a banker forms an unlikely friendship and discovers hope over decades.", type: "movie", poster: "https://flxt.tmsimg.com/assets/p15987_p_v8_ai.jpg", backdrop: "https://image.tmdb.org/t/p/original/9Xw0I5RV2ZqNLpul6lXKoviYg55.jpg", hue: 205 },
+        { id: "pulp", title: "Pulp Fiction", year: 1994, rating: 8.9, runtime: "2h 34m", genres: ["Crime", "Drama"], moods: ["Dark", "Fun"], overview: "The lives of two mob hitmen, a boxer, a gangster's wife and a pair of diner bandits intertwine in four tales of violence and redemption.", type: "movie", poster: "https://image.tmdb.org/t/p/w500/4TBdF7nFw2aKNM0gPOlDNq3v3se.jpg", backdrop: "https://image.tmdb.org/t/p/original/52StM7zDmcjeKxWkW55X5LtoLQi.jpg", hue: 0 },
+        { id: "lotr", title: "The Lord of the Rings: The Fellowship of the Ring", year: 2001, rating: 8.8, runtime: "2h 58m", genres: ["Adventure", "Fantasy"], moods: ["Epic", "Emotional"], overview: "A meek Hobbit and eight companions set out on a journey to destroy the One Ring and defeat the Dark Lord Sauron.", type: "movie", poster: "https://image.tmdb.org/t/p/w780/gjO86YzQ2n3sYtYUz6NvC0KQBWz.jpg", backdrop: "https://image.tmdb.org/t/p/original/oiwc338EoBgS4sEI2ixAny4KQKg.jpg", hue: 95 },
+        { id: "harrypotter", title: "Harry Potter and the Prisoner of Azkaban", year: 2004, rating: 7.9, runtime: "2h 22m", genres: ["Fantasy", "Adventure"], moods: ["Cozy", "Epic"], overview: "Harry, Ron and Hermione return to Hogwarts as an escaped prisoner poses a grave threat to Harry.", type: "movie", poster: "https://www.asta.uni-kl.de/fileadmin/public/Public/AStA-Kino/SS23/harry_potter_and_the_prisoner_of_azkaban-p258123.jpg", backdrop: "https://image.tmdb.org/t/p/original/ve4TEHHmJdnEKVWSYlRa3DdoeKz.jpg", hue: 255 },
+        { id: "toy-story", title: "Toy Story", year: 1995, rating: 8.3, runtime: "1h 21m", genres: ["Animation", "Family"], moods: ["Cozy", "Fun"], overview: "A cowboy doll is profoundly threatened when a new spaceman figure supplants him as top toy in a boy's room.", type: "movie", poster: "https://image.tmdb.org/t/p/original/c527bh3QM4ItVT3ek5EI7GQOoDR.jpg", backdrop: "https://image.tmdb.org/t/p/original/4f1v1tepxo9UziWn2hRGL5xugfP.jpg", hue: 195 },
+        { id: "hereditary", title: "Hereditary", year: 2018, rating: 7.3, runtime: "2h 7m", genres: ["Horror", "Drama"], moods: ["Dark", "Intense"], overview: "A grieving family is haunted by tragic and disturbing occurrences after the death of their secretive grandmother.", type: "movie", poster: "https://image.tmdb.org/t/p/w500/8OSeIjrxaJNfHsp5KB9Yi70TzEC.jpg", backdrop: "https://image.tmdb.org/t/p/original/yVWiOMpzf7gullGvug83r7gMdha.jpg", hue: 285 },
+        { id: "quietplace", title: "A Quiet Place", year: 2018, rating: 7.4, runtime: "1h 30m", genres: ["Horror", "Thriller"], moods: ["Intense", "Emotional"], overview: "In a post-apocalyptic world, a family is forced to live in silence while hiding from monsters with ultra-sensitive hearing.", type: "movie", poster: "https://image.tmdb.org/t/p/w500/hwShEpvjZtyxFs9fIaoZRhXQNrW.jpg", backdrop: "https://www.oscarboy.com/wp-content/uploads/2024/07/a-quiet-place.jpg", hue: 90 },
+        { id: "lalaland", title: "La La Land", year: 2016, rating: 7.9, runtime: "2h 8m", genres: ["Romance", "Drama"], moods: ["Emotional", "Cozy"], overview: "An aspiring actress and a dedicated jazz musician struggle to make ends meet in Los Angeles while pursuing their dreams.", type: "movie", poster: "https://image.tmdb.org/t/p/w500/UjBNUCtRdgNvR5IkZEfrBqL3jv.jpg", backdrop: "https://image.tmdb.org/t/p/original/dLHswaWR52SFB7uwRbsKSUmGpKh.jpg", hue: 275 },
+        { id: "pride", title: "Pride & Prejudice", year: 2005, rating: 7.8, runtime: "2h 9m", genres: ["Romance", "Drama"], moods: ["Cozy", "Emotional"], overview: "Sparks fly when spirited Elizabeth Bennet meets the proud Mr. Darcy in Jane Austen's classic tale.", type: "movie", poster: "https://image.tmdb.org/t/p/original/le76G0BOtDsg3gJx8yyWxKsrPxR.jpg", backdrop: "https://image.tmdb.org/t/p/original/5S8QJtiGwVRxnvcXiZXWxJGIEd1.jpg", hue: 320 },
+        { id: "knives", title: "Knives Out", year: 2019, rating: 7.8, runtime: "2h 10m", genres: ["Crime", "Comedy"], moods: ["Fun", "Mind-bending"], overview: "A detective investigates the death of a patriarch of an eccentric, combative family.", type: "movie", poster: "https://images.fineartamerica.com/images/artworkimages/medium/3/knives-out-poster-rian-johnson-minimalist-movie-poster-vintage-retro-art-print-custom-poster-w-joshua-williams.jpg", backdrop: "https://image.tmdb.org/t/p/original/egC2hUc8E1LZuDC4wAMVAPXMX8U.jpg", hue: 35 },
+        { id: "social", title: "The Social Network", year: 2010, rating: 7.7, runtime: "2h 0m", genres: ["Drama"], moods: ["Thoughtful", "Intense"], overview: "Harvard student Mark Zuckerberg creates a social networking site that becomes a global phenomenon and a legal battle.", type: "movie", poster: "https://image.tmdb.org/t/p/w780/wcPFthKNaoAAQzb1HTcJXTRSCDg.jpg", backdrop: "https://image.tmdb.org/t/p/original/g9e2jiYtwUoyQuF0bxsLJYu8Rww.jpg", hue: 215 },
+        { id: "arrival", title: "Arrival", year: 2016, rating: 7.9, runtime: "1h 56m", genres: ["Sci-Fi", "Drama"], moods: ["Thoughtful", "Emotional"], overview: "A linguist works with the military to communicate with alien lifeforms after twelve mysterious spacecraft appear.", type: "movie", poster: "https://image.tmdb.org/t/p/w500/5O0JIcR6xJ25BioHZTgp2SQEAP9.jpg", backdrop: "https://wallpaperaccess.com/full/5207151.jpg", hue: 185 },
+        { id: "crazyrich", title: "Crazy Rich Asians", year: 2018, rating: 6.9, runtime: "2h 0m", genres: ["Romance", "Comedy"], moods: ["Fun", "Cozy"], overview: "A New Yorker travels to Singapore to meet her boyfriend's family and discovers they are one of the richest families in Asia.", type: "movie", poster: "https://images.theposterdb.com/prod/public/images/posters/optimized/movies/23981/Y3KTXPPVonH48SIN6ryfw7Jmn0Y9wD183MbPOXyA.webp", backdrop: "https://image1.xinjiapo.news/2018/12/24d44c121dd87dce1ec5f34fc896d60a322a753b.jpeg", hue: 345 },
+        { id: "blackpanther", title: "Black Panther", year: 2018, rating: 7.3, runtime: "2h 14m", genres: ["Action", "Adventure"], moods: ["Epic", "Fun"], overview: "T'Challa returns home to Wakanda to take his rightful place as king, but a powerful old enemy reappears.", type: "movie", poster: "https://image.tmdb.org/t/p/w500/76RM3sIjMMaJK50oWmzs6KF4nOF.jpg", backdrop: "https://bilder.fernsehserien.de/epg/epg-archiv/2024/09/13/8d57faa171494c8dbccbe0c25bfa875e_b-w-970.jpg.jpg", hue: 260 },
+        { id: "topgun", title: "Top Gun: Maverick", year: 2022, rating: 8.2, runtime: "2h 10m", genres: ["Action", "Drama"], moods: ["Adrenaline", "Emotional"], overview: "After thirty years, Maverick must confront the ghosts of his past when he trains a new squad of graduates for an impossible mission.", type: "movie", poster: "https://posterspy.com/wp-content/uploads/2022/09/TogGunMaverick_Poster02.jpg", backdrop: "https://img.goodfon.com/wallpaper/nbig/5/25/top-gun-maverick-top-gan-meverik-boevik-poster-letchik-tom-k.webp", hue: 205 },
+        { id: "barbie", title: "Barbie", year: 2023, rating: 7.0, runtime: "1h 54m", genres: ["Comedy", "Adventure"], moods: ["Fun", "Thoughtful"], overview: "Barbie suffers a crisis that leads her to question her world and embark on a journey to the real one.", type: "movie", poster: "https://wallpaperaccess.com/full/9628011.jpg", backdrop: "https://image.tmdb.org/t/p/w1280/14EfaWsbn4XVrl8LMsAxAM5sjZb.jpg", hue: 325 },
+        { id: "everything", title: "Everything Everywhere All at Once", year: 2022, rating: 7.8, runtime: "2h 19m", genres: ["Sci-Fi", "Comedy"], moods: ["Mind-bending", "Emotional"], overview: "An unlikely hero must channel her newfound powers across the multiverse to fight bizarre dangers.", type: "movie", poster: "https://images.qloo.com/i/f0d354aa-ba7e-49d2-8aba-9a8250f5c852-370x500-cover.webp", backdrop: "https://image.tmdb.org/t/p/w1280/t6ZDLtIKMCzeBPzs3m6BceeF1PN.jpg", hue: 300 },
+        { id: "breaking-bad", title: "Breaking Bad", year: 2008, rating: 9.5, runtime: "5 Seasons", genres: ["Crime", "Drama", "Thriller"], moods: ["Dark", "Intense"], overview: "A chemistry teacher diagnosed with cancer turns to cooking crystal meth to secure his family's future, and becomes a kingpin.", type: "series", poster: "https://image.tmdb.org/t/p/w1280/whL1DXc6TDGYxtuvVRKRCRWvqni.jpg", backdrop: "https://image.tmdb.org/t/p/w780/5TUskRDtyg2Qw1viUU6wfP8dLLL.jpg", hue: 95 },
+        { id: "stranger-things", title: "Stranger Things", year: 2016, rating: 8.6, runtime: "4 Seasons", genres: ["Sci-Fi", "Drama", "Horror"], moods: ["Dark", "Emotional"], overview: "When a young boy vanishes, a small town uncovers a mystery involving secret experiments, supernatural forces, and one strange little girl.", type: "series", poster: "https://image.tmdb.org/t/p/w780/hjVNQA2a12OxkpDEOQTBMbKVZ1K.jpg", backdrop: "https://image.tmdb.org/t/p/original/n64hMYFaVunT8jqSVgYq5qt0Vbn.jpg", hue: 350 },
+        { id: "the-office", title: "The Office", year: 2005, rating: 9.0, runtime: "9 Seasons", genres: ["Comedy"], moods: ["Cozy", "Fun"], overview: "A mockumentary on a group of typical office workers at Dunder Mifflin, where the workday consists of ego clashes and inappropriate behaviour.", type: "series", poster: "https://image.tmdb.org/t/p/original/7DJKHzAi83BmQrWLrYYOqcoKfhR.jpg", backdrop: "https://image.tmdb.org/t/p/w1280_and_h720_bestv2/7DJKHzAi83BmQrWLrYYOqcoKfhR.jpg", hue: 205 },
+        { id: "wednesday", title: "Wednesday", year: 2022, rating: 8.5, runtime: "2 Seasons", genres: ["Comedy", "Fantasy", "Mystery"], moods: ["Dark", "Fun"], overview: "Wednesday Addams investigates a monstrous mystery at Nevermore Academy while mastering her emerging psychic ability.", type: "series", poster: "https://image.tmdb.org/t/p/w780/9PFonBhy4cQy7Jz20NpMygczOkv.jpg", backdrop: "https://image.tmdb.org/t/p/original/bA5KxqnrwuF9WePtSkz2d6c7nGE.jpg", hue: 275 },
+        { id: "money-heist", title: "Money Heist", year: 2017, rating: 8.2, runtime: "3 Parts", genres: ["Crime", "Thriller", "Drama"], moods: ["Intense", "Adrenaline"], overview: "A criminal mastermind known as The Professor plans the biggest heist in recorded history: printing billions of euros inside the Royal Mint of Spain.", type: "series", poster: "https://api.seriesaddict.fr/storage/images/series/la-casa-de-papel/la-casa-de-papel-poster.jpg", backdrop: "https://image.tmdb.org/t/p/original/gFZriCkpJYsApPZEF3jhxL4yLzG.jpg", hue: 0 },
+        { id: "dark-series", title: "Dark", year: 2017, rating: 8.7, runtime: "3 Seasons", genres: ["Sci-Fi", "Mystery", "Drama"], moods: ["Mind-bending", "Dark"], overview: "A missing child sets four families on a frantic hunt for answers as they unearth a mind-bending time-travel conspiracy.", type: "series", poster: "https://dh.prisma.de/media/image/default/0a/d1/0ad1efe3-6a12-4a77-9227-e777319b0c4b.Dark.l.jpg", backdrop: "https://image.tmdb.org/t/p/original/xAkAgpzgiq3cQ8gAAg7w0NY30hD.jpg", hue: 220 },
+        { id: "true-detective", title: "True Detective", year: 2014, rating: 8.9, runtime: "4 Seasons", genres: ["Crime", "Mystery", "Drama"], moods: ["Dark", "Thoughtful"], overview: "Seasonal anthology series in which police investigations unearth the personal and professional secrets of those involved.", type: "series", poster: "https://image.tmdb.org/t/p/w780/dLEkKAOTisFBz3EIpkCc08HUIIk.jpg", backdrop: "https://www.cultture.com/pics/2014/03/ttrue.jpg", hue: 45 },
+        { id: "last-of-us", title: "The Last of Us", year: 2023, rating: 8.8, runtime: "2 Seasons", genres: ["Drama", "Action", "Horror"], moods: ["Emotional", "Intense"], overview: "Twenty years after a fungal outbreak destroys civilization, Joel is hired to smuggle Ellie out of an oppressive quarantine zone.", type: "series", poster: "https://image.tmdb.org/t/p/w500/svyrJYoiH4cWHf1qcLV9GTKCA3Q.jpg", backdrop: "https://image.tmdb.org/t/p/original/kQdyZtEo4iBjoJ82SX5oTCoRwjR.jpg", hue: 120 },
+        { id: "the-boys", title: "The Boys", year: 2019, rating: 8.5, runtime: "4 Seasons", genres: ["Action", "Sci-Fi", "Drama"], moods: ["Dark", "Adrenaline"], overview: "A group of vigilantes sets out to take down corrupt superheroes who abuse their superpowers.", type: "series", poster: "https://m.media-amazon.com/images/M/MV5BMTAzMDkyOTMzNzBeQTJeQWpwZ15BbWU4MDA4NzgxNDYz._V1_FMjpg_UY2048_.jpg", backdrop: "https://image.tmdb.org/t/p/original/6SGsPDrZlNoMz1QLMEvkJHcksGg.jpg", hue: 210 },
+        { id: "severance", title: "Severance", year: 2022, rating: 8.7, runtime: "2 Seasons", genres: ["Sci-Fi", "Thriller", "Drama"], moods: ["Mind-bending", "Thoughtful"], overview: "Employees at Lumon Industries undergo a procedure that surgically divides their memories between work and personal lives.", type: "series", poster: "https://images.theposterdb.com/prod/public/images/posters/optimized/shows/228549/season_1/HAtADEJIMHlD9RhmqSa4zWjt7tgdiGnuMH1fLdea.webp", backdrop: "https://image.tmdb.org/t/p/original/ixgFmf1X59PUZam2qbAfskx2gQr.jpg", hue: 190 },
+        { id: "squid-game", title: "Squid Game", year: 2021, rating: 8.0, runtime: "3 Seasons", genres: ["Thriller", "Drama", "Action"], moods: ["Intense", "Dark"], overview: "Hundreds of cash-strapped players accept an invitation to compete in children's games for a tempting prize with deadly stakes.", type: "series", poster: "https://image.tmdb.org/t/p/w342/A20e67rz2aWcrvXYUsB8Q63D1aK.jpg", backdrop: "https://image.tmdb.org/t/p/original/epYrokeotsx7VmqSi5Y5fcCRkMa.jpg", hue: 330 },
+        { id: "chernobyl", title: "Chernobyl", year: 2019, rating: 9.3, runtime: "Limited Series", genres: ["Drama", "History", "Thriller"], moods: ["Dark", "Thoughtful"], overview: "In April 1986, an explosion at the Chernobyl nuclear power plant becomes one of the world's worst man-made catastrophes.", type: "series", poster: "https://images.theposterdb.com/prod/public/images/posters/optimized/shows/26330/season_c/CCEjkxIU3A9xuWWrxGX7BKladYus2xiqEqUYG14W.webp", backdrop: "https://audiovisual451.com/wp-content/uploads/2019/06/chernobyl-HBO-SKY-2019.jpg", hue: 80 },
       ];
 
-      const GENRES = [...new Set(MOVIES.flatMap((m) => m.genres))].sort();
-      const MOODS = [...new Set(MOVIES.flatMap((m) => m.moods))].sort();
+      const MOVIES = TITLES; // alias kept for logic tests
+      const GENRES = [...new Set(TITLES.flatMap((m) => m.genres))].sort();
+      const MOODS = [...new Set(TITLES.flatMap((m) => m.moods))].sort();
 
       /* ============================================================
          Pure recommendation / search logic (unit-testable)
@@ -995,6 +1036,8 @@
         return movies.filter((m) => {
           const haystack = [
             m.title,
+            m.type === "series" ? "series tv show" : "movie film",
+            m.runtime,
             String(m.year),
             ...m.genres,
             ...m.moods,
@@ -1006,12 +1049,15 @@
         });
       }
 
-      function filterMovies(movies, genre, mood) {
+      function filterMovies(movies, genre, mood, type) {
         return movies.filter((m) => {
           if (genre && genre !== "All" && !m.genres.includes(genre)) {
             return false;
           }
           if (mood && mood !== "All" && !m.moods.includes(mood)) {
+            return false;
+          }
+          if (type && type !== "All" && m.type !== type) {
             return false;
           }
           return true;
@@ -1023,6 +1069,7 @@
         for (const g of a.genres) if (b.genres.includes(g)) score += 3;
         for (const mood of a.moods) if (b.moods.includes(mood)) score += 2;
         if (Math.abs(a.year - b.year) <= 5) score += 1;
+        if (a.type === b.type) score += 1;
         score += b.rating / 10;
         return score;
       }
@@ -1152,7 +1199,7 @@
       /* ============================================================
          UI
          ============================================================ */
-      const state = { query: "", genre: "All", mood: "All", detailId: null };
+      const state = { query: "", genre: "All", mood: "All", type: "All", detailId: null };
       const $ = (id) => document.getElementById(id);
 
       function escapeHtml(text) {
@@ -1187,6 +1234,13 @@
           '<span class="poster" style="' +
           posterStyle(movie) +
           '">' +
+          (movie.poster
+            ? '<img src="' +
+              escapeHtml(movie.poster) +
+              '" alt="' +
+              escapeHtml(movie.title) +
+              ' poster" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()" />'
+            : "") +
           '<span class="poster-genre">' +
           escapeHtml(movie.genres.join(" · ")) +
           "</span>" +
@@ -1199,6 +1253,7 @@
           "% Match</span><span>" +
           movie.year +
           '</span><span class="badge">' +
+          (movie.type === "series" ? "Series · " : "") +
           movie.runtime +
           "</span><span>★ " +
           movie.rating.toFixed(1) +
@@ -1224,16 +1279,20 @@
 
       function visibleMovies() {
         return filterMovies(
-          searchMovies(MOVIES, state.query),
+          searchMovies(TITLES, state.query),
           state.genre,
-          state.mood
+          state.mood,
+          state.type
         );
       }
 
       function renderRows() {
         const user = currentUser();
         const filtering =
-          state.query.trim() || state.genre !== "All" || state.mood !== "All";
+          state.query.trim() ||
+          state.genre !== "All" ||
+          state.mood !== "All" ||
+          state.type !== "All";
         const note = $("results-note");
 
         if (filtering) {
@@ -1244,7 +1303,10 @@
             " found" +
             (state.query ? ' for "' + state.query + '"' : "") +
             (state.genre !== "All" ? " · " + state.genre : "") +
-            (state.mood !== "All" ? " · " + state.mood + " mood" : "");
+            (state.mood !== "All" ? " · " + state.mood + " mood" : "") +
+            (state.type !== "All"
+              ? " · " + (state.type === "series" ? "Series" : "Movies")
+              : "");
           $("rows").innerHTML = results.length
             ? '<section class="row"><h2>Results</h2><div class="grid-results">' +
               results.map(cardHtml).join("") +
@@ -1255,32 +1317,41 @@
 
         note.textContent = "";
         let html = "";
-        html += rowHtml("Trending Now", trendingMovies(MOVIES, 12));
-        html += rowHtml("Top Rated on Nopeflix", topRatedMovies(MOVIES, 12));
+        html += rowHtml("Trending Now", trendingMovies(TITLES, 12));
+        html += rowHtml("Top Rated on Nopeflix", topRatedMovies(TITLES, 12));
+        html += rowHtml(
+          "Series Everyone's Bingeing",
+          filterMovies(TITLES, "All", "All", "series"),
+          "series"
+        );
+        html += rowHtml(
+          "Movies Only",
+          filterMovies(TITLES, "All", "All", "movie").slice(0, 12)
+        );
 
         const anchor =
           user && user.watchlist.length
-            ? MOVIES.find((m) => m.id === user.watchlist[user.watchlist.length - 1])
-            : MOVIES.find((m) => m.id === "interstellar");
+            ? TITLES.find((m) => m.id === user.watchlist[user.watchlist.length - 1])
+            : TITLES.find((m) => m.id === "interstellar");
         if (anchor) {
           html += rowHtml(
             "Because You Liked " + anchor.title,
-            similarMovies(MOVIES, anchor, 10)
+            similarMovies(TITLES, anchor, 10)
           );
         }
 
         html += rowHtml(
           "Feel-Good Picks",
-          filterMovies(MOVIES, "All", "Cozy").slice(0, 10)
+          filterMovies(TITLES, "All", "Cozy").slice(0, 10)
         );
         html += rowHtml(
           "Mind-Bending",
-          filterMovies(MOVIES, "All", "Mind-bending").slice(0, 10)
+          filterMovies(TITLES, "All", "Mind-bending").slice(0, 10)
         );
 
         if (user) {
           const mine = user.watchlist
-            .map((id) => MOVIES.find((m) => m.id === id))
+            .map((id) => TITLES.find((m) => m.id === id))
             .filter(Boolean);
           html += mine.length
             ? rowHtml("My List", mine, "my-list")
@@ -1297,6 +1368,25 @@
       }
 
       function renderFilters() {
+        const typeBox = $("type-filters");
+        typeBox.querySelectorAll(".chip").forEach((c) => c.remove());
+        for (const [value, label] of [
+          ["All", "All"],
+          ["movie", "Movies"],
+          ["series", "Series"],
+        ]) {
+          const chip = document.createElement("button");
+          chip.type = "button";
+          chip.className = "chip" + (state.type === value ? " active" : "");
+          chip.textContent = label;
+          chip.addEventListener("click", () => {
+            state.type = value;
+            renderFilters();
+            renderRows();
+          });
+          typeBox.appendChild(chip);
+        }
+
         const genreBox = $("genre-filters");
         genreBox.querySelectorAll(".chip").forEach((c) => c.remove());
         for (const genre of ["All", ...GENRES]) {
@@ -1351,7 +1441,7 @@
         });
       }
 
-      const heroMovie = MOVIES.find((m) => m.id === "dune2");
+      const heroMovie = TITLES.find((m) => m.id === "dune2");
 
       function updateHeroListButton() {
         $("hero-list").textContent = isInWatchlist(heroMovie.id)
@@ -1375,11 +1465,13 @@
           "</span>";
         $("hero-overview").textContent = heroMovie.overview;
         $("hero-art").style.background =
-          "radial-gradient(900px 500px at 78% 30%, hsla(" +
-          heroMovie.hue +
-          ", 85%, 45%, 0.5), transparent 60%), " +
-          "radial-gradient(700px 500px at 15% 80%, rgba(63,81,181,0.4), transparent 60%), " +
-          "linear-gradient(120deg, #14141c, #23232f 55%, #0b0b0f)";
+          "linear-gradient(90deg, rgba(11,11,15,0.92) 18%, rgba(11,11,15,0.35) 62%, rgba(11,11,15,0.55)), " +
+          "linear-gradient(to top, var(--bg), transparent 45%), " +
+          (heroMovie.backdrop
+            ? 'url("' + heroMovie.backdrop + '") center 22% / cover no-repeat'
+            : "radial-gradient(900px 500px at 78% 30%, hsla(" +
+              heroMovie.hue +
+              ", 85%, 45%, 0.5), transparent 60%)");
         updateHeroListButton();
       }
 
@@ -1403,17 +1495,31 @@
       }
 
       function openDetail(movieId) {
-        const movie = MOVIES.find((m) => m.id === movieId);
+        const movie = TITLES.find((m) => m.id === movieId);
         if (!movie) return;
         state.detailId = movieId;
         $("detail-title").textContent = movie.title;
-        $("detail-hero").style.cssText = posterStyle(movie);
+        $("detail-hero").style.cssText =
+          posterStyle(movie) +
+          (movie.backdrop
+            ? ' background-image: linear-gradient(to top, #181818, transparent 65%), url("' +
+              movie.backdrop +
+              '"); background-size: cover; background-position: center 25%;'
+            : "");
+        const detailPoster = $("detail-poster");
+        detailPoster.src = movie.poster || "";
+        detailPoster.alt = movie.title + " poster";
+        detailPoster.style.display = movie.poster ? "" : "none";
+        detailPoster.onerror = () => {
+          detailPoster.style.display = "none";
+        };
         $("detail-meta").innerHTML =
           '<span class="match">' +
           matchPercent(movie) +
           "% Match</span><span>" +
           movie.year +
           '</span><span class="badge">' +
+          (movie.type === "series" ? "Series · " : "Movie · ") +
           movie.runtime +
           "</span><span>★ " +
           movie.rating.toFixed(1) +
@@ -1427,7 +1533,7 @@
         $("detail-list").textContent = isInWatchlist(movie.id)
           ? "✓ In My List"
           : "+ My List";
-        $("similar-grid").innerHTML = similarMovies(MOVIES, movie, 6)
+        $("similar-grid").innerHTML = similarMovies(TITLES, movie, 6)
           .map(cardHtml)
           .join("");
         openModal("detail-backdrop");
@@ -1442,7 +1548,7 @@
         }
         const wasIn = isInWatchlist(movieId);
         toggleWatchlist(movieId);
-        const movie = MOVIES.find((m) => m.id === movieId);
+        const movie = TITLES.find((m) => m.id === movieId);
         showToast(
           wasIn
             ? "Removed " + movie.title + " from My List."
@@ -1491,6 +1597,13 @@
           openDetail(card.dataset.movie);
           return;
         }
+        const typeLink = event.target.closest("[data-type-link]");
+        if (typeLink) {
+          state.type = typeLink.dataset.typeLink;
+          renderFilters();
+          renderRows();
+          return;
+        }
         if (event.target.closest("[data-open-auth]")) {
           openAuth("signin");
           return;
@@ -1526,13 +1639,14 @@
         if (state.detailId) handleListToggle(state.detailId);
       });
       $("detail-similar").addEventListener("click", () => {
-        const movie = MOVIES.find((m) => m.id === state.detailId);
+        const movie = TITLES.find((m) => m.id === state.detailId);
         if (!movie) return;
         closeModal("detail-backdrop");
         state.query = "";
         $("search-input").value = "";
         state.genre = movie.genres[0];
         state.mood = "All";
+        state.type = "All";
         renderFilters();
         renderRows();
         $("movies").scrollIntoView({ behavior: "smooth" });
@@ -1572,6 +1686,7 @@
 
       /* Exposed for local logic tests */
       window.NopeflixLogic = {
+        TITLES,
         MOVIES,
         searchMovies,
         filterMovies,
